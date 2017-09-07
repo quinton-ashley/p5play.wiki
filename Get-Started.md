@@ -1,8 +1,8 @@
-Before you start you should be at least vaguely familiar with [p5.js] (http://p5js.org/get-started/) or javascript.
+Before you start you should be at least vaguely familiar with [p5.js](http://p5js.org/get-started/) or javascript.
 
-1. Download and set up code editor of your choice like [Sublime text] (http://p5js.org/get-started/), [Brackets] (http://brackets.io/) or the official [p5.js editor] (http://p5js.org/download/#editor) - still in development.
+1. Download and set up code editor of your choice like [Atom](https://atom.io/), [Sublime Text](https://www.sublimetext.com/), [Brackets](http://brackets.io/) or the official [p5.js editor](http://p5js.org/download/#editor) - still in development.
 
-2. Download [p5.js] (http://p5js.org/download/)
+2. Download [p5.js](http://p5js.org/download/)
 
 3. Open from the empty example included in the p5.js complete distribution and link p5.play in the <head> 
 `<script src="lib/p5.play.js" type="text/javascript"></script>`
