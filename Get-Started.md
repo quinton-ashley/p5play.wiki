@@ -1,6 +1,6 @@
-Before you start you should be at least vaguely familiar with [p5.js](http://p5js.org/get-started/) or javascript.
+Before you start you should be at least vaguely familiar with [p5.js](http://p5js.org/get-started/) or JavaScript.
 
-1. Download and set up code editor of your choice like [Atom](https://atom.io/), [Sublime Text](https://www.sublimetext.com/), [Brackets](http://brackets.io/) or the official [p5.js editor](http://p5js.org/download/#editor) - still in development.
+1. Download and set up code editor of your choice like [Atom](https://atom.io/), [Sublime Text](https://www.sublimetext.com/) or [Brackets](http://brackets.io/).
 
 2. Download [p5.js](http://p5js.org/download/)
 
