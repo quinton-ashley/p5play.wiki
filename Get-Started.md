@@ -4,7 +4,8 @@ Before you start you should be at least vaguely familiar with [p5.js](http://p5j
 
 2. Download [p5.js](http://p5js.org/download/)
 
-3. Open from the empty example included in the p5.js complete distribution and link p5.play in the <head> 
+3. Open from the empty example included in the p5.js complete distribution and link p5.play in the `<head>`
+ 
 `<script src="lib/p5.play.js" type="text/javascript"></script>`
 
 Or you can create an html page (e.g. index.html) from scratch:
