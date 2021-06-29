@@ -2,7 +2,7 @@ Before you start you should be at least vaguely familiar with [p5.js](http://p5j
 
 1. Download and set up code editor of your choice like [Atom](https://atom.io/), [Sublime Text](https://www.sublimetext.com/) or [Brackets](http://brackets.io/).
 
-2. Download [p5.js](http://p5js.org/download/). Also you'd need p5.play.js that you can download from : hhttps://github.com/molleindustria/p5.play/archive/master.zip Download and extract it to a folder. Then you have to copy the /p5.play-master/lib/p5.play.js place it in the main folder with the p5.js libraries ( also you could add in the addons folder).
+2. Download [p5.js](http://p5js.org/download/) as well as need [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). After extracting, copy `/p5.play-master/lib/p5.play.js` to your project folder with the p5.js libraries.
 
 3. Open from the empty example included in the p5.js complete distribution and link p5.play in the `<head>`
  
