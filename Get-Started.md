@@ -85,6 +85,8 @@ function draw() {
 
 8. If a square appears on the webpage you are all set! Go on the [p5.play website][] to see examples.
 
+9. Optionally you can [download all the p5.play examples](https://github.com/molleindustria/p5.play/archive/refs/heads/gh-pages.zip).
+
 [p5.js]: http://p5js.org/get-started/
 [IntroToJS]: https://github.com/quinton-ashley/IntroToJS
 [p5.play website]: https://molleindustria.github.io/p5.play/
