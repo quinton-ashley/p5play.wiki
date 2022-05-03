@@ -1,32 +1,71 @@
-Before you start you should be at least vaguely familiar with [p5.js](http://p5js.org/get-started/) or JavaScript.
+Before you start using p5.play you should be familiar with [p5.js][] and JavaScript. If you're a total beginner I recommend trying my free [IntroToJS][] course.
 
-1. Download and set up code editor of your choice like [Atom](https://atom.io/), [Sublime Text](https://www.sublimetext.com/) or [Brackets](http://brackets.io/).
+This guide is for users that would like to use p5.play in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
 
-2. Download [p5.js](http://p5js.org/download/) as well as need [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). After extracting, copy `/p5.play-master/lib/p5.play.js` to your project folder with the p5.js libraries.
+## Part 1 *(without NPM)*
 
-3. Open from the empty example included in the p5.js complete distribution and link p5.play in the `<head>`
+1. Install [Visual Studio Code][].
+
+2. Create a new folder for your p5.play game project.
+
+3. Download [p5.js](http://p5js.org/download/) as well as [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). Copy these files into your project folder.
+
+4. Open from the empty example included in the p5.js complete distribution and link p5.play.
  
 `<script src="p5.play.js" type="text/javascript"></script>`
 
-Or you can create an html page (e.g. index.html) from scratch:
+4. *OR* Create a new file called "index.html" from scratch and copy/paste this code into it.
+
 ```
 <!DOCTYPE html>
 <html>
    <head>
      <title>p5.play Example</title>
-     <!-- link p5.js and its addons like p5.dom.js or p5.sound.js -->
-     <script src="lib/p5.js" type="text/javascript"></script>
-     <!-- link p5.play.js -->
-     <script src="lib/p5.play.js" type="text/javascript"></script>  
-     <!-- link your javascript sketch -->
-     <script src="sketch.js" type="text/javascript"></script>
+     <script src="p5.js"></script>
+     <script src="p5.play.js"></script>  
+     <script src="sketch.js"></script>
    </head>
    <body>
    </body>
 </html>
 ```
 
-4. Create a js project (e.g. sketch.js) and run it:
+_Scroll down for Part 2_
+
+## Part 1 *(with NPM)*
+
+1. Install [Visual Studio Code][] and [npm][]. The nodejs package manager (npm) is a command line tool that helps JavaScript developers easily keep their code libraries updated.
+
+2. Create a new folder for your p5.play game project.
+
+3. Use the following commands in a Windows PowerShell or macOS/linux Terminal window. `cd` is the command for changing directories (folders).
+
+```
+cd path/to/your/ProjectFolder
+npm i p5.js
+npm i p5.play
+```
+
+4. Create a new file called "index.html" from scratch and copy/paste this code into it.
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>p5.play Example</title>
+  </head>
+  <body>
+    <script src="node_modules/p5/lib/p5.js"></script>
+    <script src="node_modules/p5/lib/addons/p5.sound.min.js"></script>
+    <script src="node_modules/p5.play/lib/p5.play.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>
+```
+
+## Part 2
+
+5. Create a new file called "sketch.js" and copy/paste this code into it.
 
 ```
 function setup() {
@@ -40,4 +79,15 @@ function draw() {
 }
 ```
 
-If a square appears you are all set!
+6. Install the [Live Server extension][] for Visual Studio Code.
+
+7. Right click on your "index.html" file and click "Open with Live Server".
+
+8. If a square appears on the webpage you are all set! Go on the [p5.play website][] to see examples.
+
+[p5.js]: http://p5js.org/get-started/
+[IntroToJS]: https://github.com/quinton-ashley/IntroToJS
+[p5.play website]: https://molleindustria.github.io/p5.play/
+[Visual Studio Code]: https://code.visualstudio.com/
+[npm]: https://nodejs.org/
+[Live Server extension]: https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
