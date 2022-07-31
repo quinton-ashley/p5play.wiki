@@ -39,7 +39,7 @@ This guide is for users that would like to use p5.play in their own projects loc
 
 4. *OR* Create a new file called "index.html" from scratch and copy/paste this code into it.
 
-```
+```html
 <!DOCTYPE html>
 <html>
    <head>
@@ -63,7 +63,7 @@ _Scroll down for Part 2_
 
 3. Use the following commands in a Windows PowerShell or macOS/linux Terminal window. `cd` is the command for changing directories (folders).
 
-```
+```zsh
 cd path/to/your/ProjectFolder
 npm i p5.js
 npm i p5.play
@@ -71,7 +71,7 @@ npm i p5.play
 
 4. Create a new file called "index.html" from scratch and copy/paste this code into it.
 
-```
+```html
 <!DOCTYPE html>
 <html>
   <head>
@@ -90,7 +90,7 @@ npm i p5.play
 
 5. Create a new file called "sketch.js" and copy/paste this code into it.
 
-```
+```js
 function setup() {
   createCanvas(800,400);
   createSprite(400, 200, 50, 50);
