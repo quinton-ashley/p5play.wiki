@@ -1,5 +1,28 @@
 Before you start using p5.play you should be familiar with [p5.js][] and JavaScript. If you're a total beginner I recommend trying my free [IntroToJS][] course.
 
+You can find interactive examples and documentation at [p5play.molleindustria.org][].
+
+## CDN links
+
+You can easily use p5.play by adding the following script tags to your html within the head or body tag.
+
+```html
+<!-- Version 3 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
+<script src="https://molleindustria.github.io/p5.play/v3/planck.js"></script>
+<script src="https://molleindustria.github.io/p5.play/v3/p5.play.js"></script>
+```
+
+```html
+<!-- Version 2 (Legacy) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
+<script src="https://molleindustria.github.io/p5.play/lib/p5.play.js"></script>
+```
+
+## Local/Offline p5.play Development
+
 This guide is for users that would like to use p5.play in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
 
 ## Part 1 *(without NPM)*
