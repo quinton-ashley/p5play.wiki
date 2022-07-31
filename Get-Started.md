@@ -34,8 +34,10 @@ This guide is for users that would like to use p5.play in their own projects loc
 3. Download [p5.js](http://p5js.org/download/) as well as [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). Copy these files into your project folder.
 
 4. Open from the empty example included in the p5.js complete distribution and link p5.play.
- 
-`<script src="p5.play.js" type="text/javascript"></script>`
+
+```html
+<script src="p5.play.js"></script>
+```
 
 4. *OR* Create a new file called "index.html" from scratch and copy/paste this code into it.
 
