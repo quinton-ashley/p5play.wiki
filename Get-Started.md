@@ -113,6 +113,7 @@ function draw() {
 9. Optionally you can [download all the p5.play examples](https://github.com/molleindustria/p5.play/archive/refs/heads/gh-pages.zip).
 
 [p5.js]: http://p5js.org/get-started/
+[p5play.molleindustria.org]: https://molleindustria.github.io/p5.play/
 [IntroToJS]: https://github.com/quinton-ashley/IntroToJS
 [p5.play website]: https://molleindustria.github.io/p5.play/
 [Visual Studio Code]: https://code.visualstudio.com/
