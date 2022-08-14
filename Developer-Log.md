@@ -10,7 +10,14 @@ One of my major motivations for making p5.play v3, apart from the old versions b
 
 So anyways, whether the p5.play reference pages work for people is just as important as important to me as whether the code works.
 
+## Dev Log : August 14, 2022
 
-While I was working on p5.play v3 over the past few months I had a lot of time to think about why young students especially would benefit from learning p5.play before learning how to use Unity or Unreal Engine. First is that JavaScript is more versatile and a more modern language than C#. JS is commonly taught in AP CS Principles and similar courses. Unity is great for experienced programmers that can type out a bunch of code before testing it but beginners benefit from being able to easily test each line they write because they don't have that trust in that they're doing the right thing unless they can see it work.
+While I was working on p5.play v3 over the past few months I had a lot of time to think about why young students especially would benefit from learning p5.play before learning how to use Unity or Unreal Engine.
+
+First of course, JavaScript is commonly taught in AP CS Principles and similar courses. JS is more versatile and a more modern language than C#.
+
+Secondly, Unity is great for experienced programmers that can type out a bunch of code before testing it. Yet, beginners benefit from being able to easily test each line they write because they don't have trust in themselves that they're doing the right thing unless they can see it work. I've heard from my students with older computers that having to wait even a few seconds for Unity to compile C# and load their game over and over again really hurts the beginner dev experience. By comparison, the perceived immediacy with which p5.play runs is a huge asset.
+
+Third is that students can just focus on the code. Everything in a p5.play sketch has to be created programmatically.
 
 ...
