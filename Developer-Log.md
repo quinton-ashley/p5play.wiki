@@ -18,6 +18,4 @@ First of course, JavaScript is commonly taught in AP CS Principles and similar c
 
 Secondly, Unity is great for experienced programmers that can type out a bunch of code before testing it. Yet, beginners benefit from being able to easily test each line they write because they don't have trust in themselves that they're doing the right thing unless they can see it work. I've heard from my students with older computers that having to wait even a few seconds for Unity to compile C# and load their game over and over again really hurts the beginner dev experience. By comparison, the perceived immediacy with which p5.play runs is a huge asset.
 
-Third is that students can just focus on the code. Everything in a p5.play sketch has to be created programmatically.
-
-...
+Third is that students can just focus on the code. Everything in a p5.play sketch has to be created programmatically. Although I think having a simple level editor for placing sprites and sprite groups would be nice. I might work on that in the future.
