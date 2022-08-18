@@ -10,15 +10,15 @@ You can easily use p5.play by adding the following script tags to your html with
 <!-- Version 3 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
-<script src="https://molleindustria.github.io/p5.play/v3/planck.js"></script>
-<script src="https://molleindustria.github.io/p5.play/v3/p5.play.js"></script>
+<script src="https://p5play.org/v3/planck.js"></script>
+<script src="https://p5play.org/v3/p5.play.js"></script>
 ```
 
 ```html
 <!-- Version 2 (Legacy) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
-<script src="https://molleindustria.github.io/p5.play/lib/p5.play.js"></script>
+<script src="https://p5play.org/lib/p5.play.js"></script>
 ```
 
 ## Local/Offline p5.play Development
@@ -82,7 +82,7 @@ npm i p5.play
   <body>
     <script src="node_modules/p5/lib/p5.js"></script>
     <script src="node_modules/p5/lib/addons/p5.sound.min.js"></script>
-    <script src="node_modules/p5.play/lib/p5.play.js"></script>
+    <script src="node_modules/p5.play/p5.play.js"></script>
     <script src="sketch.js"></script>
   </body>
 </html>
