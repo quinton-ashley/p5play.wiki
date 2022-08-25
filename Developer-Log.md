@@ -22,13 +22,72 @@ Third is that students can just focus on the code. Everything in a p5.play sketc
 
 ## Dev Log : August 14, 2022 : New Logo
 
-![old logo](https://molleindustria.github.io/p5.play/v2/examples/assets/asterisk_normal0001.png)
+![old logo](https://p5play.org/v2/examples/assets/asterisk_normal0001.png)
 ↗️
-<img src="https://molleindustria.github.io/p5.play/logo.svg" width="256" />
+<img src="https://p5play.org/logo.svg" width="256" />
 
 The old p5.play logo was very cute and I'm still going to keep the little asterisk guy in the examples but I figured the old logo didn't really communicate what I'm trying to have p5.play v3 represent. I still want it to look fun but not too childish. p5.play has grown up a bit! The logo communicates with its shape that this version of p5.play has some more advanced features but it is simple too, using only two flat colors.
 
+## Dev Log : August 25, 2022 : What is a Sprite? (more info)
 
+A Sprite in p5.play is a container that can have visual components AND/OR a physics body.
 
+Older versions of p5.play designed the Sprite class this way as well and other modern game engines do too, even though the term "sprite" historically only referred to a hardware drawn bit-map image that could move across the screen. Kids don't have this preconception.
 
+In this Dev Log I'm going to get really in-depth and technical about something that I think will be innate for kids learning p5.play: the flexibility of the Sprite constructor. As teachers we must always be willing to challenge our preconceptions about how things should work and be open to the possibilities of how things could work. JavaScript itself and JS programming paradigms are not set in stone and neither should the way we teach it.
 
+When young students want to create a sprite, the assumption I based p5.play's design on is that they also want a collider, so creating a sprite adds a box collider to it by default. Not a super radical design choice right?
+
+On the first few pages of the [Sprite reference pages](https://p5play.org/learn/sprite.html) I have the mini-examples not use inputs in the Sprite constructor. I do that because multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize the order inputs must be in. They're inherently not as readable and beginner friendly as verbosely setting property values.
+
+```js
+let sprite = new Sprite();
+sprite.width = 40;
+sprite.height = 20;
+```
+
+p5.play seamlessly replaces the sprite's default box collider with a circle collider behind the scenes (in the diameter setter) if the user sets a diameter for the sprite.
+
+```js
+let sprite = new Sprite();
+sprite.diameter = 50;
+```
+
+This was not possible a few years ago before JS property getters and setters were introduced!
+
+Because p5.play sprites don't need to have a p5.Image or SpriteAnimation, the constructor can be used to define the collider.
+
+```js
+let ball = new Sprite(x, y, d);
+```
+
+...also an image or animation can be added sprite after creating it.
+
+```js
+let ball = new Sprite(x, y, d);
+ball.addImg(ballImage);
+```
+
+But the Sprite constructor can also be used with an image or animation, from which it can derive the width and height of the collider.
+
+```js
+let box = new Sprite(boxImage, x, y);
+```
+
+...or both the visual and physics collider can be specified in the constructor.
+
+```js
+let box = new Sprite(boxImage, x, y, w, h);
+let ball = new Sprite(ballImage, x, y, d);
+```
+
+The flexibility that the Sprite constructor offers might seem unusual for older programmers that are used to more rigid APIs but I'd argue this flexibility is quite nice for kids learning how to code.
+
+Yet, just because you can load up the constructor with all the arguments it can possibly handle, doesn't mean you should...
+
+```js
+//                  (img/ani, x, y,  w,  h, collideType);
+let box = new Sprite(imgBall, 0, 70, 10, 30, 'static');
+```
+
+If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor.
