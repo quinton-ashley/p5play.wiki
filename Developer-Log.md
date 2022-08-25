@@ -94,6 +94,27 @@ let box = new Sprite(ballImage, 0, 70, 10, 30, 'static');
 
 If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all.
 
+The amount of different combinations of uses the Sprite constructor has isn't easily definable but it doesn't need to be. Part of what makes JavaScript so great is that methods and constructors don't need to have a rigid set of valid inputs.
+
+For the Sprite constructor I think it's pretty simple to remember the order of the inputs, it goes: visuals, position, dimensions, then collider type.
+
+However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {w, h, width, height, size, pos, line, x, y, frames, delay, rotation}.
+
+```js
+//                                           x, y, w,  h, frames, delay, rotation)
+sprite.addAni('imageFolder/spritesheet.png', 4, 6, null, null, 11, 50, 90); // BAD!!
+```
+
+The "options in an object" approach is great because the options can be in any order and it's easy to read what the numbers are defining.
+
+```js
+sprite.addAni('imageFolder/spritesheet.png', { pos: [4, 6], frames: 11, delay: 50, rotation: 90 });
+```
+
+I didn't want to impose learning object syntax or a bunch of magic constructor words like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, etc... with all their myriad of different valid constructor arguments.
+
+So there's my long explanation on why the `Sprite` constructor is the way it is.
+
 ## Dev Log : August 25, 2022 : getters and setters
 
 ES5 getters and settters came out in 2009 but didn't really become popularly used until after ES6 classes came out in 2015. They're part of what makes JavaScript such a unique and powerful programming language so in p5.play v3 I've used them extensively.
