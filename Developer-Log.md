@@ -34,13 +34,13 @@ A Sprite in p5.play is a container that can have visual components AND/OR a phys
 
 The original p5.play used this design for the Sprite class as well and other modern game engines do too, even though the term "sprite" historically is more narrowly defined as a bit-map image that could move across a screen with hardware rendering. Kids don't have this preconception though.
 
-In this Dev Log I'm going to get really in-depth and technical about something that I think will be innate for kids learning p5.play: the flexibility of the Sprite constructor.
-
 As teachers we must always be willing to challenge our preconceptions about "how things should work" and be open to the possibilities of how things could work. JavaScript itself and its programming paradigms are not set in stone.
 
-When young students want to create a sprite, the assumption I based p5.play's new design on is that they also want a collider, so creating a sprite adds a box collider to the sprite by default. Not a super radical design choice right?
+In this Dev Log I'm going to get really in-depth and technical about something that I think will be innate for kids learning p5.play: the flexibility of the Sprite constructor. It's a bit like how your grandparents had to be taught in-detail how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers!
 
-On the first few [Sprite reference pages](https://p5play.org/learn/sprite.html) I have the mini-examples not use inputs in the Sprite constructor. I did that because multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize the order inputs must be in or refer to documentation. They're inherently not as readable and beginner friendly as verbosely setting property values.
+When young students want to create a sprite, the assumption I based p5.play's new design on is that they also want a collider, so creating a sprite adds a box collider to the sprite by default. Not a super radical design choice for a physics based game engine right?
+
+On the first few [Sprite reference pages](https://p5play.org/learn/sprite.html) I have the mini-examples not use inputs in the Sprite constructor. I did that because multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize how inputs must be ordered or refer to documentation. They're inherently not as readable and beginner friendly as verbosely setting property values.
 
 ```js
 let sprite = new Sprite();
@@ -48,7 +48,7 @@ sprite.width = 40;
 sprite.height = 20;
 ```
 
-p5.play seamlessly replaces the sprite's default box collider with a circle collider behind the scenes (in the diameter setter) if the user sets a diameter for the sprite.
+p5.play seamlessly replaces the sprite's default box collider with a circle collider, behind the scenes in the diameter setter, if the user sets a diameter for the sprite.
 
 ```js
 let sprite = new Sprite();
@@ -83,7 +83,7 @@ let box = new Sprite(img, x, y, w, h);
 let ball = new Sprite(img, x, y, d);
 ```
 
-The flexibility that the Sprite constructor offers might seem unusual for older programmers that are used to more rigid APIs but I'd argue this flexibility is quite nice for kids learning how to code. It's a bit like how your grandparents had to be taught in-detail how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers.
+The flexibility that the Sprite constructor offers might seem unusual for older programmers that are used to more rigid APIs but I'd argue this flexibility is quite nice for kids learning how to code.
 
 Yet, just because you _can_ fully load the constructor, doesn't mean you _should_...
 
@@ -93,3 +93,51 @@ let box = new Sprite(ballImage, 0, 70, 10, 30, 'static');
 ```
 
 If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all.
+
+## Dev Log : August 25, 2022 : getters and setters
+
+ES5 getters and settters came out in 2009 but didn't really become popularly used until after ES6 classes came out in 2015. They're part of what makes JavaScript such a unique and powerful programming language so in p5.play v3 I've used them extensively.
+
+One of my more interesting uses is for the custom draw function. Users can set custom draw functions for sprites like this:
+
+```js
+sprite.draw = () => {
+  rect(0, 0, 30, 50);
+};
+```
+
+The draw function can also be used to draw sprites in the p5.js draw loop:
+
+```js
+sprite.draw();
+```
+
+But yet, it's not getting and setting the same function! `sprite.draw` sets the user's custom `sprite._draw` function and `sprite.draw` gets the `sprite._display` function, which does some stuff before and after calling the default or user's custom `sprite._draw` function.
+
+```js
+// p5.play source
+
+get draw() {
+  return this._display;
+}
+
+set draw(val) {
+  this._draw = val;
+}
+```
+
+In previous versions of p5.play custom draw functions for sprite were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite which is a bit more cumbersome by comparison.
+
+Another clever use of getters and setters is with the `ani` property. Here's the old paradigm for changing the sprite's animation:
+
+```js
+sprite.changeAnimation('jump');
+```
+
+And here's the new paradigm:
+
+```js
+sprite.ani = 'jump';
+```
+
+Isn't that cool? Using getters and setters in this way broke my old perception I had from using Java that functions were for doing stuff and properties were for storing stuff. In JavaScript that's not how a class has to work!
