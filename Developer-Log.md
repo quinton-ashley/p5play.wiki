@@ -32,15 +32,15 @@ The old p5.play logo was very cute and I'm still going to keep the little asteri
 
 A Sprite in p5.play is a container that can have visual components AND/OR a physics body.
 
-The original p5.play used this design for the Sprite class as well and other modern game engines do too, even though the term "sprite" historically referred to a hardware drawn bit-map image that could move across the screen. Kids don't have this preconception.
+The original p5.play used this design for the Sprite class as well and other modern game engines do too, even though the term "sprite" historically is more narrowly defined as a bit-map image that could move across a screen with hardware rendering. Kids don't have this preconception though.
 
 In this Dev Log I'm going to get really in-depth and technical about something that I think will be innate for kids learning p5.play: the flexibility of the Sprite constructor.
 
-As teachers we must always be willing to challenge our preconceptions about "how things should work" and be open to the possibilities of how things could work. JavaScript itself and JS programming paradigms are not set in stone and neither should the way we teach it.
+As teachers we must always be willing to challenge our preconceptions about "how things should work" and be open to the possibilities of how things could work. JavaScript itself and its programming paradigms are not set in stone.
 
-When young students want to create a sprite, the assumption I based p5.play's new design on is that they also want a collider, so creating a sprite adds a box collider to it by default. Not a super radical design choice right?
+When young students want to create a sprite, the assumption I based p5.play's new design on is that they also want a collider, so creating a sprite adds a box collider to the sprite by default. Not a super radical design choice right?
 
-On the first few pages of the [Sprite reference pages](https://p5play.org/learn/sprite.html) I have the mini-examples not use inputs in the Sprite constructor. I do that because multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize the order inputs must be in. They're inherently not as readable and beginner friendly as verbosely setting property values.
+On the first few [Sprite reference pages](https://p5play.org/learn/sprite.html) I have the mini-examples not use inputs in the Sprite constructor. I did that because multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize the order inputs must be in or refer to documentation. They're inherently not as readable and beginner friendly as verbosely setting property values.
 
 ```js
 let sprite = new Sprite();
@@ -57,39 +57,39 @@ sprite.diameter = 50;
 
 This was not possible a few years ago before JS property getters and setters were introduced!
 
-Because p5.play sprites don't need to have a p5.Image or SpriteAnimation, the constructor can be used to define the collider.
+The Sprite constructor can be used to define the collider because p5.play sprites don't need to have a p5.Image or SpriteAnimation
 
 ```js
 let ball = new Sprite(x, y, d);
 ```
 
-...also an image or animation can be added to a sprite after creating it.
+...and also an image or animation can be added to a sprite after it gets created.
 
 ```js
 let ball = new Sprite(x, y, d);
-ball.addImg(ballImage);
+ball.addImg(img);
 ```
 
 But the Sprite constructor can also be used with a loaded image or animation, from which it can derive the width and height of the collider.
 
 ```js
-let box = new Sprite(boxImage, x, y);
+let box = new Sprite(img, x, y);
 ```
 
 ...or both the visuals and physics collider of the sprite can be specified in the constructor.
 
 ```js
-let box = new Sprite(boxImage, x, y, w, h);
-let ball = new Sprite(ballImage, x, y, d);
+let box = new Sprite(img, x, y, w, h);
+let ball = new Sprite(img, x, y, d);
 ```
 
-The flexibility that the Sprite constructor offers might seem unusual for older programmers that are used to more rigid APIs but I'd argue this flexibility is quite nice for kids learning how to code.
+The flexibility that the Sprite constructor offers might seem unusual for older programmers that are used to more rigid APIs but I'd argue this flexibility is quite nice for kids learning how to code. It's a bit like how your grandparents had to be taught in-detail how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers.
 
-Yet, just because you _can_ load up the constructor with all the arguments it can possibly handle, doesn't mean you _should_...
+Yet, just because you _can_ fully load the constructor, doesn't mean you _should_...
 
 ```js
 //                  (img/ani, x, y,  w,  h, collideType);
-let box = new Sprite(imgBall, 0, 70, 10, 30, 'static');
+let box = new Sprite(ballImage, 0, 70, 10, 30, 'static');
 ```
 
-If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all for sprites with box and circle colliders.
+If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all.
