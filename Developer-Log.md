@@ -57,7 +57,7 @@ sprite.diameter = 50;
 
 This was not possible before JS property getters and setters were introduced! This is a bit remarkable for us seasoned programmers but it's irrelevant to beginner programmers. They think, "Why wouldn't setting the sprite's diameter make it have a circle collider?". Remember, they have no intellectual baggage regarding what properties and methods are. But when I learned how getters and setters could be used in JavaScript I had to replace my old mental model I had from using Java that functions were for doing stuff and properties were for storing stuff.
 
-Another interesting use of getters and setters in p5.play is for the custom draw function. Users can set custom draw functions for sprites like this:
+Another interesting use of getters and setters in p5.play is with the custom draw function. Users can set custom draw functions for sprites like this:
 
 ```js
 sprite.draw = () => {
@@ -85,7 +85,7 @@ set draw(val) {
 }
 ```
 
-Beginner programmers using p5.play don't need to know or care that this is happening. In previous versions of p5.play custom draw functions for sprite were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite which is a bit cumbersome by comparison.
+Beginner programmers using p5.play don't need to know or care that this is happening. In previous versions of p5.play custom draw functions for sprite were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite, which is a bit cumbersome by comparison.
 
 Another clever use of getters and setters is with the `ani` property. Here's the old paradigm for changing the sprite's animation:
 
@@ -101,7 +101,7 @@ sprite.ani = 'jump';
 
 Isn't that cool?
 
-The Sprite constructor can be used to define the collider because p5.play sprites don't need to have a p5.Image or SpriteAnimation
+Anyways, back to the `Sprite` constructor, which can be used to define the collider because p5.play sprites don't need to have a `p5.Image` or `SpriteAnimation`...
 
 ```js
 let ball = new Sprite(x, y, d);
@@ -114,7 +114,7 @@ let ball = new Sprite(x, y, d);
 ball.addImg(img);
 ```
 
-But the Sprite constructor can also be used with a loaded image or animation, from which it can derive the width and height of the collider.
+The `Sprite` constructor can also be used with a loaded image or animation, from which it can derive the width and height of the collider.
 
 ```js
 let box = new Sprite(img, x, y);
@@ -136,20 +136,21 @@ Yet, just because you _can_ fully load the constructor, doesn't mean you _should
 let box = new Sprite(ballImage, 0, 70, 10, 30, 'static');
 ```
 
-If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all.
+If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all. The amount of valid use combinations that the Sprite constructor has isn't easily definable, but it doesn't need to be. Part of what makes JavaScript so great is that methods and constructors don't need to have a rigid set of valid inputs.
 
-The amount of valid use combinations that the Sprite constructor has isn't easily definable but it doesn't need to be. Part of what makes JavaScript so great is that methods and constructors don't need to have a rigid set of valid inputs.
-
-For the Sprite constructor I think it's pretty simple to remember the order of the inputs, which is the same regardless of the collider shape:
+For the Sprite constructor I think it's pretty easy to remember the order of the inputs, which is the same regardless of the collider shape:
 
 ```
-new Sprite(animation, position, dimensions, colliderType)
+(animation, position, dimensions, colliderType)
+                     width, height   // box
+                       diameter     // circle
+                        lines      // chains and polygons
 ```
 
-However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {w, h, width, height, size, pos, line, x, y, frames, delay, rotation}. Imagine how bad this would be:
+However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {width, height, size, pos, line, x, y, frames, delay, rotation}. Imagine how bad this would be:
 
 ```js
-//                                           x, y, w,  h, frames, delay, rotation)
+//                                           x, y,   w, h, frames, delay, rotation)
 sprite.addAni('imageFolder/spritesheet.png', 4, 6, null, null, 11, 50, 90); // BAD!!
 ```
 
