@@ -36,7 +36,7 @@ The original p5.play used this design for the Sprite class and so do other moder
 
 As teachers we must always be willing to challenge our preconceptions about how things _should_ work and be open to the possibilities of how things _could_ work. Building on what _was_ to teach what _is_. JavaScript itself and its programming paradigms are not set in stone.
 
-In this Dev Log I'm going to give really in-depth and technical explanations of stuff that I think will be innate for kids learning p5.play. It's a bit like how senior citizens must get a detailed step by step instructions on how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers.
+In this Dev Log I'm going to give really in-depth and technical explanations of stuff that I think will be innate for kids learning p5.play. It's a bit like how senior citizens must get a detailed step by step instructions on how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers!
 
 When young students want to create a sprite, the assumption I based p5.play's new design on is that they also want a collider, so creating a sprite adds a box collider to the sprite by default. Not a super radical design choice for a physics based game engine right?
 
@@ -55,7 +55,7 @@ let sprite = new Sprite();
 sprite.diameter = 50;
 ```
 
-This was not possible before JS property getters and setters were introduced! This is a bit remarkable for us seasoned programmers but it's irrelevant to beginner programmers. They think, "Why wouldn't setting the sprite's diameter make it have a circle collider?". Remember, they have no intellectual baggage regarding what properties and methods are. But when I learned how getters and setters could be used in JavaScript I had to replace my old mental model I had from using Java that functions were for doing stuff and properties were for storing stuff.
+This was not possible before JS property getters and setters were introduced! This is a bit remarkable for us seasoned programmers but it's irrelevant to beginner programmers. They think, "Why wouldn't setting the sprite's diameter make it have a circle collider?". Remember, they have no intellectual baggage regarding what properties, constructors, and methods are. Yet, when I learned how getters and setters could be used in JavaScript I had to replace my old mental model I had from using Java that functions were for doing stuff and properties were for storing stuff.
 
 Another interesting use of getters and setters in p5.play is with the custom draw function. Users can set custom draw functions for sprites like this:
 
@@ -180,6 +180,7 @@ window.ChainSprite = Sprite;
 window.PolygonSprite = Sprite;
 ```
 
-_BUT_ I think those constructor names would be misleading because a `Sprite` object can have its physics body swapped out or removed. A `BoxSprite` won't necessarily always have a box shape collider. In a student's game they might want the sprite to have a collider sometimes and sometimes not have a collider. The way I see it, its like if you had a `Legs` class you wouldn't want `RunningLegs`, `SwimmingLegs`, and `JumpingLegs` constructors, you just use a `Legs` object to do all those different actions. You may see the different collider shape types more akin to `CowLegs`, `ChickenLegs`, `GooseLegs`, etc. but from a technical standpoint that's the wrong way to think about the `Sprite` class. Cow legs are really different from Chicken legs and are NOT swap-able! But a sprite is a sprite regardless of what collider shape its physics body has.
+_BUT_ I think those constructor names would be misleading because a `Sprite` object can have its physics body swapped out or removed. A `BoxSprite` won't necessarily always have a box shape collider. In a student's game they might want the sprite to have a collider sometimes and sometimes not have a collider. The way I see it, its like if you had a `Legs` class you wouldn't want `RunningLegs`, `SwimmingLegs`, and `JumpingLegs` constructors, you just use a `Legs` object to do all those different actions. You may see the different collider shape types more akin to `CowLegs`, `ChickenLegs`, `GooseLegs`, etc. which is understandable but from a technical standpoint that's the wrong way to think about the `Sprite` class. Cow legs are really different from chicken legs and are NOT swap-able! But a sprite is a sprite regardless of what collider shape its physics body has.
 
-So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed! 😄
+So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed? 😅 
+
