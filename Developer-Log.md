@@ -26,17 +26,17 @@ Third is that students can just focus on the code. Everything in a p5.play sketc
 ↗️
 <img src="https://p5play.org/logo.svg" width="256" />
 
-The old p5.play logo was very cute and I'm still going to keep the little asterisk guy in the examples but I figured the old logo didn't really communicate what I'm trying to have p5.play v3 represent. I still want it to look fun but not too childish. p5.play has grown up a bit! The logo communicates with its shape that this version of p5.play has some more advanced features but it is simple too, using only two flat colors.
+The old p5.play logo was very cute and I'm still going to keep the little asterisk guy in the examples but I figured the it didn't really communicate what I'm trying to have p5.play v3 represent. I still want the logo to look fun but not too childish. p5.play has grown up a bit! The new logo communicates with its shape that this version of p5.play has some more advanced features but it is simple too, using only two flat colors.
 
 ## Dev Log : August 25, 2022 : What is a Sprite? (more info)
 
 A Sprite in p5.play is a container that can have visual components AND/OR a physics body.
 
-The original p5.play used this design for the Sprite class and so do other modern game engines, even though the term "sprite" historically is more narrowly defined as a bit-map image that could move across a screen with hardware rendering. Kids don't have that preconception though.
+The original p5.play used this design for the Sprite class and so do other modern game engines, even though historically the term "sprite" is more narrowly defined as a bit-map image that could move across a screen with hardware rendering. Kids don't have that preconception though.
 
-As teachers we must always be willing to challenge our preconceptions about "how things should work" and be open to the possibilities of how things could work. JavaScript itself and its programming paradigms are not set in stone.
+As teachers we must always be willing to challenge our preconceptions about how things _should_ work and be open to the possibilities of how things _could_ work. Building on what _was_ to teach what _is_. JavaScript itself and its programming paradigms are not set in stone.
 
-In this Dev Log I'm going to give really in-depth and technical explanations of things that I think will be innate for kids learning p5.play. It's a bit like how senior citizens have to be given detailed step by step instructions on how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers.
+In this Dev Log I'm going to give really in-depth and technical explanations of stuff that I think will be innate for kids learning p5.play. It's a bit like how senior citizens must get a detailed step by step instructions on how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers.
 
 When young students want to create a sprite, the assumption I based p5.play's new design on is that they also want a collider, so creating a sprite adds a box collider to the sprite by default. Not a super radical design choice for a physics based game engine right?
 
@@ -85,7 +85,7 @@ set draw(val) {
 }
 ```
 
-Beginner programmers using p5.play don't need to know or care that this is happening. In previous versions of p5.play custom draw functions for sprite were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite which is a bit more cumbersome by comparison.
+Beginner programmers using p5.play don't need to know or care that this is happening. In previous versions of p5.play custom draw functions for sprite were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite which is a bit cumbersome by comparison.
 
 Another clever use of getters and setters is with the `ani` property. Here's the old paradigm for changing the sprite's animation:
 
@@ -138,11 +138,15 @@ let box = new Sprite(ballImage, 0, 70, 10, 30, 'static');
 
 If you think the Sprite constructor is able to do too much, you can just use it for less. Its flexibility means you can use it the way you want. Remember that it's not even strictly necessary to add any inputs to the Sprite constructor at all.
 
-The amount of different combinations of uses the Sprite constructor has isn't easily definable but it doesn't need to be. Part of what makes JavaScript so great is that methods and constructors don't need to have a rigid set of valid inputs.
+The amount of valid use combinations that the Sprite constructor has isn't easily definable but it doesn't need to be. Part of what makes JavaScript so great is that methods and constructors don't need to have a rigid set of valid inputs.
 
-For the Sprite constructor I think it's pretty simple to remember the order of the inputs, it goes: visuals, position, dimensions, then collider type.
+For the Sprite constructor I think it's pretty simple to remember the order of the inputs, which is the same regardless of the collider shape:
 
-However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {w, h, width, height, size, pos, line, x, y, frames, delay, rotation}.
+```
+new Sprite(animation, position, dimensions, colliderType)
+```
+
+However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {w, h, width, height, size, pos, line, x, y, frames, delay, rotation}. Imagine how bad this would be:
 
 ```js
 //                                           x, y, w,  h, frames, delay, rotation)
@@ -155,6 +159,26 @@ The "options in an object" approach is great because the options can be in any o
 sprite.addAni('imageFolder/spritesheet.png', { pos: [4, 6], frames: 11, delay: 50, rotation: 90 });
 ```
 
-I didn't want to impose learning object syntax or a bunch of magic constructor words like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, etc... with all their myriad of different valid constructor arguments.
+But when designing the `Sprite` constructor I didn't want to impose upon beginners the necessity of learning object syntax or a bunch of magic constructor spells like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, `PolygonSprite` etc. 
 
-So there's my long explanation on why the `Sprite` constructor is the way it is.
+If you're really dying to have something like this...
+
+```js
+new BoxSprite(x, y, w, h);
+new CircleSprite(x, y, d);
+new ChainSprite(x, y, lines);
+new PolygonSprite(x, y, lines);
+```
+
+...then you could always add this:
+
+```js
+window.BoxSprite = Sprite;
+window.CircleSprite = Sprite;
+window.ChainSprite = Sprite;
+window.PolygonSprite = Sprite;
+```
+
+_BUT_ I think those constructor names would be misleading because a `Sprite` object can have its physics body swapped out or removed. A `BoxSprite` won't necessarily always have a box shape collider. In a student's game they might want the sprite to have a collider sometimes and sometimes not have a collider. The way I see it, its like if you had a `Legs` class you wouldn't want `RunningLegs`, `SwimmingLegs`, and `JumpingLegs` constructors, you just use a `Legs` object to do all those different actions. You may see the different collider shape types more akin to `CowLegs`, `ChickenLegs`, `GooseLegs`, etc. but from a technical standpoint that's the wrong way to think about the `Sprite` class. A sprite is a sprite regardless of what collider shape it has. Cow legs are really different from Chicken legs and are NOT swap-able! Now I'm imagining a cow with chicken legs lol!
+
+So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed! 😄
