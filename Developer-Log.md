@@ -65,13 +65,13 @@ sprite.draw = () => {
 };
 ```
 
-The draw function can also be used to draw sprites in the p5.js draw loop:
+The draw function can then be used to draw sprites in the p5.js draw loop:
 
 ```js
 sprite.draw();
 ```
 
-But yet, `sprite.draw` is not getting and setting the same function! `sprite.draw` sets the user's custom `sprite._draw` function and `sprite.draw` gets the `sprite._display` function, which does some stuff before and after calling the default or user's custom `sprite._draw` function.
+But wait, `sprite.draw`, is actually a getter/setter and it's not getting and setting the same function! `sprite.draw` sets the user's custom `sprite._draw` function and `sprite.draw` gets the `sprite._display` function, which does some stuff before and after calling the default or user's custom `sprite._draw` function.
 
 ```js
 // p5.play source
