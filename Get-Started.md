@@ -31,11 +31,12 @@ This guide is for users that would like to use p5.play in their own projects loc
 
 2. Create a new folder for your p5.play game project.
 
-3. Download [p5.js](http://p5js.org/download/) as well as [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). Copy these files into your project folder.
+3. Download [p5.js](http://p5js.org/download/), [Planck.js](https://p5play.org/v3/planck.js) as well as [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). Copy these files into your project folder.
 
-4. Open from the empty example included in the p5.js complete distribution and link p5.play.
+4. Open from the empty example included in the p5.js complete distribution and link Planck.js and p5.play.
 
 ```html
+<script src="planck.js"></script>
 <script src="p5.play.js"></script>
 ```
 
@@ -47,6 +48,7 @@ This guide is for users that would like to use p5.play in their own projects loc
    <head>
      <title>p5.play Example</title>
      <script src="p5.js"></script>
+     <script src="planck.js"></script>
      <script src="p5.play.js"></script>  
      <script src="sketch.js"></script>
    </head>
@@ -82,6 +84,7 @@ npm i p5.play
   <body>
     <script src="node_modules/p5/lib/p5.js"></script>
     <script src="node_modules/p5/lib/addons/p5.sound.min.js"></script>
+    <script src="planck.js"></script>
     <script src="node_modules/p5.play/p5.play.js"></script>
     <script src="sketch.js"></script>
   </body>
