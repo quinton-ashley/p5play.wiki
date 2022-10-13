@@ -14,7 +14,7 @@ You can easily use p5.play on your own website by adding the following script ta
 <!-- Version 3 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
-<script src="https://p5play.org/v3/planck.js"></script>
+<script src="https://p5play.org/v3/planck.min.js"></script>
 <script src="https://p5play.org/v3/p5.play.js"></script>
 ```
 
