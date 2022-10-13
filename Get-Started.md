@@ -2,9 +2,13 @@ Before you start using p5.play you should be familiar with [p5.js][] and JavaScr
 
 You can find interactive examples and documentation at [p5play.org][].
 
+## Quick Start
+
+You can use this [template sketch](https://editor.p5js.org/quinton-ashley/sketches/szN_XdV5O) for the online p5.js editor to quickly start making your own games with p5.play.
+
 ## CDN links
 
-You can easily use p5.play by adding the following script tags to your html within the head or body tag.
+You can easily use p5.play on your own website by adding the following script tags to your html within the head or body tag.
 
 ```html
 <!-- Version 3 -->
