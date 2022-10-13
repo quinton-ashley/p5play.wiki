@@ -75,6 +75,7 @@ _Scroll down for Part 2_
 ```zsh
 cd path/to/your/ProjectFolder
 npm i p5.js
+npm i planck
 npm i p5.play
 ```
 
