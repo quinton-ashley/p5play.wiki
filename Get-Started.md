@@ -22,12 +22,12 @@ You can easily use p5.play on your own website by adding the following script ta
 <!-- Version 2 (Legacy) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
-<script src="https://p5play.org/lib/p5.play.js"></script>
+<script src="https://p5play.org/v2/p5.play.js"></script>
 ```
 
 ## Local/Offline p5.play Development
 
-This guide is for users that would like to use p5.play in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
+This guide is for users that would like to use p5.play v3 in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
 
 ## Part 1 *(without NPM)*
 
@@ -35,7 +35,7 @@ This guide is for users that would like to use p5.play in their own projects loc
 
 2. Create a new folder for your p5.play game project.
 
-3. Download [p5.js](http://p5js.org/download/), [Planck.js](https://p5play.org/v3/planck.js) as well as [p5.play.js](https://github.com/molleindustria/p5.play/archive/master.zip). Copy these files into your project folder.
+3. Download [p5.js](http://p5js.org/download/), [Planck.js](https://p5play.org/v3/planck.min.js) as well as [p5.play.js](https://p5play.org/v3/p5.play.js). Copy these files into your project folder.
 
 4. Open from the empty example included in the p5.js complete distribution and link Planck.js and p5.play.
 
@@ -52,6 +52,7 @@ This guide is for users that would like to use p5.play in their own projects loc
    <head>
      <title>p5.play Example</title>
      <script src="p5.min.js"></script>
+     <script src="p5.sound.min.js"></script>
      <script src="planck.min.js"></script>
      <script src="p5.play.js"></script>  
      <script src="sketch.js"></script>
@@ -101,13 +102,12 @@ npm i p5.play
 
 ```js
 function setup() {
-  createCanvas(800,400);
-  createSprite(400, 200, 50, 50);
+  createCanvas(800, 400);
+  new Sprite();
 }
 
 function draw() {
-  background(255,255,255);  
-  drawSprites();
+  background(255, 255, 255);
 }
 ```
 
