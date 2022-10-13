@@ -1,6 +1,6 @@
 Before you start using p5.play you should be familiar with [p5.js][] and JavaScript. If you're a total beginner I recommend trying my free [IntroToJS][] course.
 
-You can find interactive examples and documentation at [p5play.molleindustria.org][].
+You can find interactive examples and documentation at [p5play.org][].
 
 ## CDN links
 
@@ -116,9 +116,9 @@ function draw() {
 9. Optionally you can [download all the p5.play examples](https://github.com/molleindustria/p5.play/archive/refs/heads/gh-pages.zip).
 
 [p5.js]: http://p5js.org/get-started/
-[p5play.molleindustria.org]: https://molleindustria.github.io/p5.play/
+[p5play.org]: https://p5play.org/
 [IntroToJS]: https://github.com/quinton-ashley/IntroToJS
-[p5.play website]: https://molleindustria.github.io/p5.play/
+[p5.play website]: https://p5play.org
 [Visual Studio Code]: https://code.visualstudio.com/
 [npm]: https://nodejs.org/
 [Live Server extension]: https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
