@@ -37,14 +37,7 @@ This guide is for users that would like to use p5.play v3 in their own projects 
 
 3. Download [p5.js](http://p5js.org/download/), [Planck.js](https://p5play.org/v3/planck.min.js) as well as [p5.play.js](https://p5play.org/v3/p5.play.js). Copy these files into your project folder.
 
-4. Open from the empty example included in the p5.js complete distribution and link Planck.js and p5.play.
-
-```html
-<script src="planck.min.js"></script>
-<script src="p5.play.js"></script>
-```
-
-4. *OR* Create a new file called "index.html" from scratch and copy/paste this code into it.
+4. Create a new file called "index.html" from scratch and copy/paste this code into it.
 
 ```html
 <!DOCTYPE html>
@@ -117,8 +110,6 @@ function draw() {
 7. Right click on your "index.html" file and click "Open with Live Server".
 
 8. If a square appears on the webpage you are all set! Go on the [p5.play website][] to see examples.
-
-9. Optionally you can [download all the p5.play examples](https://github.com/molleindustria/p5.play/archive/refs/heads/gh-pages.zip).
 
 [p5.js]: http://p5js.org/get-started/
 [p5play.org]: https://p5play.org/
