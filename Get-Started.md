@@ -40,7 +40,7 @@ This guide is for users that would like to use p5.play in their own projects loc
 4. Open from the empty example included in the p5.js complete distribution and link Planck.js and p5.play.
 
 ```html
-<script src="planck.js"></script>
+<script src="planck.min.js"></script>
 <script src="p5.play.js"></script>
 ```
 
@@ -51,8 +51,8 @@ This guide is for users that would like to use p5.play in their own projects loc
 <html>
    <head>
      <title>p5.play Example</title>
-     <script src="p5.js"></script>
-     <script src="planck.js"></script>
+     <script src="p5.min.js"></script>
+     <script src="planck.min.js"></script>
      <script src="p5.play.js"></script>  
      <script src="sketch.js"></script>
    </head>
@@ -86,9 +86,9 @@ npm i p5.play
     <title>p5.play Example</title>
   </head>
   <body>
-    <script src="node_modules/p5/lib/p5.js"></script>
+    <script src="node_modules/p5/lib/p5.min.js"></script>
     <script src="node_modules/p5/lib/addons/p5.sound.min.js"></script>
-    <script src="planck.js"></script>
+    <script src="node_modules/planck/dist/planck.min.js"></script>
     <script src="node_modules/p5.play/p5.play.js"></script>
     <script src="sketch.js"></script>
   </body>
