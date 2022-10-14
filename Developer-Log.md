@@ -184,3 +184,28 @@ _BUT_ I think those constructor names would be misleading because a `Sprite` obj
 
 So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed? 😅 
 
+## Dev Log : October 13, 2022 : -s -ing -ed
+
+I will be releasing v3.1.0, a big update to p5.play, soon! This update will contain changes to the input system. I'm sorry to make these changes kind of late in p5.play v3's development but I think it's important p5.play uses the same verb conjugations for all timing related functions.
+
+I was inspired to make these changes because I'm adding a new paradigm for custom collide and overlap event handling that won't require the use of callback functions and can be used in `if` statements. This feature has been highly requested by my students!
+
+In technical terms, single frame initiative timing functions will use present simple tense naming. Continuous timing functions will use present continuous tense naming. Single frame cessation timing functions will use past simple tense naming. For example `collides`, `colliding`, and `collided`. This will allow users greater control over customizing collision and overlap event response!
+
+The past tense functions `pressed` and `held` will become alternatives to `released`. Their old functionality will be replaced by the new `presses` and `holds` functions. `presses` will return true on the first frame the user presses an input. `holds` will return true when the users holds an input for 12 frames (by default). The mouse functions for detecting hovering will be changed to `hovers`, `hovering`, and `hovered`.
+
+Here is an example of the new `collides` function in action. The "old way" will still work too.
+```js
+// old way
+player.collide(block, () => {
+  block.remove();
+});
+
+// new way
+if (player.collides(block)) {
+  block.remove()
+}
+```
+`collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target end. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
+
+You all can thank my wife for these naming changes, she's an English teacher!
