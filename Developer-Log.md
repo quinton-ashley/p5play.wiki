@@ -140,9 +140,9 @@ For the Sprite constructor I think it's pretty easy to remember the order of the
 
 ```
 (animation, position, dimensions, colliderType)
-                     width, height   // box
-                       diameter     // circle
-                        lines      // chains and polygons
+                     width, height             // box
+                       diameter                // circle
+                  sideLength, polygonName      // regular polygons
 ```
 
 However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {width, height, size, pos, line, x, y, frames, delay, rotation}. Imagine how bad this would be:
@@ -158,7 +158,7 @@ The "options in an object" approach is great because the options can be in any o
 sprite.addAni('imageFolder/spritesheet.png', { pos: [4, 6], frames: 11, delay: 50, rotation: 90 });
 ```
 
-But when designing the `Sprite` constructor I didn't want to impose upon beginners the necessity of learning object syntax or a bunch of magic constructor spells like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, `PolygonSprite` etc. 
+Bhen designing the `Sprite` constructor I didn't want to impose upon beginners the necessity of learning object syntax or a bunch of magic constructor spells like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, `PolygonSprite` etc. 
 
 If you're really dying to have something like this...
 
@@ -169,7 +169,7 @@ new ChainSprite(x, y, lines);
 new PolygonSprite(x, y, lines);
 ```
 
-...then you could always add this:
+...then you could always add this to your code:
 
 ```js
 window.BoxSprite = Sprite;
@@ -180,7 +180,7 @@ window.PolygonSprite = Sprite;
 
 _BUT_ I think those constructor names would be misleading because a `Sprite` object can have its physics body swapped out or removed. A `BoxSprite` won't necessarily always have a box shape collider. In a student's game they might want the sprite to have a collider sometimes and sometimes not have a collider. The way I see it, its like if you had a `Legs` class you wouldn't want `RunningLegs`, `SwimmingLegs`, and `JumpingLegs` constructors, you just use a `Legs` object to do all those different actions. You may see the different collider shape types more akin to `CowLegs`, `ChickenLegs`, `GooseLegs`, etc. which is understandable but from a technical standpoint that's the wrong way to think about the `Sprite` class. Cow legs are really different from chicken legs and are NOT swap-able! A sprite is a sprite regardless of what collider shape its physics body has.
 
-So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed? 😅 
+So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed it. 😅 
 
 ## Dev Log : October 13, 2022 : -s -ing -ed
 
