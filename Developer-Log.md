@@ -1,4 +1,4 @@
-## Dev Log : August 13, 2022 : Why p5.play?
+## Why p5.play? : August 13, 2022
 
 While I was working on p5.play v3 over the past few months I had a lot of time to think about why young students especially would benefit from learning p5.play before learning how to use Unity or Unreal Engine.
 
@@ -8,7 +8,7 @@ Secondly, Unity is great for experienced programmers that can type out a bunch o
 
 Thirdly, students can just focus on the code. Everything in a p5.play sketch has to be created programmatically. Although I do think having a simple level editor for placing sprites and sprite groups would be nice, and I might work on that in the future, it's also nice that in p5.play students don't also have to learn how to use a big editor app like Unity that has tons of advanced features and huge menus.
 
-## Dev Log : August 14, 2022 : The Importance of Documenting p5.play
+## The Importance of Documenting p5.play : August 14, 2022
 
 I've been working on the reference documentation for the p5.play website over the past few days. I created p5-mini to embed p5.js sketches with instance mode previews and even with 22 running on one page the performance is great.
 
@@ -18,7 +18,7 @@ One of my motivations for making p5.play v3, apart from the old versions being o
 
 So anyways, whether the p5.play reference pages work for people is just as important as important to me as whether the code works. I'm still working on it but if you have any comments on what I have so far please let me know!
 
-## Dev Log : August 14, 2022 : New Logo
+## New Logo : August 14, 2022
 
 ![old logo](https://p5play.org/v2/examples/assets/asterisk_normal0001.png)
 ↗️
@@ -26,7 +26,7 @@ So anyways, whether the p5.play reference pages work for people is just as impor
 
 The old p5.play logo was very cute and I'm still going to keep the little asterisk guy in the examples but I figured the it didn't really communicate what I'm trying to have p5.play v3 represent. I still want the logo to look fun but not too childish. p5.play has grown up a bit! The new logo communicates with its shape that this version of p5.play has some more advanced features but it is simple too, using only two flat colors.
 
-## Dev Log : August 25, 2022 : What is a Sprite? (more info)
+## What is a Sprite? (more info) : August 25, 2022
 
 A Sprite in p5.play is a container that can have visual components AND/OR a physics body.
 
@@ -182,7 +182,7 @@ _BUT_ I think those constructor names would be misleading because a `Sprite` obj
 
 So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed it. 😅 
 
-## Dev Log : October 13, 2022 : -s -ing -ed
+## Verb Consistency : October 13, 2022
 
 I will be releasing v3.1.0, a big update to p5.play, soon! This update will contain changes to the input system. I'm sorry to make these changes kind of late in p5.play v3's development but I think it's important p5.play uses the same verb conjugations for all timing related functions.
 
