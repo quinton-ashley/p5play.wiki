@@ -1,6 +1,6 @@
 For information about how to program with p5.play go to: [p5play.org][]
 
-# Local/Offline p5.play Development
+## Local/Offline p5.play Development
 
 This guide is for users that would like to use p5.play v3 in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
 
