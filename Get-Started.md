@@ -1,31 +1,6 @@
-Before you start using p5.play you should be familiar with [p5.js][] and JavaScript. If you're a total beginner I recommend trying my free [IntroToJS][] course.
+For information about how to program with p5.play go to: [p5play.org][]
 
-You can find interactive examples and documentation at [p5play.org][].
-
-## Quick Start
-
-You can use this [template sketch](https://editor.p5js.org/quinton-ashley/sketches/szN_XdV5O) for the online p5.js editor to quickly start making your own games with p5.play.
-
-## CDN links
-
-You can easily use p5.play on your own website by adding the following script tags to your html within the head or body tag.
-
-```html
-<!-- Version 3 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
-<script src="https://p5play.org/v3/planck.min.js"></script>
-<script src="https://p5play.org/v3/p5.play.js"></script>
-```
-
-```html
-<!-- Version 2 (Legacy) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/addons/p5.sound.min.js"></script>
-<script src="https://p5play.org/v2/p5.play.js"></script>
-```
-
-## Local/Offline p5.play Development
+# Local/Offline p5.play Development
 
 This guide is for users that would like to use p5.play v3 in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
 
