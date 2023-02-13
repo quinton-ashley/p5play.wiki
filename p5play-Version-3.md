@@ -1,22 +1,22 @@
-p5.play v3 takes full advantage of new JavaScript features added during the 7 years since p5.play was created. v3 also uses [planck.js](https://piqnt.com/planck.js/) behind the scenes to simulate physics, allowing for ~3x the amount of sprites on screen compared to v2!
+p5play v3 takes full advantage of new JavaScript features added during the 7 years since p5play was created. v3 also uses [planck.js](https://piqnt.com/planck.js/) behind the scenes to simulate physics, allowing for ~3x the amount of sprites on screen compared to v2!
 
 A ton of new features were added to version 3 so users could develop more interesting and complex games. Yet, it's just as easy, or even easier, to use v3 to make simple projects.
 
 ## Why v3?
 
-When I (@quinton-ashley) became the new p5.play project lead in May 2022, there hadn't been a major update to p5.play in seven years!
+When I (@quinton-ashley) became the new p5play project lead in May 2022, there hadn't been a major update to p5play in seven years!
 
-CODE.org's fork of p5.play contains many nice improvements, most notably the addition of rotatable rigid physics bodies. It has been used by millions of students all over the world! But despite being a great education platform, all previous versions of p5.play were a bit disappointing for students (and educators) that tried to make more complex games. Part of the problem was p5.play's inefficient physics simulation.
+CODE.org's fork of p5play contains many nice improvements, most notably the addition of rotatable rigid physics bodies. It has been used by millions of students all over the world! But despite being a great education platform, all previous versions of p5play were a bit disappointing for students (and educators) that tried to make more complex games. Part of the problem was p5play's inefficient physics simulation.
 
-On older computers frame draws were bottle-necked by GPU rendering, not scripting, so the developers of p5.play prioritized making a great education platform and didn't care so much about efficiency or accurate physic simulation. Yet, on modern computers, such as the M1 MacBook, 2D rendering is blazing fast. Scripting has become the bottleneck for JavaScript game development on modern hardware.
+On older computers frame draws were bottle-necked by GPU rendering, not scripting, so the developers of p5play prioritized making a great education platform and didn't care so much about efficiency or accurate physic simulation. Yet, on modern computers, such as the M1 MacBook, 2D rendering is blazing fast. Scripting has become the bottleneck for JavaScript game development on modern hardware.
 
 ## Backwards Compatibility?
 
-I created p5.play version 3 for the next generation of programmers! What does that mean?
+I created p5play version 3 for the next generation of programmers! What does that mean?
 
-JavaScript has changed a lot over the past seven years. With p5.play v2 my goal was to make a legacy version that retains full backwards compatibility while still majorly updating p5.play to use ES6 classes. ES6 came out in 2015 though... p5.play really should've been using them from the start.
+JavaScript has changed a lot over the past seven years. With p5play v2 my goal was to make a legacy version that retains full backwards compatibility while still majorly updating p5play to use ES6 classes. ES6 came out in 2015 though... p5play really should've been using them from the start.
 
-Because p5.play is first and foremost an educational platform, it needs to be able to teach students how to use the current version of JavaScript, not what JS programming used to be like. I want p5.play to be a useful and relevant tool for students and educators for many years to come. In order to achieve these goals, v3 can't retain backwards compatibility with older versions of p5.play.
+Because p5play is first and foremost an educational platform, it needs to be able to teach students how to use the current version of JavaScript, not what JS programming used to be like. I want p5play to be a useful and relevant tool for students and educators for many years to come. In order to achieve these goals, v3 can't retain backwards compatibility with older versions of p5play.
 
 ## Important Changes from v2
 
@@ -44,7 +44,7 @@ All properties with (x, y) components use the dot syntax `prop.x` and `prop.y` f
 
 ## Roadmap / Planning / To Do List
 
-<https://github.com/molleindustria/p5.play/projects/1>
+<https://github.com/molleindustria/p5play/projects/1>
 
 ## More Changes from v2
 
