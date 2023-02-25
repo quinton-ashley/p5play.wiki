@@ -22,11 +22,11 @@ Because p5play is first and foremost an educational platform, it needs to be abl
 
 All sprites have dynamic physics bodies that can collide by default.
 
-All sprites can sense mouse interactions: clicking, pressing, hovering, etc. The `mouseActive` boolean has no effect.
+All sprites with physics colliders can sense mouse interactions: clicking, pressing, hovering, etc. The `mouseActive` boolean has no effect.
 
 Groups don't just store sprites anymore, they can be used to create them! Sprites created using a group inherit traits of that group, this is a way for beginners to "soft extend" the Sprite class.
 
-All properties with (x, y) components use the dot syntax `prop.x` and `prop.y` for consistency. Previous versions inconsistently used the `propX` and `propY` paradigm, which is confusing for beginners.
+All properties with (x, y) components use the dot syntax `prop.x` and `prop.y` for consistency. Previous versions inconsistently used the `propX` and `propY` paradigm, which was confusing for beginners.
 
 ## New Features
 
@@ -44,7 +44,7 @@ All properties with (x, y) components use the dot syntax `prop.x` and `prop.y` f
 
 ## Roadmap / Planning / To Do List
 
-<https://github.com/molleindustria/p5play/projects/1>
+<https://github.com/users/quinton-ashley/projects/2/views/1>
 
 ## More Changes from v2
 
@@ -52,9 +52,9 @@ The default angle mode is now DEGREES. Changing it to RADIANS is also fully supp
 
 The Sprite/Group functions `bounce` and `displace` are deprecated. `collide` (`collides`, `colliding`, `collided`) will be used for all physics collision callbacks, `overlap` (`overlaps`, `overlapping`, `overlapped`) are used for non-colliding sprites.
 
-The Sprite constructor `new Sprite([ani], x, y, width|radius|lines, height, bodyType)` will auto-assign the shape of the collider based on the arguments it is provided. Shapes are 'box', 'circle', 'polygon', and 'chain'. planck physics body types are 'dynamic' [default], 'static', or 'kinematic'. Optionally an image label or animation label can be used as the first parameter. More details and examples will be provided in the reference docs. This updated constructor replaces v2's `setCollider` function.
+The Sprite constructor `new Sprite()` will auto-assign the shape of the collider based on the arguments it is provided. Shapes are 'box', 'circle', 'polygon', and 'chain'. planck physics body types are 'dynamic', 'static', or 'kinematic'. Optionally an image label or animation label can be used as the first parameter. More details and examples are provided in the Learn reference pages and docs. This updated constructor replaces v2's `setCollider` function.
 
-`sprite.addCollider` function will enable advanced users to create sprite physics bodies from multiple colliders.
+`sprite.addCollider` function enables advanced users to create physics bodies with multiple colliders.
 
 `sprite.touching` object was replaced by the `colliding` and `overlapping` functions.
 
@@ -74,11 +74,11 @@ The Sprite constructor `new Sprite([ani], x, y, width|radius|lines, height, body
 
 `group.clear` was removed, it was confusingly named and its function, removing sprites from a group but not from the sketch, is not very useful in any case that I can imagine. Sprites can be removed with the `group.remove` or `group.removeAll` functions.
 
-`sprite.rotateToDirection` was removed, just use `sprite.rotation = sprite.direction` in p5.js draw
+`sprite.rotateToDirection` was removed, just use `sprite.rotation = sprite.direction` in p5.js draw.
 
 ## planck variable access from Sprite
 
-For ease of use some properties of the Sprite's physics body are accessible via getters and setters of the Sprite class. The following properties were renamed to be more beginner/kid friendly.
+For ease of use, some properties of the Sprite's physics body are accessible via getters and setters of the Sprite class. The following properties were renamed to be more beginner/kid friendly.
 
 `restitution`, a scale from 0 to 1, is lawyer/physics professor speak for `bounciness`
 
