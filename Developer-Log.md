@@ -1,3 +1,7 @@
+## Project Roadmap
+
+https://github.com/quinton-ashley/p5play/projects/1
+
 ## Why p5.play? : August 13, 2022
 
 While I was working on p5.play v3 over the past few months I had a lot of time to think about why students should learn how to use p5.play.
