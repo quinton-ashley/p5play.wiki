@@ -44,7 +44,7 @@ All properties with (x, y) components use the dot syntax `prop.x` and `prop.y` f
 
 ## Roadmap / Planning / To Do List
 
-<https://github.com/users/quinton-ashley/projects/2/views/1>
+<https://github.com/quinton-ashley/p5play/projects/1>
 
 ## More Changes from v2
 
