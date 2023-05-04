@@ -22,7 +22,7 @@ I recommend using the p5play starter template instead! But if you can't use npm 
 
 3. Download [p5.js](http://p5js.org/download/), [Planck.js](https://p5play.org/v3/planck.min.js) as well as [p5play.js](https://p5play.org/v3/p5play.js). Copy these files into your project folder.
 
-4. Create a new file called "index.html" from scratch and copy/paste this code into it.
+4. Create a new file called "index.html" from scratch and copy/paste this code into it. The scripts must be loaded in the correct order for p5play to work.
 
 ```html
 <!DOCTYPE html>
