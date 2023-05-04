@@ -56,7 +56,7 @@ function draw() {
 
 7. Right click on your "index.html" file and click "Open with Live Server".
 
-8. If a square appears on the webpage you are all set! Go on the [p5play website][] to see examples.
+8. If a box shaped sprite appears on the webpage you are all set! Go on the [p5play website][] to learn more about how to use p5play.
 
 [p5.js]: http://p5js.org/get-started/
 [p5play.org]: https://p5play.org/
