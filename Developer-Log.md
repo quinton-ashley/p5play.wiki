@@ -8,7 +8,7 @@ While I was working on p5play v3 over the past few months I had a lot of time to
 
 First of course, JavaScript is commonly taught in AP CS Principles and similar courses. Using p5play is a great way for educators to introduce students to Object Oriented programming.
 
-Secondly, students can just focus on the code. Everything in a p5play sketch has to be created programmatically. Although I do think having a simple level editor for placing sprites and sprite groups would be nice, and I might work on that in the future, it's also nice that in p5play students don't also have to learn how to use a big editor app like Unity that has tons of advanced features and huge menus.
+Secondly, students can just focus on the code. Everything in a p5play sketch has to be created programmatically. Although I do think having a visual level editor for placing sprites would be nice, and I might work on that in the future, it's also nice that students don't also have to learn how to use a big editor app, like Unity which has tons of advanced features and huge menus.
 
 Thirdly, while Unity is great for experienced programmers that can type out a bunch of code before testing it, beginners benefit from being able to easily test each line they write. Beginners don't trust that they're doing the right thing unless they can see it work. I've heard from students with older computers that having to repeatedly wait, even a few seconds, for Unity to compile C# and load their game really hurts the beginner dev experience. By comparison, the immediacy of p5play is a huge asset.
 
