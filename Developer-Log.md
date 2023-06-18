@@ -34,18 +34,20 @@ The old p5play logo was very cute and I'm still going to keep the little asteris
 
 A Sprite in p5play is a container that can have visual components AND/OR a physics body.
 
-The original p5play used this design for the Sprite class and so do other modern game engines, even though historically the term "sprite" is more narrowly defined as a bit-map image that could move across a screen with hardware rendering. Kids don't have that preconception though.
+The new and old versions of p5play use this design for the Sprite class, and so do other modern game engines, even though historically the term "sprite" is more narrowly defined as a bit-map image that could move across a screen via hardware rendering. Kids don't have that preconception though.
 
-As teachers we must always be willing to challenge our preconceptions about how things _should_ work and be open to the possibilities of how things _could_ work. Building on what _was_ to teach what _is_. JavaScript itself and its programming paradigms are not set in stone.
+As teachers we must always be willing to challenge our preconceptions about how things _should_ work and be open to the possibilities of how things _could_ work. Building on what _was_ to teach what _is_. The JavaScript language itself embodies this philosophy, having received major feature updates in recent years. The JavaScript community is also, for better or worse, filled with independent thinkers that use varied programming paradigms. Thus, JavaScript programs made this year may look significantly different from JS programs made 10 years ago. That's not true for other languages like Java, which hasn't significantly changed since Java 8.
 
-In this Dev Log I'm going to give really in-depth and technical explanations of stuff that I think will be innate for kids learning p5play. It's a bit like how senior citizens must get a detailed step by step instructions on how to use an iPad but a three year old can unlock the screen and film themselves without even understanding the concept of a passcode... or numbers!
+In this Dev Log I'm going to give really in-depth and technical explanations of stuff that I've seen is innate for kids learning p5play.
 
 When young students want to create a sprite, the assumption I based p5play's new design on is that they also want a collider, so creating a sprite adds a box collider to the sprite by default. Not a super radical design choice for a physics based game engine right?
 
-On the first few [Sprite reference pages](https://p5play.org/learn/sprite.html) I actually have the mini-examples not use any inputs in the Sprite constructor. I did that because multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize how inputs must be ordered or refer to documentation. They're inherently not as readable and beginner friendly as verbosely setting property values.
+Throughout the codebase, I try to use sensible defaults so that users have to write the least amount of code possible.
+
+On the first few [Sprite reference pages](https://p5play.org/learn/sprite.html) I have mini-examples that don't use any inputs in the Sprite constructor or functions. My goal is to make the p5play learning curve as flat as possible by decreasing the knowledge and skill barriers required for students to start using p5play. Multi-parameter constructors and functions, even rigid ones with only one set of valid inputs, require the user to memorize how inputs must be ordered or refer to documentation. They're inherently not as readable and beginner friendly as verbosely setting property values. Also students are familiar with variables from Algebra class. They already understand that `=` sets the value of a variable.
 
 ```js
-let sprite = new Sprite();
+sprite = new Sprite();
 sprite.width = 40;
 sprite.height = 20;
 ```
@@ -57,7 +59,7 @@ let sprite = new Sprite();
 sprite.diameter = 50;
 ```
 
-This was not possible before JS property getters and setters were introduced! This is a bit remarkable for us seasoned programmers but it's irrelevant to beginner programmers. They think, "Why wouldn't setting the sprite's diameter make it have a circle collider?". Remember, they have no intellectual baggage regarding what properties, constructors, and methods are. Yet, when I learned how getters and setters could be used in JavaScript I had to replace my old mental model I had from using Java that functions were for doing stuff and properties were for storing stuff.
+This was not possible before JS property getters and setters were introduced! This is a bit remarkable for us seasoned programmers but it's irrelevant to beginner programmers. They think, "Why wouldn't setting the sprite's diameter make it have a circle collider?". Remember, they have no intellectual baggage regarding what properties, constructors, and methods are. Yet, when I learned how getters and setters could be used in JavaScript, I had to replace my old mental model I had from using Java that functions were for doing stuff and properties were for storing stuff.
 
 Another interesting use of getters and setters in p5play is with the custom draw function. Users can set custom draw functions for sprites like this:
 
@@ -87,7 +89,7 @@ set draw(val) {
 }
 ```
 
-Beginner programmers using p5play don't need to know or care that this is happening. In previous versions of p5play custom draw functions for sprite were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite, which is a bit cumbersome by comparison.
+Beginner programmers using p5play don't need to know or care that this is happening behind the scenes but it's necessary for the user not to re-implement all the code that's in the display function. In previous versions of p5play, custom draw functions for sprites were achieved by having the user actually set the `sprite.draw` property but then use `drawSprite(sprite);` which used the private `sprite.display` function for displaying the sprite, which is a bit cumbersome by comparison.
 
 Another clever use of getters and setters is with the `ani` property. Here's the old paradigm for changing the sprite's animation:
 
@@ -103,17 +105,30 @@ sprite.ani = 'jump';
 
 Isn't that cool?
 
-Anyways, back to the `Sprite` constructor, which can be used to define the collider because p5play sprites don't need to have a `p5.Image` or `SpriteAnimation`...
+I also deprecated `setSpeed` which used to take speed and direction angle parameters.
+
+```js
+sprite.setSpeed(5, 90);
+```
+
+Now users can set speed and direction separately, and the line order is not important!
+
+```js
+sprite.speed = 5;
+sprite.direction = 90;
+```
+
+Anyways, back to the `Sprite` constructor, which can be used to define the sprite's collider. p5play sprites don't need to have a `p5.Image` or `SpriteAnimation`.
 
 ```js
 let ball = new Sprite(x, y, d);
 ```
 
-...and also an image or animation can be added to a sprite after it gets created.
+An image or animation can be added to a sprite after it gets created.
 
 ```js
 let ball = new Sprite(x, y, d);
-ball.addImg(img);
+ball.image = img;
 ```
 
 The `Sprite` constructor can also be used with a loaded image or animation, from which it can derive the width and height of the collider.
@@ -149,7 +164,7 @@ For the Sprite constructor I think it's pretty easy to remember the order of the
                   sideLength, polygonName      // regular polygons
 ```
 
-However for SpriteAnimation atlases I went with the more standard "options in an object" approach which I think works well for something that has sooo many different options: {width, height, size, pos, line, x, y, frames, delay, rotation}. Imagine how bad this would be:
+Whenever possible I tried to keep functions simple and flexible. However, for SpriteAnimation Spritesheet atlases I went with the more standard "options in an object" approach, which I think works well for something that has sooo many different options: {width, height, size, pos, line, x, y, frames, delay, rotation}. Imagine how bad this would be:
 
 ```js
 //                                           x, y,   w, h, frames, delay, rotation)
@@ -162,7 +177,9 @@ The "options in an object" approach is great because the options can be in any o
 sprite.addAni('imageFolder/spritesheet.png', { pos: [4, 6], frames: 11, delay: 50, rotation: 90 });
 ```
 
-Bhen designing the `Sprite` constructor I didn't want to impose upon beginners the necessity of learning object syntax or a bunch of magic constructor spells like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, `PolygonSprite` etc.
+But this approach does require students to understand objects, so there are two other modes for loading animations, sequence and list, that don't require objects are simpler to use.
+
+When designing the `Sprite` constructor I didn't want to impose upon beginners the necessity of learning object syntax or a bunch of magic constructor spells like `ImageSprite`, `BoxSprite`, `CircleSprite`, `BoxImageSprite`, `CircleImageSprite`, `ChainSprite`, `PolygonSprite` etc.
 
 If you're really dying to have something like this...
 
@@ -182,7 +199,7 @@ window.ChainSprite = Sprite;
 window.PolygonSprite = Sprite;
 ```
 
-_BUT_ I think those constructor names would be misleading because a `Sprite` object can have its physics body swapped out or removed. A `BoxSprite` won't necessarily always have a box shape collider. In a student's game they might want the sprite to have a collider sometimes and sometimes not have a collider. The way I see it, its like if you had a `Legs` class you wouldn't want `RunningLegs`, `SwimmingLegs`, and `JumpingLegs` constructors, you just use a `Legs` object to do all those different actions. You may see the different collider shape types more akin to `CowLegs`, `ChickenLegs`, `GooseLegs`, etc. which is understandable but from a technical standpoint that's the wrong way to think about the `Sprite` class. Cow legs are really different from chicken legs and are NOT swap-able! A sprite is a sprite regardless of what collider shape its physics body has.
+_BUT_ I think those constructor names would be misleading because a `Sprite` object can have its physics body swapped out or removed. A `BoxSprite` won't necessarily always have a box shape collider. In a student's game they might want the sprite to have a collider sometimes and sometimes not have a collider. The way I see it, its like if you had a `Legs` class you wouldn't want `RunningLegs`, `SwimmingLegs`, and `JumpingLegs` constructors, you just use a `Legs` object to do all those different actions. You may see the different collider shape types more akin to `CowLegs`, `ChickenLegs`, `GooseLegs`, etc. which is understandable but from a technical standpoint that's the wrong way to think about the `Sprite` class. A sprite is a sprite regardless of what collider shape its physics body has.
 
 So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed it. 😅
 
@@ -210,6 +227,8 @@ if (player.collides(block)) {
 }
 ```
 
-`collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target end. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
+Note my preference for `if` statements over callbacks. `if` statements are taught at the beginning of any intro level programming class and are more readable.
+
+In the preceding example, `collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target end. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
 
 You all can thank my wife for these naming changes, she's an English teacher!
