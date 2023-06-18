@@ -24,7 +24,7 @@ On a personal note, one of my motivations for making p5play v3, apart from the o
 
 ![old logo](https://quinton-ashley.github.io/p5play-web-archive/v2/examples/assets/asterisk_normal0001.png)
 ↗️
-<img src="https://p5play.org/main/logo.svg" width="256" />
+<img src="https://p5play.org/assets/logo.svg" width="256" />
 
 The old p5play logo was very cute, and I'm still going to keep the little asterisk guy in the examples, but I figured it didn't communicate what I'm trying to have p5play v3 represent. I still want the logo to look fun but not too childish. p5play has grown up a bit! The new logo communicates with its shape that this version of p5play has some more advanced features but it is simple too, using only two flat colors.
 
