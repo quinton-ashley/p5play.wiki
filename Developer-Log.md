@@ -2,31 +2,45 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
-## Why p5play? : August 13, 2022
+## Upgrade v3.9 : July 22nd, 2023
 
-While I was working on p5play v3 over the past few months I had a lot of time to think about why students should learn how to use p5play.
+Officially introducing Joints! https://p5play.org/learn/joints.html
 
-First of course, JavaScript is commonly taught in AP CS Principles and similar courses. Using p5play is a great way for educators to introduce students to Object Oriented programming.
+On a personal note, v3.9 feels like the culmination of over a year's worth of work since I released v3. At the time, I was honestly worried that it could be a fruitless attempt to revive the project. :grimacing:
 
-Secondly, students can just focus on the code. Everything in a p5play sketch has to be created programmatically. Although I do think having a visual level editor for placing sprites would be nice, and I might work on that in the future, it's also nice that students don't also have to learn how to use a big editor app, like Unity which has tons of advanced features and huge menus.
+I'm so grateful that my new version has been embraced by so many people around the world. It's been a great gift to see all of your creations made with p5play! :gift:  Also, a few days ago I found out that CodeHS created a course called ["Introduction to Game Design with p5play"](https://codehs.com/course/gamedesign_p5play/overview) that includes videos and interactive lessons, cool stuff!
 
-Thirdly, while Unity is great for experienced programmers that can type out a bunch of code before testing it, beginners benefit from being able to easily test each line they write. Beginners don't trust that they're doing the right thing unless they can see it work. I've heard from students with older computers that having to repeatedly wait, even a few seconds, for Unity to compile C# and load their game really hurts the beginner dev experience. By comparison, the immediacy of p5play is a huge asset.
+This year I want to focus on growing this community. :relaxed:  I have BIG plans for mobile development! If you've enjoyed using p5play and appreciate my work, please consider supporting me on Patreon: https://www.patreon.com/p5play
 
-## The Importance of Documenting p5play : August 14, 2022
+## Verb Consistency : October 13, 2022
 
-I've been working on the reference documentation for the p5play website over the past few days. I created mie (mini editor) to embed p5.js sketches with instance mode previews. Even with 22 running on one page, the performance is great!
+I will be releasing v3.1.0, a big update to p5play, soon! This update will contain changes to the input system. I'm sorry to make these changes kind of late in p5play v3's development but I think it's important p5play uses the same verb conjugations for all timing related functions.
 
-I'm making these reference pages because most documentation pages are just a big info dump and not a good way for beginners to learn about code libraries. When I first started teaching CS, I constantly made the mistake of giving my students too much information at once. I learned that I have to give kids the minimum amount of information at each step in the learning process so they have space to think of questions and thus be more interested in seeking out answers. Teachers are storytellers in a sense. Giving too much info at once is ruining the story but going too slow/being too pedantic is boring too. I want my reference pages to be an online textbook that people can use to interactively learn about p5play at their own pace.
+I was inspired to make these changes because I'm adding a new paradigm for custom collide and overlap event handling that won't require the use of callback functions and can be used in `if` statements. This feature has been highly requested by my students!
 
-On a personal note, one of my motivations for making p5play v3, apart from the old versions being outdated, was so that I could provide young programmers the kind of extensive documentation that I wanted, but never got, from Apple when I tried to learn how to use their SpriteKit game engine for iOS back in 2014. Objective-C was already considered a crusty old language at the time, so that certainly didn't help. But Apple's documentation was so awful that if I was a less ~~stubborn~~ determined person I probably would've quit programming altogether. I did end up realizing that SpriteKit was too slow and debugging was impossible (you couldn't have more than a dozen debug sprites on the screen without it crashing or frame crawling), so I quit using it. I was duped by Apple's Developer's Conference videos of SpriteKit and I really should've tried Unity instead, since their documentation and tutorials are great. Fortunately I didn't let that experience put me off programming in general!
+In technical terms, single frame initiative timing functions will use present simple tense naming. Continuous timing functions will use present continuous tense naming. Single frame cessation timing functions will use past simple tense naming. For example `collides`, `colliding`, and `collided`. This will allow users greater control over customizing collision and overlap event response!
 
-## New Logo : August 14, 2022
+The past tense functions `pressed` and `held` will become alternatives to `released`. Their old functionality will be replaced by the new `presses` and `holds` functions. `presses` will return true on the first frame the user presses an input. `holds` will return true when the users holds an input for 12 frames (by default). The mouse functions for detecting hovering will be changed to `hovers`, `hovering`, and `hovered`.
 
-![old logo](https://quinton-ashley.github.io/p5play-web-archive/v2/examples/assets/asterisk_normal0001.png)
-↗️
-<img src="https://p5play.org/assets/logo.svg" width="256" />
+Here is an example of the new `collides` function in action. The "old way" will still work too.
 
-The old p5play logo was very cute, and I'm still going to keep the little asterisk guy in the examples, but I figured it didn't communicate what I'm trying to have p5play v3 represent. I still want the logo to look fun but not too childish. p5play has grown up a bit! The new logo communicates with its shape that this version of p5play has some more advanced features but it is simple too, using only two flat colors.
+```js
+// old way
+player.collide(block, () => {
+	block.remove();
+});
+
+// new way
+if (player.collides(block)) {
+	block.remove();
+}
+```
+
+Note my preference for `if` statements over callbacks. `if` statements are taught at the beginning of any intro level programming class and are more readable.
+
+In the preceding example, `collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target end. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
+
+You all can thank my wife for these naming changes, she's an English teacher!
 
 ## What is a Sprite? (more info) : August 25, 2022
 
@@ -212,32 +226,28 @@ _BUT_ I think those constructor names would be misleading because a `Sprite` obj
 
 So anyway there's my super long explanation on why the `Sprite` constructor is the way it is. Hope you enjoyed it. 😅
 
-## Verb Consistency : October 13, 2022
+## New Logo : August 14, 2022
 
-I will be releasing v3.1.0, a big update to p5play, soon! This update will contain changes to the input system. I'm sorry to make these changes kind of late in p5play v3's development but I think it's important p5play uses the same verb conjugations for all timing related functions.
+![old logo](https://quinton-ashley.github.io/p5play-web-archive/v2/examples/assets/asterisk_normal0001.png)
+↗️
+<img src="https://p5play.org/assets/logo.svg" width="256" />
 
-I was inspired to make these changes because I'm adding a new paradigm for custom collide and overlap event handling that won't require the use of callback functions and can be used in `if` statements. This feature has been highly requested by my students!
+The old p5play logo was very cute, and I'm still going to keep the little asterisk guy in the examples, but I figured it didn't communicate what I'm trying to have p5play v3 represent. I still want the logo to look fun but not too childish. p5play has grown up a bit! The new logo communicates with its shape that this version of p5play has some more advanced features but it is simple too, using only two flat colors.
 
-In technical terms, single frame initiative timing functions will use present simple tense naming. Continuous timing functions will use present continuous tense naming. Single frame cessation timing functions will use past simple tense naming. For example `collides`, `colliding`, and `collided`. This will allow users greater control over customizing collision and overlap event response!
+## The Importance of Documenting p5play : August 14, 2022
 
-The past tense functions `pressed` and `held` will become alternatives to `released`. Their old functionality will be replaced by the new `presses` and `holds` functions. `presses` will return true on the first frame the user presses an input. `holds` will return true when the users holds an input for 12 frames (by default). The mouse functions for detecting hovering will be changed to `hovers`, `hovering`, and `hovered`.
+I've been working on the reference documentation for the p5play website over the past few days. I created mie (mini editor) to embed p5.js sketches with instance mode previews. Even with 22 running on one page, the performance is great!
 
-Here is an example of the new `collides` function in action. The "old way" will still work too.
+I'm making these reference pages because most documentation pages are just a big info dump and not a good way for beginners to learn about code libraries. When I first started teaching CS, I constantly made the mistake of giving my students too much information at once. I learned that I have to give kids the minimum amount of information at each step in the learning process so they have space to think of questions and thus be more interested in seeking out answers. Teachers are storytellers in a sense. Giving too much info at once is ruining the story but going too slow/being too pedantic is boring too. I want my reference pages to be an online textbook that people can use to interactively learn about p5play at their own pace.
 
-```js
-// old way
-player.collide(block, () => {
-	block.remove();
-});
+On a personal note, one of my motivations for making p5play v3, apart from the old versions being outdated, was so that I could provide young programmers the kind of extensive documentation that I wanted, but never got, from Apple when I tried to learn how to use their SpriteKit game engine for iOS back in 2014. Objective-C was already considered a crusty old language at the time, so that certainly didn't help. But Apple's documentation was so awful that if I was a less ~~stubborn~~ determined person I probably would've quit programming altogether. I did end up realizing that SpriteKit was too slow and debugging was impossible (you couldn't have more than a dozen debug sprites on the screen without it crashing or frame crawling), so I quit using it. I was duped by Apple's Developer's Conference videos of SpriteKit and I really should've tried Unity instead, since their documentation and tutorials are great. Fortunately I didn't let that experience put me off programming in general!
 
-// new way
-if (player.collides(block)) {
-	block.remove();
-}
-```
+## Why p5play? : August 13, 2022
 
-Note my preference for `if` statements over callbacks. `if` statements are taught at the beginning of any intro level programming class and are more readable.
+While I was working on p5play v3 over the past few months I had a lot of time to think about why students should learn how to use p5play.
 
-In the preceding example, `collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target end. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
+First of course, JavaScript is commonly taught in AP CS Principles and similar courses. Using p5play is a great way for educators to introduce students to Object Oriented programming.
 
-You all can thank my wife for these naming changes, she's an English teacher!
+Secondly, students can just focus on the code. Everything in a p5play sketch has to be created programmatically. Although I do think having a visual level editor for placing sprites would be nice, and I might work on that in the future, it's also nice that students don't also have to learn how to use a big editor app, like Unity which has tons of advanced features and huge menus.
+
+Thirdly, while Unity is great for experienced programmers that can type out a bunch of code before testing it, beginners benefit from being able to easily test each line they write. Beginners don't trust that they're doing the right thing unless they can see it work. I've heard from students with older computers that having to repeatedly wait, even a few seconds, for Unity to compile C# and load their game really hurts the beginner dev experience. By comparison, the immediacy of p5play is a huge asset.
