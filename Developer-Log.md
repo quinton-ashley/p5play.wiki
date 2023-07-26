@@ -10,7 +10,7 @@ On a personal note, v3.9 feels like the culmination of over a year's worth of wo
 
 I'm so grateful that my new version has been embraced by so many people around the world. It's been a great gift to see all of your creations made with p5play! :gift:  Also, a few days ago I found out that CodeHS created a course called ["Introduction to Game Design with p5play"](https://codehs.com/course/gamedesign_p5play/overview) that includes videos and interactive lessons, cool stuff!
 
-In the coming months I want to focus on growing this community via social media. :relaxed:  I have BIG plans for mobile development! If you've enjoyed using p5play and appreciate my work, please consider supporting me on Patreon: https://www.patreon.com/p5play
+In the coming months I want to focus on growing this community via YouTube, Instagram, and TikTok. :relaxed:  I have BIG plans for mobile development! If you've enjoyed using p5play and appreciate my work, please consider supporting me on Patreon: https://www.patreon.com/p5play
 
 ## Verb Consistency : October 13, 2022
 
