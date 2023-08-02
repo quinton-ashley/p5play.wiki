@@ -2,6 +2,22 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## Thoughts on p5play's Future : August 2nd, 2023
+
+p5play v3's performance is great on my M1 MacBook, achieving 60fps fullscreen, full resolution, even with 300+ sprites on screen. But it leaves much to be desired on older hardware. Although, I am impressed that it can do ~60fps on my wife's iPhone 11, albeit with pretty low sprite counts.
+
+But v4's performance will be a game changer!
+
+When I started working on p5play v3, I knew that planck.js' performance was pretty bad but my main goal was to use the highest quality JS physics simulator available. v3 technically could've been made in 2018. It doesn't take advantage of WASM, which has been available in all modern browsers (including Safari) since March 2023. Since physics engines basically just doing a bunch of intensive math problems, WASM represents a huge leap in performance.
+
+Just a few months after I started working on p5play v3 though, I found out about Birch-san's box2d-wasm, the latest version of which is [liquidfun-play-2](https://github.com/Birch-san/liquidfun-play-2) which was released in 2022. It only has 26 stars on GitHub. I think it's so underrated cause it's even harder to use than planck.js, but it's truly on the cutting edge of performance and quality among JS physics engines. 
+
+The reason I didn't immediately stop working on p5play v3 to work on v4 is that I'd already put a ton of work into v3 and wanted to "finish" it. I also thought I'd make v4 a Pro version, only available to paying Patreon members. But if I had developed v3 and v4 concurrently and made any mistakes, it'd be prohibitively time consuming to do bug fixes for both versions. I opted to focus on making v3 solid first so I could use it as a base for v4. In hindsight that was a really good decision because user issue reports (especially from Raj Raizada, @ Tezumie, @ Day, and Caleb Foss) have been critical in helping me find bugs that I might've never encountered on my own. I also think to really compete with Phaser and Unity, p5play v4 will need to be free, cause v3 (planck) just doesn't perform well enough on older hardware.
+
+Also currently mobile app publishing on iPhone is prohibitively expensive for many students and schools. Apple requires developers pay them a $100 fee for the privilege of publishing apps. But that will change soon, since the EU ruled that Apple must allow other app stores on iOS. This is great news for p5play developers.
+
+Part of the problem with performance on iPhone was that for years I think Apple purposefully made iOS Safari's HTML5 canvas implementation slow, so that users could only download performant games from the Apple App Store. Currently every other browser on iOS must use WebKit (Safari) under the hood, due to Apple's restrictions. The EU also outlawed Apple's monopoly on iOS web browsing. My dream outcome for this is that Google will implement a completely custom version of Chrome on iOS, they'd write a better HTML5 canvas implementation which could cause Apple to improve theirs or perhaps Google will release a ChromeKit module for Swift.
+
 ## Upgrade v3.9 : July 22nd, 2023
 
 Officially introducing Joints! https://p5play.org/learn/joints.html
