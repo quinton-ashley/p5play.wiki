@@ -6,7 +6,7 @@ https://github.com/quinton-ashley/p5play/projects/1
 
 p5play v3 is basically finished! 🎊
 
-Its performance is great on my M1 MacBook, achieving 60fps fullscreen, full resolution, even with 300+ sprites on screen. But it leaves much to be desired on older hardware. Although, I am impressed that it can do ~60fps on my wife's iPhone 11, albeit with pretty low sprite counts.
+Its performance is great on my M1 MacBook, achieving 60fps fullscreen, full resolution, even with 500+ sprites on screen. But it leaves much to be desired on older hardware. Although, I am impressed that it can do ~60fps on my wife's iPhone 11, albeit with pretty low sprite counts.
 
 But p5play v4's performance will be a game changer!
 
