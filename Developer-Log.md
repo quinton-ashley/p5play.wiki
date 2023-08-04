@@ -18,19 +18,20 @@ The reason I didn't immediately stop working on p5play v3 to work on v4 is that 
 
 Also currently, mobile app publishing on iPhone is prohibitively expensive for many students and schools. Apple requires developers pay them a $100 fee for the privilege of publishing apps. But that will change soon, since the EU ruled that Apple must allow other app stores on iOS.
 
-Part of the problem with performance on iPhone was that for years I think Apple purposefully made iOS Safari's HTML5 canvas implementation slow, so that users could only download performant games from Apple's App Store. Currently every other browser on iOS must use WebKit (Safari) under the hood, due to Apple's restrictions. But the EU has also outlawed Apple's monopoly on iOS web browsing. My dream is that Google will implement a completely custom version of Chrome on iOS, they'd write a better HTML5 canvas implementation which could cause Apple to improve theirs or perhaps Google will release a ChromeKit module for Swift.
+Part of the problem with performance on iPhone was that for years I think Apple purposefully made iOS Safari's HTML5 canvas implementation slow, so that users could only download performant games from Apple's App Store. Currently every other browser on iOS must use WebKit (Safari) under the hood, due to Apple's restrictions. But the EU has also outlawed Apple's monopoly on iOS web browsing. My dream is that Google will implement a completely custom version of Chrome on iOS. They'd write a better HTML5 canvas implementation, which could cause Apple to improve theirs, or perhaps Google will release a ChromeKit module for Swift.
 
 All of this is great news for the future of p5play game development on mobile devices!
 
-But personally, the thought of implementing v4 right now, even with the benefit of using v3 as a base, is quite daunting. First, I'm going to release a p5play iOS app template, so that Patreon members can start experimenting on iPhone with v3. I also want to make a similar template for Android but it's outside my current skillset. I might have to commission another developer to help me with that.
+But personally, the thought of implementing v4 right now, even with the benefit of using v3 as a base, is quite daunting.
 
 Here's my plan for the future:
 
+- update the p5play.org homepage
 - finish editing and publish a few videos about p5play on social media
 - release a beta version iOS app template to Patreon members, enabling them to publish apps
 - publish the "p5play dev" iOS app, which is basically just the template app but it will enable users to develop games on iPhone for free
 - try to get more funding for p5play by reaching out to Universities
-- develop a full game using p5play and publish it on the App Store, so I can personally judge what the game dev experience is like
+- develop my own game using p5play and publish it on the App Store
 - start working on v4, I will post beta versions on Patreon
 - release v4 when it has full compatibility with v3 (which I'm hoping is possible)
 - make a p5play multiplayer hosting server
