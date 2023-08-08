@@ -2,6 +2,10 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## changeAni : August 3rd, 2023
+
+I had examples on p5play.org that used `sprite.ani = 'name'` to change which animation a sprite was currently displaying. I realized that's actually super confusing because the main purpose of `sprite.ani` is for users to easily access the sprite's current animation. I've changed all the examples so they use the `sprite.changeAni('name')` function for changing which animation the sprite displays and `sprite.ani` is only accessed, not set.
+
 ## The Future of p5play : August 2nd, 2023
 
 p5play v3 is basically finished! 🎊
