@@ -2,6 +2,14 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## Why does p5play have its own input system?
+
+p5.js has event functions such as [`mousePressed`](https://p5js.org/reference/#/p5/mousePressed) and [`keyPressed`](https://p5js.org/reference/#/p5/keyPressed) which give developers an easy way to respond to input events, similar to plain ol' JavaScript. But, it'd be a bit cumbersome to program combinatory input actions (Ex. do x when mouse pressing and the 'up' key being held) if developers were limited to these event functions.
+
+So p5.js also provides variables like [`mouseX`](https://p5js.org/reference/#/p5/mouseX) and [`key`](https://p5js.org/reference/#/p5/key) which developers can access in anywhere in their sketch. The problem is that games often require more precise tracking of what state the input is in, not just if a user is pressing a key or not.
+
+p5play has its own `InputDevice` paradigm that solves both of these issues, enabling developers to easily check for a combination of inputs and the status of the input. See the [Input page](https://p5play.org/learn/input) for examples.
+
 ## changeAni : August 3rd, 2023
 
 I had examples on p5play.org that used `sprite.ani = 'name'` to change which animation a sprite was currently displaying. I realized that's actually super confusing because the main purpose of `sprite.ani` is for users to easily access the sprite's current animation. I've changed all the examples so they use the `sprite.changeAni('name')` function for changing which animation the sprite displays and `sprite.ani` is only accessed, not set.
