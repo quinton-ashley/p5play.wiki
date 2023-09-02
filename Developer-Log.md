@@ -2,7 +2,7 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
-## Why does p5play have its own input system?
+## Why does p5play have its own input system? : September 3rd, 2023
 
 p5.js has event functions such as [`mousePressed`](https://p5js.org/reference/#/p5/mousePressed) and [`keyPressed`](https://p5js.org/reference/#/p5/keyPressed) which give developers an easy way to respond to input events, similar to plain ol' JavaScript. But, it'd be a bit cumbersome to program combinatory input actions (Ex. do x when mouse pressing and the 'up' key being held) if developers were limited to these event functions.
 
