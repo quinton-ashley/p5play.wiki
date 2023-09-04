@@ -14,3 +14,9 @@ Similar to Unity, with the free version of p5play there is no way to replace or 
 In the future though, p5play Patreon members will have the option to remove/replace the intro loading screen.
 
 Note that even when given the option to remove the "made with Unity" and similar intros, many professional game developers choose to keep it in their game as a way of crediting the game engine developers.
+
+## Is p5play's `kb` input system compatible with non-QWERTY keyboards?
+
+Yes! Some keyboards don't start with QWERTY on the top row, such as French AZERTY keyboards. Modern browsers map other keyboard layouts to the standard English QWERTY layout.
+
+That means in p5play the special `up`, `down`, `left`, `right` properties of `kb` that correspond to WASD on QWERTY keyboards, correspond to ZQSD on French AZERTY keyboard. This can be disabled by setting `p5play.standardizeKeyboard` to false. See [MDN's KeyboardEvent code documentation](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) for more info.
