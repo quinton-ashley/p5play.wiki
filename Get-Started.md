@@ -4,15 +4,19 @@ For information about how to program with p5play go to: [p5play.org][]
 
 This guide is for users that would like to use p5play v3 in their own projects locally, without the use of an online code editor. This takes a bit of time to setup but when you're done you will have a much smoother and faster development experience compared to using online editors.
 
+## Use p5play with VSCode
+
+Use the p5play extension for Visual Studio Code!
+
+https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode
+
+## Use p5lay with npm
+
 If you'd like to use p5play with npm simply use the p5play starter template! npm (node package manager) is a hub for all JavaScript packages and understanding the basics of how to use it is an important part of the JS development experience. I recomend using this starter template:
 
 https://github.com/quinton-ashley/p5play-template
 
-Also be sure to use the p5play extension for Visual Studio Code!
-
-https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode
-
-## Using p5play without npm
+## Use p5play without npm
 
 I recommend using the p5play starter template instead! But if you can't use npm for some reason, here's a guide for how to run p5play on your locally without using npm.
 
