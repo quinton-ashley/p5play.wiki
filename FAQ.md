@@ -32,7 +32,7 @@ Because p5.js requires sprites to be defined in the `setup` function, even if yo
 let mySprite;
 ```
 
-But this may be more trouble than it's worth. What if you could get rid of the `setup` function all together? You can with q5.js!
+But this may be more trouble than it's worth. What if you could get rid of the `setup` function all together? You can with [q5.js](https://github.com/quinton-ashley/q5.js)!
 
 ```js
 new Q5();
