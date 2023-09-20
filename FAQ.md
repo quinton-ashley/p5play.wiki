@@ -20,3 +20,28 @@ Note that even when given the option to remove the "made with Unity" and similar
 Yes! Some keyboards don't start with QWERTY on the top row, such as French AZERTY keyboards. Modern browsers map other keyboard layouts to the standard English QWERTY layout.
 
 That means in p5play the special `up`, `down`, `left`, `right` properties of `kb` that correspond to WASD on QWERTY keyboards, correspond to ZQSD on French AZERTY keyboard. This can be disabled by setting `p5play.standardizeKeyboard` to false. See [MDN's KeyboardEvent code documentation](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) for more info.
+
+## Why does VSCode auto-completion only work inside the p5.js setup function?
+
+Because p5.js requires sprites to be defined in the `setup` function, even if you define the sprite's variable on the file level, VSCode still sees it as `undefined` outside the scope of the `setup` function. To fix this in p5.js define the types of your variables with JSDoc comments:
+
+```js
+/**
+ * @type {Sprite}
+ */
+let mySprite;
+```
+
+But this may be more trouble than it's worth. What if you could get rid of the `setup` function all together? You can with q5.js!
+
+```js
+new Q5();
+
+let mySprite = new Sprite();
+
+function draw() {
+  mySprite.color = 'blue';
+}
+```
+
+Now you can enjoy auto-complete in any function, since the `mySprite` variable was declared as a `Sprite` on the file level.
