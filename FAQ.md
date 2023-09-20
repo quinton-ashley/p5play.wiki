@@ -21,6 +21,23 @@ Yes! Some keyboards don't start with QWERTY on the top row, such as French AZERT
 
 That means in p5play the special `up`, `down`, `left`, `right` properties of `kb` that correspond to WASD on QWERTY keyboards, correspond to ZQSD on French AZERTY keyboard. This can be disabled by setting `p5play.standardizeKeyboard` to false. See [MDN's KeyboardEvent code documentation](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) for more info.
 
+## How do I enable auto-completion in Visual Studio Code?
+
+In your project folder use npm or bun to install `@types/p5` and `p5play`, then add this "jsconfig.json" file:
+
+```js
+ {
+  "compilerOptions": {
+    "target": "ESNext"
+  },
+  "include": [
+    "*.js", "**/*.js",
+    "node_modules/@types/p5/global.d.ts",
+    "node_modules/p5play/p5play.d.ts"
+  ]
+}
+```
+
 ## Why does VSCode auto-completion only work inside the p5.js setup function?
 
 Because p5.js requires sprites to be defined in the `setup` function, even if you define the sprite's variable on the file level, VSCode still sees it as `undefined` outside the scope of the `setup` function. To fix this in p5.js define the types of your variables with JSDoc comments:
@@ -44,4 +61,4 @@ function draw() {
 }
 ```
 
-Now you can enjoy auto-complete in any function, since the `mySprite` variable was declared as a `Sprite` on the file level.
+Now you can enjoy VSCode auto-completion in any function, since the `mySprite` variable was declared as a `Sprite` on the file level.
