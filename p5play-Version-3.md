@@ -2,15 +2,15 @@ p5play v3 takes full advantage of new JavaScript features added during the 7 yea
 
 It's the successor to p5.play (v1), which was created by Paolo Pedercini and other collaborators including Brad Buchanan, Atul Varma, and Jared Sprague. p5play (v3) uses portions of the original APIs but the underlying code was completely rewritten.
 
-A ton of new features were added to version 3 so users could develop more interesting and complex games. Yet, it's just as easy, or even easier, to use v3 to make simple projects.
+A ton of new features were added to version 3 so users could develop more interesting and complex games. Yet, it's just as easy, or in some cases even easier, to use v3 to make simple projects.
 
 ## Why v3?
 
 When I (@quinton-ashley) became the new p5play project lead in May 2022, there hadn't been a major update to p5play in seven years!
 
-CODE.org's fork of p5play contains many nice improvements, most notably the addition of rotatable rigid physics bodies. It has been used by millions of students all over the world! But despite being a great education platform, all previous versions of p5play were a bit disappointing for students (and educators) that wanted to make more complex games. Part of the problem was p5play's inefficient physics simulation.
+CODE.org's fork of p5play contains many nice improvements, most notably the addition of rotatable rigid physics bodies. It has been used by millions of students all over the world! But despite being a great education platform, previous versions of p5play were a bit disappointing for students (and educators) that wanted to make more complex games. Part of the problem was p5play's inefficient physics simulation.
 
-On older computers frame draws were bottle-necked by GPU rendering, not scripting, so the developers of p5play prioritized making a great education platform and didn't care so much about efficiency or accurate physic simulation. Yet, on modern computers, even on mobile devices, 2D canvas rendering is blazing fast. Scripting has become the bottleneck for JavaScript game development on modern hardware.
+On older computers GPU rendering was the bottleneck, not scripting, so the developers of p5play prioritized making a great education platform and didn't care so much about efficiency or accurate physic simulation. Yet, on modern computers, even on mobile devices, 2D canvas rendering is blazing fast.
 
 ## Backwards Compatibility?
 
