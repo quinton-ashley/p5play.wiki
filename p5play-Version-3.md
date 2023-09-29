@@ -70,8 +70,6 @@ The Sprite constructor `new Sprite()` will auto-assign the shape of the collider
 
 `sprite.originalWidth` and `sprite.originalHeight` were removed because they seem unnecessary for most use cases. If users need these properties for a game they can easily add them.
 
-`group.clear` was removed, it was confusingly named and its function, removing sprites from a group but not from the sketch, is not very useful in any case that I can imagine. Sprites can be removed with the `group.remove` or `group.removeAll` functions.
-
 `sprite.rotateToDirection` was removed, just use `sprite.rotation = sprite.direction` in p5.js draw.
 
 ## planck variable access from Sprite
