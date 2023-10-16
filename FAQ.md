@@ -40,9 +40,9 @@ In your project folder use npm or bun to install `@types/p5` and `p5play`, then 
 
 ## Why does VSCode auto-completion only work inside the p5.js setup function?
 
-Because p5.js requires sprites to be defined in the `setup` (or `preload`) function. So even if you define the sprite's variable on the file level, VSCode still sees it as `undefined` outside the scope of the function it was set a to a `new Sprite` in.
+Because p5.js requires sprites to be defined in the `setup` (or `preload`) function. So even if you define the sprite's variable on the file level, VSCode still sees it as `undefined` outside the scope of the function it was assigned `new Sprite()`.
 
-To fix this problem in p5.js define your variable's type with JSDoc comments:
+To fix this problem in p5.js define your variable's type with a JSDoc comment:
 
 ```js
 /**
