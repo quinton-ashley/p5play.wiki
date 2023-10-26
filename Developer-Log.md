@@ -2,6 +2,26 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## The Elusiveness of Stability : October 26, 2023
+
+For the past 2 months, as soon as I fixed an issue with p5play I'd discover another one! 🐞🐛🪲🪳🪳🪳🪳😭
+
+It felt like I'd never be able to finish this update... and yet here we are. 😮‍💨 
+
+User error reporting has been integral to my development p5play. But over the past months I’ve gotten many reports like “this worked before and now it doesn’t!” Not good! 😢
+
+p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over new features.
+
+The trouble is, I've seemingly already stamped out p5play's simple bugs, so the remaining issues have been increasingly complex to solve. Sometimes I think I’ve solved one issue, only for my “solution” to have unintended negative consequences! Several of my previous updates to p5play suffered from regressions, so I’m going to slow the rate of mainline releases and make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
+
+It's important to me that people have a good experience using something I've put so much time into developing. So it's been a bit demoralizing to find so many mistakes in my code. But as the old saying goes, "You have to break a few eggs to make an omelette!", which means "In order to achieve something, it's inevitable and necessary that some mistakes are made or some sacrifices must occur." 🥚
+
+So please continue reporting any issues with p5play on Discord or GitHub, it really helps me out!
+
+And yeah... it seems like every couple months I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
+
+But now I really do think that p5play is like 95% finished and mostly bug free. 😅🤞 I hope you all enjoy it!
+
 ## Why does p5play have its own input system? : September 3rd, 2023
 
 p5.js has event functions such as [`mousePressed`](https://p5js.org/reference/#/p5/mousePressed) and [`keyPressed`](https://p5js.org/reference/#/p5/keyPressed) which give developers an easy way to respond to input events, similar to plain ol' JavaScript. But, it'd be a bit cumbersome to program combinatory input actions (Ex. do x when mouse pressing and the 'up' key being held) if developers were limited to these event functions.
