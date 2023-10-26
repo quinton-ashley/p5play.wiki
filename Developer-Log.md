@@ -20,7 +20,7 @@ So please continue reporting any issues with p5play on Discord or GitHub, it rea
 
 And yeah... it seems like every couple months I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
 
-But now I really do think that p5play is 95% of what I'd like it to be, and mostly bug free. 😅🤞 I hope you all enjoy it!
+But now I really think that p5play has 95% of the features I wanted it to have. 😅🤞 I hope you all enjoy it!
 
 ## Why does p5play have its own input system? : September 3rd, 2023
 
