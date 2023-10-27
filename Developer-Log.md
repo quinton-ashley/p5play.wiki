@@ -6,21 +6,18 @@ https://github.com/quinton-ashley/p5play/projects/1
 
 For the past 2 months, as soon as I fixed an issue with p5play I'd find another one... 🐞🐛🪲🪳🪳🪳🪳😭
 
-It felt like I'd never be able to finish this update, and yet here we are! 😅 
+It felt like I'd never be able to finish this update, and yet here we are! 😅
 
-User error reporting has been integral to the development of p5play. But recently I’ve gotten a few reports like “this worked before and now it doesn’t!” Not good! 😢
-
-p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over new features. The rate of mainline releases will decrease, and I'll make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
-
-It's a bit demoralizing to find mistakes in my code. But as the old saying goes, "You have to break a few eggs to make an omelette!", which means "In order to achieve something, it's inevitable and necessary that some mistakes are made or some sacrifices must occur." 🥚
-
-So please continue reporting any issues with p5play on Discord or GitHub, it really helps me out!
-
-And yeah... it seems like every couple months I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
-
+And yeah... it seems like every month I re-announce that p5play v3 is "quite nearly finished"TM, 😆 but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
 https://github.com/quinton-ashley/p5play/issues/260
 
-Anyways I hope you all enjoy the update!
+But p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over adding new features. The rate of mainline releases will decrease, and I'll make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
+
+It's a bit demoralizing to find mistakes in my code, but as the old saying goes, "You have to break a few eggs to make an omelette!". That means, "In order to achieve something, it's inevitable and necessary that some mistakes are made or some sacrifices must occur." 🥚🍳
+
+So please continue reporting any issues with p5play on Discord or GitHub, it really helps me out.
+
+My #1 goal is to make using p5play a great experience, so I hope you all enjoy the update! 🎊
 
 ## Why does p5play have its own input system? : September 3rd, 2023
 
