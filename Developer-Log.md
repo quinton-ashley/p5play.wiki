@@ -8,7 +8,7 @@ For the past 2 months, as soon as I fixed an issue with p5play I'd find another 
 
 It felt like I'd never be able to finish this update, and yet here we are! 😅
 
-And yeah... it seems like every month I re-announce that p5play v3 is "quite nearly finished"TM, 😆 but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
+And yeah... it seems like every month I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
 https://github.com/quinton-ashley/p5play/issues/260
 
 But p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over adding new features. The rate of mainline releases will decrease, and I'll make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
