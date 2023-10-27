@@ -4,23 +4,23 @@ https://github.com/quinton-ashley/p5play/projects/1
 
 ## The Elusiveness of Stability : October 26, 2023
 
-For the past 2 months, as soon as I fixed an issue with p5play I'd discover another one. 🐞🐛🪲🪳🪳🪳🪳😭
+For the past 2 months, as soon as I fixed an issue with p5play I'd find another one... 🐞🐛🪲🪳🪳🪳🪳😭
 
-It felt like I'd never be able to finish this update... and yet here we are! 😮‍💨 
+It felt like I'd never be able to finish this update, and yet here we are! 😅 
 
-User error reporting has been integral to my development of p5play. But over the past months, I’ve gotten a few reports like “this worked before and now it doesn’t!” Not good! 😢
+User error reporting has been integral to the development of p5play. But recently I’ve gotten a few reports like “this worked before and now it doesn’t!” Not good! 😢
 
-p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over new features.
+p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over new features. The rate of mainline releases will decrease, and I'll make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
 
-The trouble is, I've seemingly already stamped out p5play's simple bugs, so the remaining issues have been increasingly complex to solve. Sometimes I think I’ve solved one issue, only for my “solution” to have unintended negative consequences! Several of my previous updates to p5play suffered from regressions, so I’m going to slow the rate of mainline releases and make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
-
-It's important to me that people have a good experience using something I've put so much time into developing. So it's been a bit demoralizing to find so many mistakes in my code. But as the old saying goes, "You have to break a few eggs to make an omelette!", which means "In order to achieve something, it's inevitable and necessary that some mistakes are made or some sacrifices must occur." 🥚 And software like p5play can never truly be complete anyway.
+It's a bit demoralizing to find mistakes in my code. But as the old saying goes, "You have to break a few eggs to make an omelette!", which means "In order to achieve something, it's inevitable and necessary that some mistakes are made or some sacrifices must occur." 🥚
 
 So please continue reporting any issues with p5play on Discord or GitHub, it really helps me out!
 
 And yeah... it seems like every couple months I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
 
-But now I really think that p5play has 95% of the features I wanted it to have. 😅🤞 I hope you all enjoy it!
+https://github.com/quinton-ashley/p5play/issues/260
+
+Anyways I hope you all enjoy the update!
 
 ## Why does p5play have its own input system? : September 3rd, 2023
 
@@ -56,7 +56,7 @@ All of this is great news for the future of p5play game development on mobile de
 
 But personally, the thought of implementing v4 right now, even with the benefit of using v3 as a base, is quite daunting.
 
-Here's my plan for the future:
+Here are my plans for the future (in no particular order):
 
 - update the p5play.org homepage
 - finish editing and publish a few videos about p5play on social media
