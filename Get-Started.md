@@ -6,6 +6,10 @@ This guide is for users that would like to use p5play v3 in their own projects l
 
 ## Use p5play with VSCode
 
+If you have a Chromebook, here's how you can us VSCode.
+
+https://code.visualstudio.com/blogs/2020/12/03/chromebook-get-started
+
 Use the p5play extension for Visual Studio Code!
 
 https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode
