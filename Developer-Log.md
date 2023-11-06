@@ -2,6 +2,31 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## Collision and Overlap Handling : November 6, 2023
+
+I recently did a big overhaul of the collision and overlap system in p5play v3.15, but I still think I could do better.
+
+The main issue with the previous system, in v3.14 and before, was inside the sprites' `_step` function, which gets run on every physics world step. If a callback was not found between the sprites, it'd search between their groups starting from their first group: allSprites, not good. Searching for callbacks on every frame is so inefficient, especially when one might not even exist. It'd actually search twice, since the order of inputs to the callback function matters.
+
+In the new system, I solved the issue by using more memory to save sprite-to-group or group-to-group contact callbacks inside every sprite in a group. The contact relationships of the group are inherited by any sprite added to it as well.
+
+But let's take a look at the following example:
+
+```js
+let group0 = new Group();
+let group1 = new Group();
+
+let spriteA = new group0.Sprite();
+let spriteB = new group1.Sprite();
+
+group0.overlaps(group1, cb1);
+spriteA.overlaps(spriteB, cb0);
+```
+
+Only `cb0` would get run on overlap. In the new system, if the last two lines are reversed then the group overlap would override the sprite overlap, but I don't like that.
+
+I want to implement a contact handling system that could run both overlap callbacks.
+
 ## The Elusiveness of Stability : October 26, 2023
 
 For the past 2 months, as soon as I fixed an issue with p5play I'd find another one... 🐞🐛🪲🪳🪳🪳🪳😭
