@@ -2,6 +2,20 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## NEW and improved! : November 22, 2023
+
+The new collision and overlap handling system is so much simpler and just better in every way than the previous ones. After I figured it out I thought "Why hadn't I thought of this before?" but such clarity was only achieved after slogging through 2 months of refactoring. I was not having a good time by the end of it lol but it really had to be done. I'm quite happy with the results!
+
+There were unfortunately quite a few bugs with v3.16 though, despite all my new tests, but v3.17 is finally holding water. I might even mark the next release as stable if I'm brave enough.
+
+Until now, I actually haven't attempted to create a full game with p5play myself. And yeah it's been great to analyze the library as a whole, after spending so long hyper-focussing on individual parts.
+
+My biggest issue with p5.js in terms of workflow is the necessity of the `preload` and `setup` functions, because then variables often need to be created on the file level but defined separately. In q5 I've implemented a global mode. Just put `new Q5()` at the top of a sketch and everything you'd normally put in `preload` can go after that. The `setup` function still runs after loading is complete. I found that it's necessary to create sprites in `setup` if they use group animations, which need to be loaded before they are be copied internally for the sprite.
+
+Using q5's global mode is so nice now, I'm definitely going to make a YouTube video about it.
+
+I'm also excited about implementing feature #278. Originally I had thought to make it a canvas preset but now I want it to be more customizable, so it should be in its own class, perhaps `OnScreenController`. If anyone wants to help me with that please let me know!
+
 ## Collision and Overlap Handling : November 6, 2023
 
 I recently did a big overhaul of the collision and overlap system in p5play v3.15, but I still think I could do better.
