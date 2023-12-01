@@ -8,13 +8,13 @@ The new collision and overlap handling system is so much simpler and just better
 
 There were unfortunately quite a few bugs with v3.16 though, despite all my new tests, but v3.17 is finally holding water. I might even mark the next release as stable if I'm brave enough.
 
-Until now, I actually haven't attempted to create a full game with p5play myself. And yeah it's been great to analyze the library as a whole, after spending so long hyper-focussing on individual parts.
+Until now, I actually haven't attempted to create a full game with p5play myself. It's been great to analyze the library as a whole, after spending so long hyper-focussing on individual parts.
 
 My biggest issue with p5.js in terms of workflow is the necessity of the `preload` and `setup` functions, because it forces users to create variables on the file level but define them separately. In q5 I've implemented a global mode that solves this issue. Just put `new Q5()` at the top of a sketch and everything you'd normally put in `preload` can go after that. If a `setup` function is defined it will run after loading is complete. (I found that it's necessary to create sprites in `setup` if they use group animations, which need to be loaded before they are be copied internally for the sprite.)
 
 Using q5's improved global mode is so nice, I'm definitely going to make a YouTube video about it!
 
-I'm also excited about implementing feature #278. Originally I had thought to make on-screen controllers a canvas preset but now I think it should be more customizable, which necessitates a class, perhaps named `OnScreenController`. If anyone wants to help me with that please let me know!
+I'm also excited about implementing feature #278. Originally I had thought to make on-screen controllers a canvas preset but now I think it should be more customizable, which necessitates a class, perhaps named `OnScreenController`. If anyone wants to help me with that please let me know! https://github.com/quinton-ashley/p5play/issues/278
 
 ## Collision and Overlap Handling : November 6, 2023
 
