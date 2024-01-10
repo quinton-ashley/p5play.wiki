@@ -68,3 +68,22 @@ function draw() {
 ```
 
 Now you can enjoy VSCode auto-completion in any function, since the `mySprite` variable was declared as a `Sprite` on the file level.
+
+## Why isn't my Third Party controller working correctly?
+
+Unfortunately, some Third Party manufacturers fail to use HTML5 Gamepad API standard mappings.
+
+p5play supports non-standard mappings, but you'll have to remap the controller yourself. Here's the standard mapping for reference:
+
+<https://github.com/quinton-ashley/p5play/blob/3.18.9/p5play.js#L9391>
+
+Here's a simple example of how you could do a remapping:
+
+```js
+if (contro.id.includes('GuliKit')) {
+	contro._btns.a = 1;
+	contro._btns.b = 0;
+	contro._btns.x = 3;
+	contro._btns.y = 2;
+}
+```
