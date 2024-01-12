@@ -26,7 +26,7 @@ If you want to keep p5play updated, install [bun](https://bun.sh/) or [npm](http
 
 ## Use p5lay with npm
 
-If you'd like to use p5play with npm simply use the p5play starter template! npm (node package manager) is a hub for all JavaScript packages and understanding the basics of how to use it is an important part of the JS development experience. I recomend using this starter template:
+If you'd like to use p5play with npm simply use the p5play starter template! npm (node package manager) is a hub for all JavaScript packages and understanding the basics of how to use it is an important part of the JS development experience. I recommend using this starter template:
 
 https://github.com/quinton-ashley/p5play-template
 
@@ -38,7 +38,7 @@ I recommend using the p5play starter template instead! But if you can't use npm 
 
 2. Create a new folder for your p5play game project.
 
-3. Download [p5.js](http://p5js.org/download/), [Planck.js](https://p5play.org/v3/planck.min.js) as well as [p5play.js](https://p5play.org/v3/p5play.js). Copy these files into your project folder.
+3. Download [p5.js](http://p5js.org/download/), [planck.js](https://p5play.org/v3/planck.min.js) as well as [p5play.js](https://p5play.org/v3/p5play.js). Copy these files into your project folder.
 
 4. Create a new file called "index.html" from scratch and copy/paste this code into it. The scripts must be loaded in the correct order for p5play to work.
 
