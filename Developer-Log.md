@@ -2,29 +2,48 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
-## NEW and improved! : November 22, 2023
+## Mobile Dev Progress Update : January 16, 2023
 
-The new collision and overlap handling system is so much simpler and just better in every way than the previous ones. After I figured it out I thought "Why hadn't I thought of this before?" but such clarity was only achieved after slogging through 2 months of refactoring. I was not having a good time by the end of it lol but it really had to be done. I'm quite happy with the results!
+Back in August, I had _rather naively_ hoped to release a p5play iOS app template in late September. But a LOT of work needed to be done before I could provide p5play users a proper mobile development experience.
 
-There were unfortunately quite a few bugs with v3.16 though, despite all my new tests, but v3.17 is finally holding water. I might even mark the next release as stable if I'm brave enough.
+Here's a summary of my progress:
+
+- [✅] achieved feature parity between q5.js, a smaller and faster implementation of the 2D p5.js API, and p5.js v1.9.0
+- [✅] implemented a text image caching system that improved rotated text performance by 90x
+- [✅] refactored the core of p5play, its contact (collision and overlap) handling system, for better readability and performance
+- [✅] fixed all known issues with p5play, the next release will be marked as stable
+- [✅] wrote the p5play Novice and Professional licenses, which will legally enable app store publishing
+
+This is what I plan to do by the end of this month:
+
+- [ ] implement p5play input functions `presses`, `pressing`, `released` for touch objects
+- [ ] release the iOS app template project for Patreon members
+- [ ] add mobile development features to the p5play Visual Studio Code extension
+- [ ] publish the "p5play dev" iOS app that will enable users to test out their projects on mobile for free
+
+## NEW and improved contact handling! : November 22, 2023
+
+My second attempt at creating a new collision and overlap handling system is so much simpler and just better in every way than the previous ones. After I figured it out I thought, "Why hadn't I thought of this before?", but such clarity was only achieved after slogging through 2 months of refactoring. I was not having a good time by the end of it lol but it really had to be done and I'm quite happy with the results!
+
+There were unfortunately quite a few bugs with v3.16 though, despite all my new tests. v3.17 is finally holding water though!
+
+## q5.js global mode workflow upgraded : November 22, 2023
 
 Until now, I actually haven't attempted to create a full game with p5play myself. It's been great to analyze the library as a whole, after spending so long hyper-focussing on individual parts.
 
-My biggest issue with p5.js in terms of workflow is the necessity of the `preload` and `setup` functions, because it forces users to create variables on the file level but define them separately. In q5 I've implemented a global mode that solves this issue. Just put `new Q5()` at the top of a sketch and everything you'd normally put in `preload` can go after that. If a `setup` function is defined, it'll run after loading is complete. (I found that it's necessary to create sprites in `setup` if they use group animations, which need to be loaded before they're copied internally for use by group sprites.)
+My biggest issue with p5.js in terms of workflow, is the necessity of the `preload` and `setup` functions, because it forces users to create variables on the file level but define them separately. In q5 I've implemented a global mode that solves this issue. Just put `new Q5()` at the top of a sketch and everything you'd normally put in `preload` can go after that. If a `setup` function is defined, it'll run after loading is complete. (I found that it's necessary to create sprites in `setup` if they use group animations, which need to be loaded before they're copied internally for use by group sprites.)
 
 Using q5's improved global mode is so nice, I'm definitely going to make a YouTube video about it!
 
-I'm also excited about implementing feature #278. Originally I had thought to make on-screen controllers a canvas preset but now I think it should be more customizable, which necessitates a separate class, perhaps named `OnScreenController`. If anyone wants to help me with that please let me know! https://github.com/quinton-ashley/p5play/issues/278
+## Failed Attempt at Refactoring Contact Handling : November 6, 2023
 
-## Collision and Overlap Handling : November 6, 2023
-
-I recently did a big overhaul of the collision and overlap system in p5play v3.15, but I still think I could do better.
+I recently did a big overhaul of the collision and overlap system in p5play v3.15, but I think I could do better.
 
 The main issue with the previous system, in v3.14 and before, was inside the sprites' `_step` function, which gets run on every physics world step. If a callback was not found between the sprites, it'd search between their groups starting from their first group: allSprites. Searching for callbacks on every frame is inefficient, especially when one might not even exist. It'd actually search twice, since the order of inputs to the callback function matters.
 
-In the new system, I solved the issue by using more memory to save sprite-to-group or group-to-group contact callbacks inside every sprite in a group. The contact relationships of the group are inherited by any sprite added to it as well.
+In v3.15, I kind of solved the issue by using more memory to save sprite-to-group or group-to-group contact callbacks inside every sprite in a group. The contact relationships of the group are inherited by any sprite added to it as well.
 
-But let's take a look at the following example:
+But it has a big problem, take a look at the following example:
 
 ```js
 let group0 = new Group();
@@ -37,9 +56,9 @@ group0.overlaps(group1, cb1);
 spriteA.overlaps(spriteB, cb0);
 ```
 
-Only `cb0` would get run on overlap. In the new system, if the last two lines are reversed then the group overlap would override the sprite overlap, but I don't like that.
+Only `cb0` would get run on overlap. If the last two lines are reversed, then the group overlap would override the sprite overlap. I don't like that! So my first attempt at refactoring the contact handling system has failed, it's not going to stick.
 
-I want to implement a contact handling system that could run both overlap callbacks. I'm going to try a hybrid approach that will consume less memory and only do a little searching to get group callbacks.
+I want to implement a new contact handling system that could run both overlap callbacks. I'm going to try a hybrid approach that will consume less memory and only do a little searching to get group callbacks. Stay tuned!
 
 ## The Elusiveness of Stability : October 26, 2023
 
@@ -47,8 +66,7 @@ For the past 2 months, as soon as I fixed an issue with p5play I'd find another 
 
 It felt like I'd never be able to finish this update, and yet here we are! 😅
 
-And yeah... it seems like every month I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆 I'm most excited about #260! 👀
-https://github.com/quinton-ashley/p5play/issues/260
+And yeah... it seems like every month I re-announce that p5play v3 is "quite nearly finished"TM, but then I get some other idea for something that'd be cool to add to it. 😆
 
 But p5play now has over 1,000 users per day, so I'm going to start prioritizing stability and performance over adding new features. The rate of mainline releases will decrease, and I'll make incremental progress in `https://p5play.org/v3/p5play.beta.js` so people can opt-in to beta testing or not.
 
@@ -96,8 +114,8 @@ Here are my plans for the future (in no particular order):
 
 - update the p5play.org homepage
 - finish editing and publish a few videos about p5play on social media
-- release a beta version iOS app template to Patreon members, enabling them to publish apps
-- publish the "p5play dev" iOS app, which is basically just the template app but it will enable users to develop games on iPhone for free
+- release an iOS app template to Patreon members, enabling them to publish apps
+- publish the "p5play dev" iOS app, which is basically just the template app but it will enable users test out games on iPhone for free
 - try to get more funding for p5play by reaching out to Universities
 - develop my own game using p5play and publish it on the App Store
 
