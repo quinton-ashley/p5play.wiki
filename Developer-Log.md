@@ -8,11 +8,11 @@ Back in August, I had _rather naively_ hoped to release a p5play iOS app templat
 
 Here's a summary of my progress:
 
-- [✅] achieved feature parity between q5.js, a smaller and faster implementation of the 2D p5.js API, and p5.js v1.9.0
-- [✅] implemented a text image caching system that improved rotated text performance by 90x
-- [✅] refactored the core of p5play, its contact (collision and overlap) handling system, for better readability and performance
-- [✅] fixed all known issues with p5play, the next release will be marked as stable
-- [✅] wrote the p5play Novice and Professional licenses, which will legally enable app store publishing
+- [x] achieved feature parity between q5.js, a smaller and faster implementation of the 2D p5.js API, and p5.js v1.9.0
+- [x] implemented a text image caching system that improved rotated text performance by 90x
+- [x] refactored the core of p5play, its contact (collision and overlap) handling system, for better readability and performance
+- [x] fixed all known issues with p5play, the next release will be marked as stable
+- [x] wrote the p5play Novice and Professional licenses, which will legally enable app store publishing
 
 This is what I plan to do by the end of this month:
 
