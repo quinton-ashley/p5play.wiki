@@ -2,7 +2,7 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
-## Mobile Dev Progress Update : January 16, 2023
+## Mobile Dev Progress Update : January 16, 2024
 
 Back in August, I had _rather naively_ hoped to release a p5play iOS app template in late September. But a LOT of work needed to be done before I could provide p5play users a proper mobile development experience.
 
