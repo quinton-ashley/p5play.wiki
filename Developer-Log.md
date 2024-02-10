@@ -6,7 +6,7 @@ https://github.com/quinton-ashley/p5play/projects/1
 
 A big issue with supporting mobile dev is that many Androids and newer iPhone's have displays that run above the 60hz display that has previously been the standard for years. p5play by default runs the physics simulation at 60hz. I will need to implement support for dynamically switching frame rates so that a game made with p5play can run at the same speed in real time on any device.
 
-For more info see issue #303
+For more info see issue [#303](https://github.com/quinton-ashley/p5play/issues/303)
 
 ## Mobile Dev Progress Update : January 16, 2024
 
