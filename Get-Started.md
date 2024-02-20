@@ -32,6 +32,6 @@ The [p5play-template](https://github.com/quinton-ashley/p5play-template) folder 
 
 Installing the p5play VSCode extension will also install [Live Server](https://github.com/quinton-ashley/p5play-template). This extension enables you to run your projects in a web browser. Click "Go Live" in the bottom right corner of VSCode to start the server.
 
-## Using p5lay with npm
+## Using p5play with npm
 
 If you want to be able to easily update to the latest version of p5play locally, install [bun](https://bun.sh/) or [nodejs+npm](https://nodejs.org). Then in the file menu hover over "Terminal" and select "New Terminal". In your p5play project folder run `bun update` or `npm update`.
