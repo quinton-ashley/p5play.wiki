@@ -8,6 +8,49 @@ One issue I've encountered with supporting mobile devices, is that many Androids
 
 For more info see issue [#303](https://github.com/quinton-ashley/p5play/issues/303)
 
+## WebGPU support? : February 3, 2024
+
+It seems that WebGL, and the OpenGL graphics stack that it's based on, are becoming outdated. WebGL has already been superseded by WebGPU, the latest and greatest graphics API for the web.
+
+If you have a chromium based browser, check out this WebGPU demo. It can draw millions of flocking boids using BabylonJS!
+https://www.reddit.com/r/GraphicsProgramming/comments/13cemv5/webgpu_millions_of_flocking_boids_with_babylonjs/
+ 
+Dec 21, 2023 : Starting in Safari Technology Preview 185, WebGPU can be enabled for early testing and development.
+https://webkit.org/blog/14879/webgpu-now-available-for-testing-in-safari-technology-preview/
+https://mil-tokyo.github.io/webdnn/docs/tips/enable_webgpu_ios.html
+
+January 17, 2024 : The Chrome team is excited to announce that WebGPU is now enabled by default in Chrome 121 on devices running Android 12 and greater powered by Qualcomm and ARM GPUs.
+https://developer.chrome.com/blog/new-in-webgpu-121
+
+WebGPU will probably be supported by all major browsers later this year. But when will p5.js support WebGPU? Probably much later... maybe never.
+
+For the relatively simple graphics processing required by the typical p5play game, the 2D and WebGL 2 canvas modes are already great. Perhaps in the future I could make a new version of q5.js, which could implement p5's 2D API with WebGPU. Only one problem, I know nothing about low level graphics programming lol. Ideally someone will re-implement the 2D canvas context in WebGPU and then I could just use it! That's probably wishful thinking though.
+
+Another idea is using an existing library like [BablyonJS](https://www.npmjs.com/package/@babylonjs/core?activeTab=readme) and then make a q5 wrapper on top for the 2D canvas p5.js API. That'd still be a ton of work.
+
+For now there are more important things I need to prioritize.
+
+Resources:
+
+https://www.youtube.com/watch?v=m6T-Mq1BPXg
+https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/configure
+https://codelabs.developers.google.com/your-first-webgpu-app
+https://webgpufundamentals.org/webgpu/lessons/webgpu-orthographic-projection.html
+
+## Keep using planck under the hood? : February 3, 2024
+
+Many moons ago I wanted v4 of p5play to use liquidfun-play-2 under the hood. It's the latest version of box2d-wasm with google's liquidfun extension.
+https://github.com/Birch-san/liquidfun-play-2
+
+Since then planck.js v1 was released, it performs significantly better compared to the alpha versions. Also there are benefits to having direct access to the physics simulation in JS. For example, advanced users can do things in planck that I haven't put a nice p5play wrapper on yet, for example Discord user @ coding 's recent use of `world.rayCast`.
+
+JavaScript is actually really fast at doing math nowadays and in a head to head test with emscripten compiled C code running in wasm, the results are basically the same!
+https://jtiscione.github.io/webassembly-wave/
+
+I'd need to do a real test comparing planck.js and liquidfun-play-2 to actually see the difference.
+
+For now I'll be sticking with planck!
+
 ## Mobile Dev Progress Update : January 16, 2024
 
 Back in August, I had _rather naively_ hoped to release a p5play iOS app template in late September. But a LOT of work needed to be done before I could provide p5play users a proper mobile development experience.
