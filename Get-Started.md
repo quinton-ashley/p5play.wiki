@@ -1,12 +1,10 @@
 ## Quick Start
 
-p5play can be used with online code editors such as the p5.js web editor and OpenProcessing!
+The fastest way to use p5play in your own projects is by using an online code editor.
 
-Visit [p5play.org](https://p5play.org/) to learn more.
+Visit [p5play.org](https://p5play.org/) and scroll to the "No Installation Required" section.
 
 ## Using p5play with VSCode
-
-Although online code editors can be an easy way to get started using p5play, they don't provide the best coding experience.
 
 I highly recommend using p5play with [Visual Studio Code](https://code.visualstudio.com/).
 
@@ -15,8 +13,9 @@ I highly recommend using p5play with [Visual Studio Code](https://code.visualstu
 - provides intelligent code completion and error checking
 - provides hover-over documentation
 - has a built-in terminal and git support
+- its an industry standard tool
 
-By using VSCode instead of an online code editor you can gain experience with an industry standard tool.
+Using VSCode might take some time to set up, but it's worth it!
 
 [Download Visual Studio Code](https://code.visualstudio.com/download), then add the [p5play VSCode extension](https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode).
 
