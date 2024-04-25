@@ -2,15 +2,13 @@
 
 https://github.com/quinton-ashley/p5play/projects/1
 
-## Bump in the road for Mobile Dev : February 10, 2024
+## iOS App Templates released : April 25, 2024
 
-One issue I've encountered with supporting mobile devices, is that many Androids and newer iPhone's have displays that run above the 60hz display that's been the standard for years. p5play by default runs the physics simulation at 60hz. I'll need to implement support for dynamically switching frame rates so that a game made with p5play can run at the same speed (real time) on any device.
-
-For more info see issue [#303](https://github.com/quinton-ashley/p5play/issues/303)
+Patreon supporters now have access to iOS app templates!
 
 ## WebGPU support? : February 3, 2024
 
-It seems that WebGL, and the OpenGL graphics stack that it's based on, are becoming outdated. WebGL has already been superseded by WebGPU, the latest and greatest graphics API for the web.
+WebGPU is the latest and greatest graphics API for the web.
 
 If you have a chromium based browser, check out this WebGPU demo. It can draw millions of flocking boids using BabylonJS!
 https://www.reddit.com/r/GraphicsProgramming/comments/13cemv5/webgpu_millions_of_flocking_boids_with_babylonjs/
