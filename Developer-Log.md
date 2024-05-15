@@ -1,3 +1,5 @@
+Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll be updating it periodically with behind the scenes info!
+
 ## Project Roadmap
 
 https://github.com/quinton-ashley/p5play/projects/1
