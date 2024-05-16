@@ -4,6 +4,31 @@ Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll 
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## "Learn p5play" is finished! : May 15, 2024
+
+The "Learn" section of p5play.org is an interactive textbook I've been writing for the past two years. 👨‍🏫 Making it publicly available during this time provided me with a lot of useful feedback, which I'm grateful for! 📖
+
+Now that it’s finished, this resource will still be free for personal use, but educators/schools need to become Pro members to use it in class or coursework. The monthly subscription cost is fair and affordable: starting at only ~25¢ per student per month. Far less even, than a paperback book!  📚
+
+I'm trying to strike a balance here between open source and monetization. I don't want the p5play library to lack core features that users would need to pay a premium for. I think the only way to deeply learn how software works is being able to look at the source code. Additionally, teachers can still teach about p5play for free using their own lesson material, as long as it’s made open source in compliance with the AGPL.
+
+But I also believe that the hundreds of hours I've put into writing the Learn pages has resulted in something of real value for CS educators. I hope you agree and will support my development of p5play.
+
+If your school or university would prefer a custom one time invoice instead of a subscription, I can make one. Let me know how many students will use p5play and the duration of use.
+
+Some p5play users have suggested I put advertisements before running student’s code or on the Learn pages instead of charging schools to use them. I will never do that! I think it’s unethical to sell student's attention to advertisers during instructional time or when they're doing coursework. I believe that schools should pay to provide high quality educational resources for their students, not essentially forcing their students to pay via ads.
+
+I also don't expect teachers to have time to cover all of p5play's features during class, so charging for beyond the basics wouldn't be an incentive. My intent behind including so many core features is to entice students to learn p5play. It's what makes p5play different from a lot of Ed Tech platforms that are so basic they're only good for teaching intro level CS. As a student I felt like everything I was doing in school was just eternal preparation for the next thing. I want students to feel empowered by p5play. Students wouldn't pay just to access features like controller input, animation sequencing, etc.
+
+
+If you think your school or district will not pay, please still petition them to do so. I can answer any questions they might have to try to persuade them. If they deny your request, don’t misdirect your anger at me. I don’t think any teacher should have to pay out of pocket for learning resources and supplies. If the cost of the p5play PRO membership is a legitimate barrier for you or your school, please let me know.
+
+p5play isn’t some big corporation, I need to find a way to sustain my work so the project doesn’t die again. I promise that if p5play ever gets institutional funding, I will make the Learn pages completely free again.
+
+Until then, I need grassroots funding to continue working on p5play’s upcoming mobile development and multiplayer server features. I hope you'll confirm your support!
+
+https://p5play.org/pro/
+
 ## iOS App Templates released : April 25, 2024
 
 Patreon supporters now have access to iOS app templates!
