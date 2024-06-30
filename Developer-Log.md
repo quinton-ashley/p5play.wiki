@@ -35,13 +35,13 @@ Hi I'm Quinton Ashley, the creator of p5play v3.
 
 I've spent thousands of hours over the past two years developing p5play but I still haven't been able to meet the community's demand for new features. I want to find a way to work on p5play full time and eventually hire other developers to help make p5play the best it can be. That's why I need your financial support!
 
-I think I've found a good balance between open source and monetization with the multi-licensing model.
+I've found a good balance between open source and monetization with the multi-licensing model. I based it off other successful open source projects like Qt and MySQL.
 
-On the one hand, I wanted to offer p5play as a fully featured game engine to anyone that might be interested in using it. I didn't want users to feel like it lacked core features that they'd need to pay a premium for. I also believe that the only way to deeply learn how software works is being able to look at the source code.
+On the one hand, I want to offer p5play as a fully featured game engine to anyone that might be interested in using it. I don't want users to feel like it lacked core features they'd need to pay a premium for. I also believe the only way to deeply learn how software works is being able to look at the source code.
 
 Also, none of p5play's licenses allow users to make closed source modifications to the library itself, this ensures that any improvements made to p5play will be shared with the community.
 
-On the other hand, I want p5play to generate revenue so I can continue to develop it and make it better. I think p5play's ease of use compared to other game engines has real value and it's why people are willing to support the project financially.
+On the other hand, I want p5play to generate revenue so I can continue to develop it and make it better. I think p5play's ease of use compared to other game engines has real value. If you financially benefit from using p5play, it's only fair that you support its development.
 
 If you have a strong opinion about p5play's business model, I'd like to hear it! Please send me an email to info@p5play.org
 
