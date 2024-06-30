@@ -45,6 +45,8 @@ On the other hand, I want p5play to generate revenue so I can continue to develo
 
 If you have a strong opinion about p5play's business model, I'd like to hear it! Please send me an email to info@p5play.org
 
+https://p5play.org/pro/
+
 ## iOS App Templates released : April 25, 2024
 
 Patreon supporters now have access to iOS app templates!
