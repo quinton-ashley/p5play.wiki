@@ -20,7 +20,7 @@ https://p5play.org/pro
 
 ### Changes to the p5play Professional License
 
-I also resolved an issue with the p5play Professional License regarding “portfolio projects”—games or apps no longer in active development. I will not require users to maintain a Pro subscription just to showcase past work or sell older projects.
+I also resolved an issue with the p5play Professional License regarding “portfolio projects”—games or apps no longer in active development. I will not require users to maintain a Pro subscription just to showcase past work to clients or to sell older projects.
 
 Additionally, while I’d hope that anyone achieving commercial success with a project made using p5play would naturally want to give back to the community, I’ve added a revenue-sharing clause to ensure this. If a user earns over $1,000 USD in gross revenue from a p5play-based project, 5% will go towards supporting the development of p5play, q5.js, and free p5play tutorials on YouTube. By keeping upfront costs low and tying greater costs to actual success, this model could support sustainable growth. In the future I hope to remove the upfront cost of the Pro subscription for student developers.
 
