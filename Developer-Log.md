@@ -8,7 +8,7 @@ https://github.com/quinton-ashley/p5play/projects/1
 
 Update v3.25 includes my first draft of the “p5play Personal License”, which will continue to enable free, open-source, personal use of p5play, while replacing the AGPL.
 
-## Why a custom license?
+### Why a custom license?
 
 Although I’ve consistently outlined my interpretation of the AGPL on p5play.org and in p5play’s EULA, I believe that switching to a custom license with clearly defined terms is a more transparent and effective way to protect my work and market p5play for educational and commercial game development use going forward.
 
@@ -18,15 +18,17 @@ https://p5play.org/teach
 Commercial game development requires the p5play Professional License.
 https://p5play.org/pro
 
-## Changes to the p5play Professional License
+### Changes to the p5play Professional License
 
 I also resolved an issue with the p5play Professional License regarding “portfolio projects”—games or apps no longer in active development. I will not require users to maintain a Pro subscription just to showcase past work or sell older projects.
 
 Additionally, while I’d hope that anyone achieving commercial success with a project made using p5play would naturally want to give back to the community, I’ve added a revenue-sharing clause to ensure this. If a user earns over $1,000 USD in gross revenue from a p5play-based project, 5% will go towards supporting the development of p5play, q5.js, and free p5play tutorials on YouTube. By keeping upfront costs low and tying greater costs to actual success, this model could support sustainable growth. In the future I hope to remove the upfront cost of the Pro subscription for student developers.
 
-## Changes to the p5play Educational License
+### Changes to the p5play Educational License
 
 Finally, I’ve updated the p5play Educational License to confirm that student accounts will retain access to the Learn pages indefinitely, even after the instructional term covered by the license has ended.
+
+### Feedback
 
 I'd appreciate any feedback be sent via a direct message on Discord or email. Thank you!
 
