@@ -4,6 +4,20 @@ Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll 
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## Licensing Changes : December 7, 2024
+
+Update v3.25 includes my first draft of the “p5play Personal License”, which will continue to enable free, open-source, personal use of p5play, while replacing the AGPL.
+
+Although I’ve consistently outlined my interpretation of the AGPL on p5play.org and in p5play’s EULA, I believe that switching to a custom license with clearly defined terms is a more transparent and effective way to protect my work and market p5play for educational and commercial game development use going forward.
+
+I also resolved an issue with the p5play Professional License regarding “portfolio projects”—games or apps no longer in active development. I will not require users to maintain a Pro subscription just to showcase past work or sell older projects.
+
+Additionally, while I’d hope that anyone achieving commercial success with a project made using p5play would naturally want to give back to the community, I’ve added a revenue-sharing clause to ensure this. If a user earns over $1,000 USD in gross revenue from a p5play-based project, 5% will go towards supporting the development of p5play, q5.js, and free p5play tutorials on YouTube. By keeping upfront costs low and tying greater costs to actual success, this model could support sustainable growth. In the future I hope to remove the upfront cost of the Pro subscription for student developers.
+
+Finally, I’ve updated the p5play Educational License to confirm that student accounts will retain access to the Learn pages indefinitely, even after the instructional term covered by the license has ended.
+
+I'd appreciate any feedback be sent via a direct message on Discord or email. Thank you!
+
 ## "Learn p5play" is finished! : May 15, 2024
 
 The "Learn" section of p5play.org is an interactive textbook I've been writing for the past two years. 👨‍🏫 Making it publicly available during this time provided me with a lot of useful feedback, which I'm grateful for! 📖
