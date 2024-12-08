@@ -36,7 +36,7 @@ I'd appreciate any feedback be sent via a direct message on Discord or email. Th
 
 The "Learn" section of p5play.org is an interactive textbook I've been writing for the past two years. 👨‍🏫 Making it publicly available during this time provided me with a lot of useful feedback, which I'm grateful for! 📖
 
-Now that it’s finished, this resource will still be free for personal use, but educators/schools need to become Pro members to use it in class or coursework. The monthly subscription cost is fair and affordable: starting at only ~25¢ per student per month. Far less even, than a paperback book!  📚
+Now that it’s finished, this resource will still be free for personal use, but educators/schools need to become Pro members to use it in class or coursework. The per semester cost is fair and affordable!  📚
 
 I'm trying to strike a balance here between open source and monetization. I don't want the p5play library to lack core features that users would need to pay a premium for. I think the only way to deeply learn how software works is being able to look at the source code. Additionally, teachers can still teach about p5play for free using their own lesson material, as long as it’s made open source in compliance with the AGPL.
 
