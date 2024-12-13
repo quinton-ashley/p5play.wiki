@@ -4,6 +4,14 @@ Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll 
 
 https://github.com/quinton-ashley/p5play/projects/1
 
+## q5.js WebGPU: A love letter to Processing 3 : December 8, 2024
+
+https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing
+
+## The p5.js Reference pages are bad! : December 7, 2024
+
+https://q5js.substack.com/p/the-p5js-reference-pages-are-bad
+
 ## Licensing Changes : December 7, 2024
 
 Update v3.25 includes my first draft of the “p5play Personal License”, which will continue to enable free, open-source, personal use of p5play, while replacing the AGPL.
