@@ -40,6 +40,10 @@ I gained a better understanding of how game loops work by reading this chapter i
 
 https://gameprogrammingpatterns.com/game-loop.html
 
+@Tezumie also suggested adding a `postProcess` function, which I added to q5.js.
+
+https://q5js.org/learn/#postProcess
+
 In other news, exciting work is being done by Birch-san and contributors porting Box2D v3 to wasm.
 
 https://github.com/Birch-san/box2d3-wasm
