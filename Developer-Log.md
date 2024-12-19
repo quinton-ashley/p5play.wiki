@@ -2,13 +2,51 @@ Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll 
 
 Project Roadmap: https://github.com/quinton-ashley/p5play/projects/1
 
+## Frame Cycle Revision : December 19, 2024
+
+p5play manages much of the "frame cycle" processes behind the scenes, before and after the "draw" function. My priority with this design was to keep things super simple.
+
+In most games, frame creation occurs in this order:
+
+1. handle user input
+2. game logic
+3. physics simulation
+4. draw
+5. post-processing
+
+Previously in p5play, steps 1, 2, and 4 were done in or after the "draw"  function, before each physics sim update. I didn't realize that this essentially adds a one frame delay to physics body movement. I had to fix this.
+
+In v3.26 I added a new global function named "update", named after Unity's "Update" function. It runs before the physics simulation.
+
+For backwards compatibility p5play v3.26+ will still run "draw" before physics updates, but automatic drawing of sprites is now done after. When making new projects don't define a “draw” function, define a “drawFrame” function that runs after the physics update. In v4 I’ll make “draw” run after the physics update, which will be a breaking change. By soft launching these changes in v3, you can start writing code that’ll be compatible with v4.
+
+I updated all the p5play Learn reference pages to use the "update" function, when optimal.
+
+The “update” function is for input handling and game logic. It's also fine to do static drawing in "update", using functions like clear and background.
+
+The “drawFrame” function is for custom rendering using sprite.draw, group.draw, camera.on, and camera.off.
+
+In typical use of p5play since v3.0, sprite drawing is handled automatically, so users don’t do that much drawing in a function called “draw”, which probably seems odd to beginners not already familiar with Processing/p5/q5. The generic name “update” is better.
+
+Exciting work is being done by Birch-san and contributors porting Box2D v3 to wasm!
+
+https://github.com/Birch-san/box2d3-wasm
+
+I will start development on q5-play (p5play v4) in the new year.
+
+---
+
 ## q5.js WebGPU: A love letter to Processing 3 : December 8, 2024
 
 https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing
 
+---
+
 ## The p5.js Reference pages are bad! : December 7, 2024
 
 https://q5js.substack.com/p/the-p5js-reference-pages-are-bad
+
+---
 
 ## Licensing Changes : December 7, 2024
 
@@ -38,6 +76,8 @@ Finally, I’ve updated the p5play Educational License to confirm that student a
 
 I'd appreciate any feedback be sent via a direct message on Discord or email. Thank you!
 
+---
+
 ## "Learn p5play" is finished! : May 15, 2024
 
 The "Learn" section of p5play.org is an interactive textbook I've been writing for the past two years. 👨‍🏫 Making it publicly available during this time provided me with a lot of useful feedback, which I'm grateful for! 📖
@@ -60,11 +100,13 @@ p5play isn’t some big corporation, I need to find a way to sustain my work so 
 
 https://p5play.org/teach/
 
+---
+
 ## Personal Note on Licensing : May 11, 2024
 
 Hi I'm Quinton Ashley, the creator of p5play v3.
 
-I've spent thousands of hours over the past two years developing p5play but I still haven't been able to meet the community's demand for new features. I want to find a way to work on p5play full time and eventually hire other developers to help make p5play the best it can be. That's why I need your financial support!
+I've spent thousands of hours over the past two years developing p5play but I still haven't been able to meet the community's demand for new features and maintenance updates. I want to find a way to work on p5play full time and eventually hire other developers to help make p5play the best it can be. That's why I need your financial support!
 
 I've found a good balance between open source and monetization with the multi-licensing model. I based it off other successful open source projects like Qt and MySQL.
 
@@ -78,9 +120,13 @@ If you have a strong opinion about p5play's business model, I'd like to hear it!
 
 https://p5play.org/pro/
 
+---
+
 ## iOS App Templates released : April 25, 2024
 
 Patreon supporters now have access to iOS app templates!
+
+---
 
 ## WebGPU support? : February 3, 2024
 
@@ -89,20 +135,18 @@ WebGPU is the latest and greatest graphics API for the web.
 If you have a chromium based browser, check out this WebGPU demo. It can draw millions of flocking boids using BabylonJS!
 https://www.reddit.com/r/GraphicsProgramming/comments/13cemv5/webgpu_millions_of_flocking_boids_with_babylonjs/
  
-Dec 21, 2023 : Starting in Safari Technology Preview 185, WebGPU can be enabled for early testing and development.
+> Dec 21, 2023 : Starting in Safari Technology Preview 185, WebGPU can be enabled for early testing and development.
 https://webkit.org/blog/14879/webgpu-now-available-for-testing-in-safari-technology-preview/
 https://mil-tokyo.github.io/webdnn/docs/tips/enable_webgpu_ios.html
 
-January 17, 2024 : The Chrome team is excited to announce that WebGPU is now enabled by default in Chrome 121 on devices running Android 12 and greater powered by Qualcomm and ARM GPUs.
+> January 17, 2024 : The Chrome team is excited to announce that WebGPU is now enabled by default in Chrome 121 on devices running Android 12 and greater powered by Qualcomm and ARM GPUs.
 https://developer.chrome.com/blog/new-in-webgpu-121
 
-WebGPU will probably be supported by all major browsers later this year. But when will p5.js support WebGPU? Probably much later... maybe never.
+WebGPU will probably be supported by all major browsers soon. But when will p5.js support WebGPU? Probably much later... maybe never.
 
-For the relatively simple graphics processing required by the typical p5play game, the 2D and WebGL 2 canvas modes are already great. Perhaps in the future I could make a new version of q5.js, which could implement p5's 2D API with WebGPU. Only one problem, I know nothing about low level graphics programming lol. Ideally someone will re-implement the 2D canvas context in WebGPU and then I could just use it! That's probably wishful thinking though.
+I want to make a new version of q5.js, which implements p5's 2D API with WebGPU. Only one problem, I don't know much about low level graphics programming!
 
-Another idea is using an existing library like [BablyonJS](https://www.npmjs.com/package/@babylonjs/core?activeTab=readme) and then make a q5 wrapper on top for the 2D canvas p5.js API. That'd still be a ton of work.
-
-For now there are more important things I need to prioritize.
+For now I'm going to prioritize working on p5play.
 
 Resources:
 
