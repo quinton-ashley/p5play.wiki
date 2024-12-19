@@ -36,6 +36,10 @@ Nearly all p5play.org examples rely on automatic drawing, so `drawFrame` is only
 
 https://p5play.org/learn/camera.html
 
+Examples like this one definitely feel more responsive:
+
+https://p5play.org/learn/sprite.html?page=14
+
 I gained a better understanding of how game loops work by reading this chapter in "Game Programming Patterns" by Robert Nystorm. 
 
 https://gameprogrammingpatterns.com/game-loop.html
