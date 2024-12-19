@@ -6,7 +6,7 @@ Project Roadmap: https://github.com/quinton-ashley/p5play/projects/1
 
 ## Frame Cycle Revision : December 19, 2024
 
-p5play manages much of the "frame cycle" processes behind the scenes, before and after the "draw" function. My priority with this design was to keep things super simple.
+p5play manages much of the frame cycle (aka "game loop") processes behind the scenes, before and after the `draw` function. My priority with this design was to keep things super simple. Yet thus, in typical use, not much drawing happens in a function called `draw`, which probably seems odd to beginners not already familiar with Processing/p5/q5.
 
 In most games, frame creation occurs in this order:
 
@@ -16,25 +16,35 @@ In most games, frame creation occurs in this order:
 4. draw
 5. post-processing
 
-Previously in p5play, steps 1, 2, and 4 were done in or after the "draw"  function, before each physics sim update. I didn't realize that this essentially adds a one frame delay to physics body movement. I had to fix this.
+Previously in p5play, steps 1, 2, and 4 were done in or after the `draw` function, before each physics sim update. I didn't realize that this essentially adds a one frame delay to physics body movement. I had to fix this!
 
-In v3.26 I added a new global function named "update", named after Unity's "Update" function. It runs before the physics simulation.
+In v3.26 I added a new global function named `update`, named after Unity's `MonoBehavior.Update` function. It runs before the physics simulation, ensuring that changes to physics body movement will take immediate effect and then be displayed.
 
-For backwards compatibility p5play v3.26+ will still run "draw" before physics updates, but automatic drawing of sprites is now done after. When making new projects don't define a “draw” function, define a “drawFrame” function that runs after the physics update. In v4 I’ll make “draw” run after the physics update, which will be a breaking change. By soft launching these changes in v3, you can start writing code that’ll be compatible with v4.
+For backwards compatibility p5play v3.26+ will still run `draw` before physics updates, but automatic drawing of sprites is now done after. Changing existing code is not strictly necessary. In v4 I’ll make `draw` run after the physics update, which will be a breaking change. By soft launching these changes in v3, user can start writing code that’ll be compatible with version 4.
 
-I updated all the p5play Learn reference pages to use the "update" function, when optimal.
+The `update` function is for input handling and game logic. It's also fine to do static drawing in `update`, using functions like clear and background.
 
-The “update” function is for input handling and game logic. It's also fine to do static drawing in "update", using functions like clear and background.
+The `drawFrame` function is for custom drawing using the camera and `sprite.draw` functionality.
 
-The “drawFrame” function is for custom rendering using sprite.draw, group.draw, camera.on, and camera.off.
+I've updated all the p5play Learn reference pages to use the `update` and `drawFrame` functions, when optimal!
 
-In typical use of p5play since v3.0, sprite drawing is handled automatically, so users don’t do that much drawing in a function called “draw”, which probably seems odd to beginners not already familiar with Processing/p5/q5. The generic name “update” is better.
+The first Learn page explains what the `setup` and `update` functions are for.
 
-Exciting work is being done by Birch-san and contributors porting Box2D v3 to wasm!
+https://p5play.org/learn/sprite.html
+
+Nearly all p5play.org examples rely on automatic drawing, so `drawFrame` is only used in examples that use the camera.
+
+https://p5play.org/learn/camera.html
+
+I gained a better understanding of how game loops work by reading this chapter in "Game Programming Patterns" by Robert Nystorm. 
+
+https://gameprogrammingpatterns.com/game-loop.html
+
+In other news, exciting work is being done by Birch-san and contributors porting Box2D v3 to wasm.
 
 https://github.com/Birch-san/box2d3-wasm
 
-I will start development on q5-play (p5play v4) in the new year.
+I will start development on "q5play" (p5play v4) in the new year!
 
 ---
 
