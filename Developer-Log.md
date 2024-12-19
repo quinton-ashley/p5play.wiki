@@ -2,6 +2,8 @@ Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll 
 
 Project Roadmap: https://github.com/quinton-ashley/p5play/projects/1
 
+---
+
 ## Frame Cycle Revision : December 19, 2024
 
 p5play manages much of the "frame cycle" processes behind the scenes, before and after the "draw" function. My priority with this design was to keep things super simple.
