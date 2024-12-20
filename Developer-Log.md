@@ -8,7 +8,7 @@ Project Roadmap: https://github.com/users/quinton-ashley/projects/5
 
 p5play manages much of the frame cycle (aka "game loop") processes behind the scenes, before and after the `draw` function. My priority with this design was to keep things super simple. Yet thus, in typical use, not much drawing happens in a function called `draw`, which probably seems odd to beginners not already familiar with Processing/p5/q5.
 
-In most games, frame creation occurs in this order:
+In most game in which physics updates are synced with frame updates, frame creation occurs in this order:
 
 1. handle user input
 2. game logic
@@ -24,7 +24,7 @@ For backwards compatibility p5play v3.26+ will still run `draw` before physics u
 
 The `update` function is for input handling and game logic. It's also fine to do static drawing in `update`, using functions like clear and background.
 
-The `drawFrame` function is for custom drawing using the camera and `sprite.draw` functionality.
+The `drawFrame` function is for custom drawing using `sprite.draw()` and `group. draw()`
 
 I've updated all the p5play Learn reference pages to use the `update` and `drawFrame` functions, when optimal!
 
