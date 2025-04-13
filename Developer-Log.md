@@ -8,7 +8,7 @@ Project Roadmap: https://github.com/users/quinton-ashley/projects/5
 
 p5play manages much of the frame cycle (aka "game loop") processes behind the scenes, before and after the `draw` function. My priority with this design was to keep things super simple. Yet thus, in typical use, not much drawing happens in a function called `draw`, which probably seems odd to beginners not already familiar with Processing/p5/q5.
 
-In most game in which physics updates are synced with frame updates, frame creation occurs in this order:
+In games that sync physics updates with frame draws, frame creation tasks are performed in this order:
 
 1. handle user input
 2. game logic
@@ -20,13 +20,17 @@ Previously in p5play, steps 1, 2, and 4 were done in or after the `draw` functio
 
 In v3.26 I added a new global function named `update`, named after Unity's `MonoBehavior.Update` function. It runs before the physics simulation, ensuring that changes to physics body movement will take immediate effect and then be displayed.
 
-For backwards compatibility p5play v3.26+ will still run `draw` before physics updates, but automatic drawing of sprites is now done after. Changing existing code is not strictly necessary. In v4 I’ll make `draw` run after the physics update, which will be a breaking change. By soft launching these changes in v3, user can start writing code that’ll be compatible with version 4.
+For backwards compatibility p5play v3.26+ will still run `draw` before physics updates, but automatic drawing of sprites is now done after.
+
+Note: This is NOT a breaking change. Modifying existing code is NOT necessary!
+
+In v4 I’ll make `draw` run after the physics update, which will be a breaking change. So by soft launching these changes in v3, user can start writing code that’ll be more compatible with version 4.
 
 The `update` function is for input handling and game logic. It's also fine to do static drawing in `update`, using functions like clear and background.
 
-The `drawFrame` function is for custom drawing using `sprite.draw()` and `group. draw()`
+The `drawFrame` function is for custom drawing using `sprite.draw()` and `group.draw()`
 
-I've updated all the p5play Learn reference pages to use the `update` and `drawFrame` functions, when optimal!
+I've updated all the p5play Learn reference pages to use the `update` and `drawFrame` functions when optimal!
 
 The first Learn page explains what the `setup` and `update` functions are for.
 
@@ -44,7 +48,7 @@ I gained a better understanding of how game loops work by reading this chapter i
 
 https://gameprogrammingpatterns.com/game-loop.html
 
-@Tezumie also suggested adding a `postProcess` function, which I added to q5.js.
+@Tezumie also suggested adding a `postProcess` function, which I added to q5.js. It's not available in p5.js yet.
 
 https://q5js.org/learn/#postProcess
 
