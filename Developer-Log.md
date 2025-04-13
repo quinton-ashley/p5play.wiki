@@ -1,4 +1,8 @@
-Hi I'm Quinton Ashley and this is my journal about the creation of p5play. I'll be updating it periodically with behind the scenes info!
+Hi I'm Quinton Ashley, creator of p5play v3. To see my most recent dev logs, check out my SubStack:
+
+https://q5js.substack.com
+
+---
 
 Project Roadmap: https://github.com/users/quinton-ashley/projects/5
 
@@ -57,18 +61,6 @@ In other news, exciting work is being done by Birch-san and contributors porting
 https://github.com/Birch-san/box2d3-wasm
 
 I will start development on "q5play" (p5play v4) in the new year!
-
----
-
-## q5.js WebGPU: A love letter to Processing 3 : December 8, 2024
-
-https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing
-
----
-
-## The p5.js Reference pages are bad! : December 7, 2024
-
-https://q5js.substack.com/p/the-p5js-reference-pages-are-bad
 
 ---
 
