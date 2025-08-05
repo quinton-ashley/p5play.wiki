@@ -1,3 +1,5 @@
+Read about the future of p5play in [the q5play announcement](https://q5js.substack.com/p/my-plans-for-q5play).
+
 Over the past 3 years, p5play has undergone significant changes and improvements!
 
 Below is a summary of the version history, highlighting key updates and features introduced in each release.
@@ -6,7 +8,7 @@ Below is a summary of the version history, highlighting key updates and features
 
 ### v3.33 Aug 3, 2025
 
-Improved sprite animation rendering speed and changed animation function parameters for consistency with `image`. Deprecated `ani.rotation` setting. Read about the future of p5play in [the q5play announcement](https://q5js.substack.com/p/my-plans-for-q5play).
+Improved sprite animation rendering speed and changed animation function parameters for consistency with `image`. Deprecated `ani.rotation` setting.
 
 ### v3.32 Jul 22, 2025
 
@@ -1558,43 +1560,38 @@ if (player.collides(block)) {
 
 `collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target ends. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
 
-### 2.3.0 📓
+### 2.3.0
 
 - creating sprites with the Sprite constructor `new Sprite(x, y, w, h)` is equivalent to using `createSprite` so extending Sprite can work properly
 - revised the Asteroids example to include winning and losing mechanics
-- added a different version of the Asteroids game that [demonstrates how Sprite can be extended][]
+- added a different version of the Asteroids game that demonstrates how Sprite can be extended
 
-### 2.2.8 👾 🪄 💨
+### 2.2.8
 
-- added a new method [Group.cull][]
+- added a new method Group.cull
 - the primary use case for Group.cull is the easy removal of offscreen sprites
-- I also added an [culling example][] to the p5.play site
+- I also added an culling example to the p5.play site
 
-### 2.2.6 🌴
+### 2.2.6
 
 - Quadtree fix when removing sprites #124
 
-### 2.2.5 🚇 🤓
+### 2.2.5
 
 - tunneling fix with dev logs for demo purposes #214
 
-### 2.2.4 🟢 🔵 🟠 🟡 🔴 ⚪
+### 2.2.4
 
 - use createSprite(x, y, r) with three parameters to easily create a placeholder circle
 - new feature, you can add animations to groups, sprites can use the animations added to a group it belongs to
 
-### 2.2.3 🎥
+### 2.2.3
 
 - cameraPop, cameraPush bug fix #218
 
-### 2.2.2 😮
+### 2.2.2
 
 Big update to p5.play which now uses ES6 JavaScript classes!
 
 - instanceof works on instances of these classes
 - fully backwards compatible with version 1
-
-[Group.cull]: http://127.0.0.1:5501/docs/classes/Group.html#method-cull
-[culling example]: https://molleindustria.github.io/p5.play/examples/index.html?fileName=culling.js
-[demonstrates how Sprite can be extended]: https://molleindustria.github.io/p5.play/examples/index.html?fileName=extends.js
-[callbacks for sprites]: https://molleindustria.github.io/p5.play/docs/classes/Sprite.html#prop-onBounce
