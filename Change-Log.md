@@ -1,54 +1,154 @@
-Use these links in your projects to always get the latest version of p5play:
+Over the past 3 years, p5play has undergone significant changes and improvements!
 
-```
-https://p5play.org/v3/planck.min.js
-https://p5play.org/v3/p5play.js
-```
+Below is a summary of the version history, highlighting key updates and features introduced in each release.
 
 ## Summarized Version History
 
-v3.33 Aug 3, 2025
-v3.32 Jul 22, 2025
-v3.31 Jul 8, 2025
-v3.30 May 13, 2025
-v3.29 May 13, 2025
-v3.28 Apr 27, 2025
-v3.27 Apr 13, 2025
-v3.26 Dec 19, 2024
-v3.25 Dec 9, 2024
-v3.24 Oct 25, 2024
-v3.23 Oct 15, 2024
-v3.22 May 9, 2024
-v3.21 Apr 6, 2024
-v3.20 Mar 13, 2024
-v3.19 Jan 23, 2024
-v3.18 Dec 7, 2023
-v3.17 Nov 20, 2023
-v3.16 Nov 8, 2023
-v3.15 Oct 22, 2023
-v3.14 Sep 20, 2023
-v3.13 Sep 11, 2023
-v3.12 Sep 8, 2023
-v3.11 Aug 20, 2023
-v3.10 Jul 29, 2023
-v3.9 Jul 22, 2023
-v3.8 Apr 8, 2023
-v3.7 Mar 3, 2023
-v3.6 Feb 15, 2023
-v3.5 Jan 5, 2023 
-v3.4 Dec 18, 2022
-v3.3 Dec 8, 2022
-v3.2 Nov 1, 2022
-v3.1 Oct 15, 2022
-v3.0 May 29, 2022
-v2.3 May 7, 2022
-v2.2 May 4, 2022
+### v3.33 Aug 3, 2025
+
+Improved sprite animation rendering speed and changed animation function parameters for consistency with `image`. Deprecated `ani.rotation` setting. Read about the future of p5play in [the q5play announcement](https://q5js.substack.com/p/my-plans-for-q5play).
+
+### v3.32 Jul 22, 2025
+
+Robust group editing functions added, including [`group.splice`](https://p5play.org/docs/Group.html#splice). Renamed `sprite.remove()` to `sprite.delete()` for clarity. Introduced [`group.delete()` and `group.deleteAll()`](https://p5play.org/learn/group.html?page=5).
+
+### v3.31 Jul 8, 2025
+
+Added warnings for incompatible p5.js versions and upgraded planck.js to v1.4.2.
+
+### v3.30 May 13, 2025
+
+Added support for p5.js v2 (not recommended yet, see [compatibility notes](https://github.com/processing/p5.js-compatibility/issues/25)), fixed issues with `p5.disableFriendlyErrors`, and deprecated `sprite.collider` in favor of [`sprite.physicsType`](https://p5play.org/learn/sprite.html?page=1).
+
+### v3.28 Apr 27, 2025
+
+Introduced new frame cycle functions `update` and `drawFrame`; added workarounds for [p5.js bugs affecting draw support](https://github.com/processing/p5.js/issues/7781).
+
+### v3.27 Apr 13, 2025
+
+Updated bundled planck.js to v1.3.0 and improved error handling for unsupported p5.js v2 usage.
+
+### v3.26 Dec 19, 2024
+
+Revised frame cycle logic and removed deprecated properties/functions; removed undocumented `sprite.addImg`. Details in the [frame cycle revision log](https://github.com/quinton-ashley/p5play/wiki/Developer-Log#frame-cycle-revision--december-19-2024).
+
+### v3.25 Dec 9, 2024
+
+Bug fixes for reported issues, including [issue #327](https://github.com/quinton-ashley/p5play/issues/327).
+
+### v3.24 Oct 25, 2024
+
+Added server-side image loading support and WebGPU fallback for sketches; merged community PRs and improved debug visuals. See the [server-side demo](https://github.com/quinton-ashley/p5play-render-demo).
+
+### v3.23 Oct 15, 2024
+
+Initial support for [q5-webgpu](https://q5js.org) and improved group animation dimension inheritance.
+
+### v3.22 May 9, 2024
+
+Major input and image handling improvements, including [emoji images for sprites](https://p5play.org/learn/sprite.html?page=2), optimized EmojiImage code, and bug fixes for p5.js compatibility. Animation scaling and image sizing are explained [here](https://p5play.org/learn/animation.html?page=3). For text rendering research, see [this developer log](https://github.com/q5js/q5.js/wiki/Developer-Log#research-on-realtime-text-rendering-in-webgpu--september-22-2024).
+
+### v3.21 Apr 6, 2024
+
+Fixed memory leak and revised sprite direction logic; added `sprite.gravityScale` and improved collider type transitions. Try the [collider editing demo](https://aijs.io/editor?user=quinton-ashley&project=colliderEditing_demo).
+
+### v3.20 Mar 13, 2024
+
+Added p5 webgl mode support ([canvas example](https://p5play.org/learn/canvas.html?page=0)), new world functions like [`rayCast`](https://p5play.org/docs/World.html#rayCast) and [`distanceTo`](https://p5play.org/docs/Sprite.html#distanceTo), and improved controller input handling.
+
+### v3.19 Jan 23, 2024
+
+HDR color space support with q5.js, new `sprite.opacity` property, and finalized input/touch functions. Learn more in the [HDR Web Design Guide](https://quinton-ashley.github.io/hdr-web-design-guide/) and [input devices documentation](https://p5play.org/learn/input_devices.html?page=5).
+
+### v3.18 Dec 7, 2023
+
+Improved tile-based movement, and fixed text caching for latest p5.js versions. See [canvas fullscreen preset docs](https://p5play.org/learn/canvas.html?page=0).
+
+### v3.17 Nov 20, 2023
+
+Refactored contact handling system for better performance and memory efficiency; improved compatibility with p5.js v1.8.0. See [tile movement example](https://p5play.org/learn/tiles.html?page=1).
+
+### v3.16 Nov 8, 2023
+
+Major internal refactoring, improved Sprite constructor and collider/shape handling, and fixed group contact issues. Used in [Fruit 2048](https://arissazh.github.io/final-project/).
+
+### v3.15 Oct 22, 2023
+
+Re-implemented contact handling for better performance; fixed mobile touch and group removal behaviors.
+
+### v3.14 Sep 20, 2023
+
+Introduced fast rotated text rendering via caching, fixed text/image alignment, and improved input handling. See the [VSCode autocompletion FAQ](https://github.com/quinton-ashley/p5play/wiki/FAQ#why-does-vscode-auto-completion-only-work-inside-the-p5js-setup-function).
+
+### v3.13 Sep 11, 2023
+
+Added VSCode auto-complete support, improved group and input device typings, and fixed animation inheritance. Try the [p5play-vscode extension](https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode).
+
+### v3.12 Sep 8, 2023
+
+Bug fixes for planck.js compatibility and improved joint offset handling.
+
+### v3.11 Aug 20, 2023
+
+Breaking change to `applyForce` function, added `bearing` property and `attractTo` function, and upgraded planck.js for performance. See [advanced movement docs](https://p5play.org/learn/sprite.html?page=15).
+
+### v3.10 Jul 29, 2023
+
+Removed deprecated functions, fixed critical mass calculation bug, and improved Netcode class for future multiplayer support. Details in the [Physical Attributes docs](https://p5play.org/learn/sprite.html?page=9).
+
+### v3.9 Jul 22, 2023
+
+Finalized joint implementations, improved sensor drawing logic, and fixed collider/rotation issues. See the [joints learn page](https://p5play.org/learn/joints.html?page=0).
+
+### v3.8 Apr 8, 2023
+
+Performance improvements for collision/overlap handling, added "pixelated" canvas preset, and improved group animation inheritance. See the [SpriteArt color palette example](https://p5play.org/learn/sprite.html?page=3).
+
+### v3.7 Mar 3, 2023
+
+Added pixelPerfect sprite property, improved camera and group collision handling, and introduced loading screen. Try the [ghost ability example](https://p5play.org/learn/sprite.html?page=6) and see the [made with p5play image](https://p5play.org/v3/made_with_p5play.png).
+
+### v3.6 Feb 15, 2023
+
+Critical bug fixes for p5.js instance mode, added q5.js beta support, and improved sprite/group update/draw control. See [advanced topics on update/draw control](https://p5play.org/learn/advanced.html?page=3).
+
+### v3.5 Jan 5, 2023
+
+Improved documentation, input state handling, and collider/animation management. See [input devices docs](https://p5play.org/learn/input_devices.html).
+
+### v3.4 Dec 18, 2022
+
+Fixed polygon/chain rotation origin, improved sprite scale logic, and added movement sequencing examples. Try the [hourglass demo](https://p5play.org/demos/?file=hourglass.js) and [movement sequencing example](https://p5play.org/learn/sprite.html?page=8).
+
+### v3.3 Dec 8, 2022
+
+Changed `move` function parameter order, improved rotate functions, and fixed animation/image handling. See the [sprite scale example](https://editor.p5js.org/quinton-ashley/sketches/rQZNY7-n6) and [sprite rotate/animation docs](https://p5play.org/learn/sprite.html?page=7).
+
+### v3.2 Nov 1, 2022
+
+Added new movement functions, improved group property setters, and enhanced polygon/chain sprite creation. See [group property setters docs](https://p5play.org/learn/group.html?page=1), [sprite movement docs](https://p5play.org/learn/sprite.html?page=2), and [polygon sprite example](http://p5play.org/learn/sprite.html?page=8).
+
+### v3.1 Oct 15, 2022
+
+Updated input system naming conventions, improved collision/overlap event handling, and fixed critical bugs. See [collision docs](https://p5play.org/learn/sprite.html?page=5) and [overlap docs](https://p5play.org/learn/sprite.html?page=6).
+
+### v3.0 May 29, 2022
+
+Major release with ES6 class support, improved sprite/group creation, and enhanced compatibility.
+
+### v2.3 May 7, 2022
+
+Improved Sprite constructor, revised Asteroids example, and demonstrated Sprite extension.
+
+### v2.2 May 4, 2022
+
+Added Group.cull method, improved quadtree and tunneling fixes, and introduced ES6 class structure
 
 ## Full Changelog
 
 ### 3.33.2
 
-This is (probably) the last significant update to p5play. 🌜 
+This is (probably) the last significant update to p5play. 🌜
 
 [Version 4 (q5play)](https://q5js.substack.com/p/my-plans-for-q5play) is coming! 🌞
 
@@ -70,7 +170,7 @@ Renamed `sprite.remove()` to `sprite.delete()` to avoid confusion with `group.re
 
 https://p5play.org/learn/group.html?page=5
 
-To retain backwards compatibility `group.removeAll()` is a deprecated alias for `group.deleteAll`. In q5play (v4), as a breaking change, `removeAll` will  provide a convenient way to remove all sprites from a group but not delete them from the world.
+To retain backwards compatibility `group.removeAll()` is a deprecated alias for `group.deleteAll`. In q5play (v4), as a breaking change, `removeAll` will provide a convenient way to remove all sprites from a group but not delete them from the world.
 
 ### 3.31.2
 
@@ -86,7 +186,7 @@ https://github.com/processing/p5.js/issues/7819
 
 ### 3.30.1
 
-Override incorrect _setupDone flag in p5.js v1.11.
+Override incorrect \_setupDone flag in p5.js v1.11.
 
 ### 3.30.0
 
@@ -101,7 +201,7 @@ https://p5play.org/learn/sprite.html?page=1
 
 ### 3.28.4
 
- New frame cycle functions `update` and `drawFrame` can now be used instead of `draw` when p5play is used with p5.js.
+New frame cycle functions `update` and `drawFrame` can now be used instead of `draw` when p5play is used with p5.js.
 
 ### 3.28.3
 
@@ -144,51 +244,51 @@ https://github.com/quinton-ashley/p5play/wiki/Developer-Log#frame-cycle-revision
 
 Also several deprecated properties and functions marked for removal were removed. This is to prepare for development on version 4.
 
-## 3.25.3
+### 3.25.3
 
 Fix for https://github.com/quinton-ashley/p5play/issues/327
 
-## 3.24.13
+### 3.24.13
 
 Added support for server side synchronous image loading. p5play can now run server side with `q5`, `skia-canvas`, and `jsdom` npm packages. Check out the demo:
 
 https://github.com/quinton-ashley/p5play-render-demo
 
-## 3.24.10
+### 3.24.10
 
 Merged PRs from @codingMASTER398 and @Dukemz 🎉
 
-## 3.24.8
+### 3.24.8
 
 Added support for sketches written for q5 WebGPU that fall back to the Canvas2D renderer if WebGPU is not available in the user's browser.
 
-## 3.24.6
+### 3.24.6
 
 Fixed friendly angle rounding, angular slop was not properly calculated.
 
-## 3.24.5
+### 3.24.5
 
-Fixed #337 
+Fixed #337
 
-## 3.24.3
+### 3.24.3
 
 When `sprite.debug` is true sensors now display as bright yellow with 50% transparency, so that lime green colliders drawn directly under a sensor can still be seen.
 
-## 3.24.1
+### 3.24.1
 
 Fixed a regression introduced in v3.22.13 that messed up animation scaling. I recommend that npm users upgrade to this version ASAP!
 
 When used with q5.js v2.9 and above, p5play will use q5's default image scale system. p5play will also use the image's `defaultWidth` and `defaultHeight` to determine the size of group sprites when a group has an image or animation but the user didn't specifying what width and height the sprites should be like in this example.
 https://p5play.org/learn/animation.html?page=3
 
-## 3.23.0
+### 3.23.0
 
 Initial support for q5-webgpu!
 https://q5js.org
 
 Made a proper fix for `group.width` and `group.height` not being inherited by group animations if no other dimensions are specified.
 
-## v3.22.17
+### 3.22.17
 
 p5.js v1.10.0 finally has the fix I helped Dave make for `deltaTime`, 5 months after I suggested it. Better late than never I guess, but it took so long I forgot to remove the warning I made to p5play user's about p5's inaccurate `delaTime`, until now.
 
@@ -199,41 +299,41 @@ Removed the text image cache system from p5play.js because it was admittedly a h
 For q5's WebGPU renderer I'm working on a more robust system for displaying high quality text with much better performance compared to p5.js WebGL mode. Stay tuned!
 https://github.com/q5js/q5.js/wiki/Developer-Log#research-on-realtime-text-rendering-in-webgpu--september-22-2024
 
-## v3.22.16
+### 3.22.16
 
 Fixed #332 a regression introduced in v3.22.15
 
-## v3.22.12
+### 3.22.12
 
 Optimized `EmojiImage` code.
 
 Updated `applyForce` params and documentation. Thanks to @sifhg!
 
-## v3.22.11
+### 3.22.11
 
 Fixed regression in v3.22.8, use of `new Canvas(200, 200, "pixelated")` properly makes the canvas fullscreen.
 
-## v3.22.10
+### 3.22.10
 
 If no input params are given to `fill`, `stroke`, and `background`, p5play.js no longer throws an error, the error should be thrown from q5 or p5.
 
-## v3.22.9
+### 3.22.9
 
 Fixed major issue with v3.22.8 that caused p5play to crash when used with p5.js. I forgot to test with p5, not just with q5.
 
-## v3.22.6
+### 3.22.6
 
 `sprite.move` now works with negative direction angles.
 
-## v3.22.5
+### 3.22.5
 
-Fixed #323 
+Fixed #323
 
-## v3.22.4
+### 3.22.4
 
 Setting `group.image` to an arrow function works now.
 
-## v3.22.3
+### 3.22.3
 
 `sprite.image` and `group.image` have to determine if the input string is a file path or emoji. My test to determine that was not so sophisticated, just checking if the length of the string were less than 4. But some emojis have a really long unicode char lengths:
 
@@ -244,11 +344,11 @@ credits: https://github.com/jericirenej/emoji-string-length
 
 Now p5play just checks if the string includes a ".", then it's an image file.
 
-## v3.22.2
+### 3.22.2
 
 `group.image` works now! What an oversight haha.
 
-## v3.22.1
+### 3.22.1
 
 No images? 🫥 No problem! 😄 You can use any emoji as the image for your sprite. The size of the emoji image will be based on the sprite's size. Great for quick prototyping! 🧪 https://p5play.org/learn/sprite.html?page=2
 
@@ -262,31 +362,31 @@ Deprecated `sprite.addImage`, `group.addImage`, and similar functions because it
 
 Implemented #321 `spirte.canvasPos` requested by a user on discord (can't find them!)
 
-Fixed #320 
+Fixed #320
 
 Also the memory leak fix from v3.21.7 has been confirmed to work!
 
-## 3.21.7
+### 3.21.7
 
 Fixed a memory leak introduced in v3.18.5 that brought fps to a crawl on some devices after a few minutes of use!
 
-Breaking change to the getter for `sprite.direction`. When a sprite stopped moving it used to get the sprite's rotation. I realized after talking to some users on discord that this behavior is too confusing and doesn't make sense in many situations. Now a sprite's direction and rotation are completely separate.  A sprite's direction setting persists, even if it stops moving. To retain old behavior simply set `sprite.direction = sprite.rotation`.
+Breaking change to the getter for `sprite.direction`. When a sprite stopped moving it used to get the sprite's rotation. I realized after talking to some users on discord that this behavior is too confusing and doesn't make sense in many situations. Now a sprite's direction and rotation are completely separate. A sprite's direction setting persists, even if it stops moving. To retain old behavior simply set `sprite.direction = sprite.rotation`.
 
 `Turtle` sprites have direction tied to rotation and the examples that use the turtles now explain this.
 
-## 3.21.6
+### 3.21.6
 
 Fix for sound not activating on first touch on iOS devices, needed to call `userStartAudio` in `ontouchstart`.
 
-## 3.21.4
+### 3.21.4
 
 Added `sprite.gravityScale`
 
-## 3.21.3
+### 3.21.3
 
 Removed ".png" extension check which doesn't work if image names have "?" params.
 
-## 3.21.2
+### 3.21.2
 
 When a sprite with a collider type of "d", "s", or "k" is changed to "none", or vice versa, the sprite will maintain its current position, speed, rotation, and rotation speed.
 
@@ -294,47 +394,47 @@ If you want to have the sprite lose it's speed or rotationSpeed after the collid
 
 https://aijs.io/editor?user=quinton-ashley&project=colliderEditing_demo
 
-## 3.21.1
+### 3.21.1
 
 It just wouldn't be a new minor release bump if I didn't forget to manually update the version number at the top of the file lol.
 
-## 3.21.0
+### 3.21.0
 
 Fixed bug that caused `new Sprite()` with no input params to crash inside `preload`.
 
-## 3.20.11
+### 3.20.11
 
 `contros.swap` should also update `contro` in p5.js if `contros[0]` is changed.
 
-## 3.20.10
+### 3.20.10
 
 More sophisticated feature detection for `Contro` object's `hasAnalogTriggers` property
 
-## 3.20.9
+### 3.20.9
 
 The way I had implemented `contro` did not work properly with p5. Fixed it real quick!
 
-## 3.20.8
+### 3.20.8
 
 Added `world.meterSize`.
 
 Fixed camera support with p5's webgl mode.
 
-## 3.20.7
+### 3.20.7
 
-Upgraded the `controllers` array, now aliased to `contros` (with an "s") instead of `contro`. 
+Upgraded the `controllers` array, now aliased to `contros` (with an "s") instead of `contro`.
 
 `contro` will still attempt to get input from the first controller but if it doesn't exist, it'll get a mock controller. The mock controller object can be used for testing or even TAS purposes.
 
 I also publicly exposed `Contro` as a public class in case users want to make additional mock controllers. Added getter `hasAnalogTriggers` to controller objects.
 
-Added `contros.onConnect`, `contros.onDisconnect`, `contros.swap`, and `contros.remove` functions. 
+Added `contros.onConnect`, `contros.onDisconnect`, `contros.swap`, and `contros.remove` functions.
 
 Fixed some mistakes that had broken the camera for canvas 2d mode.
 
 I still need to implement proper support for the camera in p5's webgl mode.
 
-## 3.20.5
+### 3.20.5
 
 p5 webgl mode support is ready for beta testing!
 
@@ -350,7 +450,7 @@ new Canvas(400, 400, 'fullscreen', 'webgl');
 
 Also fixed a q5.js bug with `sprite.strokeWeight = 0`, which should just make chain colliders not be drawn.
 
-## 3.20.4
+### 3.20.4
 
 Added `world.rayCast` and `world.rayCastAll` functions.
 https://p5play.org/docs/World.html#rayCast
@@ -365,17 +465,17 @@ https://p5play.org/docs/Sprite.html#distanceTo
 
 Thanks to @codingMASTER398 for his help and PR #314 !
 
-## 3.20.3
+### 3.20.3
 
 Fixed bug with `frameRate` function override.
 
-## 3.20.2
+### 3.20.2
 
 Fixed bug that caused `sprite.mass` setter to crash due to changes in v3.20.1. Oof my bad, I didn't consider it.
 
 Also `sprite.resetMass` will now only reset the sprite's mass, not its center of mass.
 
-## 3.20.1
+### 3.20.1
 
 The `renderStats` function is now deprecated in favor of setting a boolean property `p5play.renderStats`. This makes it easier to render stats, no need to run `renderStats` every frame, its much better to just be able to toggle it on and off, which can simply be done in the console. `renderStats` didn't actually draw the stats anyways, it just set a flag for p5play to draw them after the user's draw loop and all sprites were drawn.
 
@@ -383,38 +483,38 @@ Fixed #312. In p5play my goal was always to have the sprite's center (position),
 
 Also I tweaked `sprite.rotate` so that it will not snap to the angle amount prematurely. It also will slow the sprite on the last frame of rotation if the remaining angular distance is not divisible by the rotation speed. This prevents the sprite from having to rotationally teleport too far, ideally a negligible amount or not at all, when set to the exact destination angle. The v3.20.0 implmentation broke my hourglass demo, now it's working great!
 
-## 3.20.0
+### 3.20.0
 
 Fixed `renderStats` crashing if not used on frame 1.
 
-## 3.19.17
+### 3.19.17
 
-Fixes #310 
+Fixes #310
 
-## 3.19.16
+### 3.19.16
 
-`sprite.life` is now based on `world.timeScale` instead of `frameCount`. Fixes #308 
+`sprite.life` is now based on `world.timeScale` instead of `frameCount`. Fixes #308
 
 Fixed `renderStats` not working with p5.js and made the rect bigger to fit the additional line of text that shows the display frame rate.
 
 Also when `sprite.debug` is true, sensors will be drawn with bright yellow to differentiate them from colliders which are bright green.
 
-## 3.19.15
+### 3.19.15
 
 Implemented `world.timeScale` which can be used to control the physics simulation.
 https://p5play.org/learn/world.html?page=1
 
-## 3.19.11
+### 3.19.11
 
 Fixed #307 `rotateTo` is now straightforward, just rotate the sprite to whatever angle at whatever speed you give it. `rotateMinTo` will rotate the sprite the minimum angular distance to the destination angle, using the given rotation speed as an absolute speed, flipping the direction of rotation as needed.
 
-## 3.19.9
+### 3.19.9
 
 No longer shows the "made with p5play" on replit.dev pages.
 
 Properly implemented `rotationSpeed`. In planck angularVelocity is specified in angles per second. Therefore to properly set `rotationSpeed` the user's angle value must be multiplied by 60 (fps) then divided by 57.2958 to convert to radians. Previously this function didn't do any calculation and the results were visually similar when used with the default degree mode. I'm not sure how I didn't catch this, but no one else ever reported the issue either. Glad it's fixed now!
 
-## 3.19.8
+### 3.19.8
 
 p5play now calls `mousePressed` on first touches, as it should.
 
@@ -422,30 +522,30 @@ Various tweaks were made to make p5play not throw errors if `window` or `documen
 
 A template for using p5play in a node.js server with q5, canvas, and jsdom packages will be published soon!
 
-## v3.19.6
+### 3.19.6
 
 Documented p5play's `touches` array!
 https://p5play.org/learn/input.html?page=5
 
-Fixed #298 
+Fixed #298
 
 Implemented #258 `kb.visible = true` only works if done inside the p5/q5 `touchStarted` function.
 
-Fixed this but only with p5.js #296 
+Fixed this but only with p5.js #296
 
-## v3.19.3
+### 3.19.3
 
 Forgot to add the fix to #270 into the new release. Re-added...
 
-## v3.19.2
+### 3.19.2
 
 Fixed bug with touches not ending. A variable name was wrong in one place.
 
-## v3.19.1
+### 3.19.1
 
 Fixed crash with "pixelated" preset when using p5play with p5.js. I forgot one line of code ah. Thanks to @ coding on Discord for reporting the error.
 
-## v3.19.0
+### 3.19.0
 
 The future is here: p5play v3.19 now supports HDR color space when used with q5.js! :sparkles:
 https://github.com/quinton-ashley/q5.js
@@ -462,11 +562,11 @@ New feature: `sprite.opacity` which changes the opacity of the sprite, whether i
 Keep this a secret for now, but I also added p5play style input functions `pressing` and `dragging` for touch objects in the `touches` array. I will announce this feature on Discord after I write documentation for it. 😅
 https://p5play.org/learn/input_devices.html?page=5
 
-## v3.18.12
+### 3.18.12
 
 Upgraded p5play's license from the GPLv3 to the AGPLv3. See [LICENSING.md](https://github.com/quinton-ashley/p5play-web/blob/main/LICENSING.md) for more info.
 
-## v3.18.9
+### 3.18.9
 
 The fullscreen and pixelated (no scalar) canvas presets are now programmed to decide to scale width or height to 100% by comparing the aspect ratio of the canvas to the aspect ratio of the window.
 
@@ -475,18 +575,18 @@ if (c.w / c.h > window.innerWidth / window.innerHeight) style += 'width: 100%!im
 else style += 'height: 100%!important; width: auto!important;';
 ```
 
-## v3.18.8
+### 3.18.8
 
-Fixed #281 
+Fixed #281
 
-## v3.18.7
+### 3.18.7
 
 I added a new feature to make it easier to make tile based games. When using `sprite.move` with a sprite that has a `tileSize` (not equal to 1), and an input distance that's divisible by 0.5, and an input direction name or cardinal direction angle, then the distance the sprite moves will be rounded up to the nearest half tile.
 
 Also improved the canvas "fullscreen" preset and wrote documentation for it.
 https://p5play.org/learn/canvas.html?page=0
 
-## v3.18.6
+### 3.18.6
 
 Reverted some incorrect changes to `move` and `moveTo`. For better performance, I tried making it so that if a sprite is moved in a cardinal direction, the calculations for one axis of movement would be skipped, but these functions still need to override that axis of movement. In the docs it says inputting direction in these functions should be equivalent to changing the `sprite.direction` property, like this:
 
@@ -501,33 +601,33 @@ sprite.move(1);
 
 For non-imperative movement, `applyForce` can be used.
 
-## v3.18.5
+### 3.18.5
 
 Fixed `sprite.moveTo` function errors introduced in v3.17.
 
 Changed the implementation of the `sleep` function, when run without arguments it now resolve it's promise after the next world step is complete, instead of using `requestAnimationFrame`. Pretty much the same result in normal use cases but it could allow users to run `world.step` separate from the canvas display rate and have functions like `move` and `moveTo` still work. Previously they were tied to the frame rate too.
 
-## v3.18.0
+### 3.18.0
 
 Upgraded p5play's rotated text caching system to work exclusively with p5.js v1.9.0 (latest) and any future releases.
 
 This is because p5.js' devs made some breaking changes to `p5.Graphics.get` which makes the current implementation of text caching in p5play incompatible with older versions of p5.js.
 
-### v3.17.11
+### 3.17.11
 
 Fixes for text caching bugs with p5.js v1.8.0.
 
-### v3.17.8
+### 3.17.8
 
 Bug fix. When setting a sprite's collider type to 'none' with the property setter, for sprites with no overlap sensors, after destroying the body I needed to also set `this.body = null`.
 
-### v3.17.6
+### 3.17.6
 
 Support for negative `sprite.scale` (which mirrors the sprite).
 
 Support use of `sprite.moveTo` with null values for x or y destination. Will only ensure move along one axis, used internally by `move` if a cardinal direction is used.
 
-### v3.17.4
+### 3.17.4
 
 Took out the deprecation warning for `group.collides(sprite)` cause even though its implementation is a bit messier than `sprite.collides(group)` I think the former can read better for users in some scenarios, especially if only the first input param to the callback needs to be used. For example:
 
@@ -535,30 +635,30 @@ Took out the deprecation warning for `group.collides(sprite)` cause even though 
 arrows.collides(shield, (arrow) => arrow.remove());
 ```
 
-### v3.17.3
+### 3.17.3
 
 Added warning if animation is cloned before it's loaded:
 
 `The animation named "${this.name}" must be loaded before it can be properly copied. Sprites need their own copy of a group's animation. Try loading the animation in the preload function and creating new group sprites in the setup function.`
 
-### v3.17.1
+### 3.17.1
 
 Fixed a little mistake in the internal helper function `group._ensureCollide`. I had set `hasOverlaps` to true for reflexive group collisions, sprites in the same group. Which broke the example on Tile page 1.
 
 Also only if a sprite has a `tileSize` greater than 1 will it's movement with the `sprite.move` function be rounded to the nearest half tileSize if direction names are used.
 <https://p5play.org/learn/tiles.html?page=1>
 
-### v3.17.0
+### 3.17.0
 
 Last month p5.js v1.8.0 added support for pixelDensity in p5.Graphic and p5.Image, so I had to edit p5play's textCache code to be compatible with the changes. Thanks to @ Mike on Discord for noticing this issue!
 
-### v3.16.6
+### 3.16.6
 
 Discord user @ zeebeejeebee pointed out that this use case was previously supported `new Sprite(x, y, colliderType)` but I had forgot that was a valid use. Just added it back!
 
 Also I better documented all the different ways the Sprite constructor can be used.
 
-### v3.16.5
+### 3.16.5
 
 Earlier I upgraded the setter for `sprite.collider` so that it would not destroy the sprite's body and instead use the new planck function `body.setType`, which is a much more efficient way to do it, but this change had a lot of unintended consequences. In the process of fixing the issues I refactored the Sprite constructor, which was a total mess! There was lots of duplicate code in the Sprite constructor and `sprite.addCollider` which I consolidated and organized better.
 
@@ -569,19 +669,19 @@ Fixed issue where only setting `group.width` and not `group.height` would make n
 
 Updated the setter for `sprite.shape` which no longer destroy's the sprite's physics body, it removes the sprite's fixtures, then creates new ones based on the desired shape. The sprite's mass is now recalculated if the sprite's shape changes, this was in the documentation but by mistake had not actually been implemented.
 
-### v3.16.4
+### 3.16.4
 
 Fixed issue changing a "none" collider with a "circle" shape to any non-"none" collider type.
 
-### v3.16.3
+### 3.16.3
 
 SpriteAnimation set frame now throws an error if the user tries to set a frame value that's too high (or low).
 
-### v3.16.2
+### 3.16.2
 
 Breaking change to a previously undocumented feature, `world.offset` which is now called `world.origin` because it doesn't behave the same as `sprite.offset`, it just sets where the origin (0, 0) of the world is on the canvas, effectively translating every sprite. Also the physics world doesn't have a size, so it was misleading to have `world.hw` and `world.hh` (half-width and half-height) properties, those are now properties of the p5 `canvas`.
 
-### v3.16.1
+### 3.16.1
 
 The new contact handling system did have one issue I hadn't tested for.
 
@@ -594,23 +694,23 @@ groupA.overlaps(groupA, cb);
 Used in Fruit 2048:
 <https://arissazh.github.io/final-project/>
 
-### v3.16.0
+### 3.16.0
 
-This update contains mostly internal changes (refactoring 🧼). I rewrote a big part of p5play's contact handling system... again. :whale:  But I think I've finally cracked it with the perfect mix of good performance, memory efficiency, and much more readable code.
+This update contains mostly internal changes (refactoring 🧼). I rewrote a big part of p5play's contact handling system... again. :whale: But I think I've finally cracked it with the perfect mix of good performance, memory efficiency, and much more readable code.
 
 Also, it's now possible to set a group contact (collision or overlap) handler and then additional contact handler between group members. I don't know how useful this feature will actually be but it is what users would expect. I achieved this new capability by doing another overhaul of how contact relationships, collisions and overlaps, are implemented internally.
 
 I added a ton of contact handling Jest tests to the Sprite.test.js and Group.test.js files to try to ensure this implementation is correct. 🤞🏻
 
-## 3.15.8
+### 3.15.8
 
-Fix for #275 
+Fix for #275
 
-## 3.15.7
+### 3.15.7
 
 Fixed group to group overlap checks.
 
-## 3.15.5
+### 3.15.5
 
 If a sprite is added to a group that was previously removed with `group.remove()`, users will get this warning.
 
@@ -618,17 +718,17 @@ If a sprite is added to a group that was previously removed with `group.remove()
 
 This provides backwards compatibility with previous version of p5play where `group.remove` and `group.removeAll` were exactly the same.
 
-## 3.15.3
+### 3.15.3
 
 Fixed #270 problem with instance mode cause I acidentally used `touches` instead of `this.touches` in `__ontouchstart`
 
 I also added `_ontouchmove` to make dragging sprites work.
 
-## 3.15.2
+### 3.15.2
 
 Fixed sprite to group contact callback input params being ordered wrong only if group sprites were added to the group after the contact was set.
 
-## 3.15.1
+### 3.15.1
 
 Includes bug fixes for all known issues!
 
@@ -697,11 +797,11 @@ Sprites made with the `GroupSprite` constructor `new group.Sprite()` now have au
 
 ### 3.13.2
 
-Added types for input devices so that they can get auto-completions in VSCode too! #254 
+Added types for input devices so that they can get auto-completions in VSCode too! #254
 
 I also added `contro.leftTrigger` and `contro.rightTrigger` getters, thanks to discord user @ Metamere
 
-Fixed #255 
+Fixed #255
 
 ### 3.13.1
 
@@ -712,7 +812,7 @@ Removed all private (underscored) properties and methods from p5play.d.ts.
 BIG update! Auto-complete in VSCode is here!
 
 To add auto-completion to an existing project use npm or bun to install [@types/p5](https://www.npmjs.com/package/@types/p5) and [p5play](https://www.npmjs.com/package/p5play) and add this `jsconfig.json` file to your project folder:
- 
+
 ```js
  {
   "compilerOptions": {
@@ -725,11 +825,10 @@ To add auto-completion to an existing project use npm or bun to install [@types/
 Optionally, you can use the new [p5play-vscode extension](https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode) to create a new p5play project that will have auto-complete enabled. Huge thanks to @ Yog for his research and work on the extension.
 
 This update to p5play adds a p5play.d.ts file to the p5play npm package.
- 
+
 This update also includes:
 
 - fix for sprites not inheriting the name of an animation from a group animation (including when used with the Tiles constructor)
-
 
 ### 3.12.5
 
@@ -756,7 +855,7 @@ Workaround fix for an error found in v1 beta15 of planck. https://github.com/piq
 
 ### 3.12.0
 
-The `offsetA` and `offsetB` properties of `DistanceJoint` and `HingeJoint` were not properly implemented.  @ Raj noticed that changing the offsets would change the positions of the attached sprites, which is not desirable! Also, sprite rotation is now accounted for when drawing joints with offset attachment points. I had previously announced that joints were finalized but the problem was that I tested joints with sprites that were too small for me to see the problems with changing the joint's offsets. Now they are good!
+The `offsetA` and `offsetB` properties of `DistanceJoint` and `HingeJoint` were not properly implemented. @ Raj noticed that changing the offsets would change the positions of the attached sprites, which is not desirable! Also, sprite rotation is now accounted for when drawing joints with offset attachment points. I had previously announced that joints were finalized but the problem was that I tested joints with sprites that were too small for me to see the problems with changing the joint's offsets. Now they are good!
 
 Added `mouse.visible`, a boolean property for easily hiding the mouse, and `mouse.cursor` which can be used to change the mouse's style. Will make a documentation page demoing this.
 
@@ -773,7 +872,7 @@ https://p5play.org/learn/input_devices.html?page=1
 
 Fixed `kb` input detection for letter keys when users are pressing shift.
 
-For other keys like "enter" and "arrowUp", `kb` properties now use camelCase instead of PascalCase which is typical for JS properties, though the input functions, like `kb.pressing` are still not case sensitive for these keys.  I also added a few aliases such as "option" for "alt", "command" and "windows" for "meta", "ctrl" for "control", etc.
+For other keys like "enter" and "arrowUp", `kb` properties now use camelCase instead of PascalCase which is typical for JS properties, though the input functions, like `kb.pressing` are still not case sensitive for these keys. I also added a few aliases such as "option" for "alt", "command" and "windows" for "meta", "ctrl" for "control", etc.
 
 Also updated planck to v1.0 beta15
 
@@ -814,20 +913,28 @@ Updated the EULA: "You consent to p5play using Google Analytics to track how the
 Also the `Tiles` constructor will now ignore an initial new line character in its first parameter input string. This is so users can use backticks like this:
 
 ```js
-new Tiles(`
+new Tiles(
+	`
 ggg
 sssgg
 sssssgg
-`, 100, 100);
+`,
+	100,
+	100
+);
 ```
 
 Instead of having to use it like this for the tile sprites to appear at the specified position.
 
 ```js
-new Tiles(`ggg
+new Tiles(
+	`ggg
 sssgg
 sssssgg
-`, 100, 100);
+`,
+	100,
+	100
+);
 ```
 
 ### 3.10.10
@@ -840,7 +947,7 @@ Fixed issue with sprites not being visible if their collider was set to none and
 
 ### 3.10.8
 
-The default `camera` position (centered) is now set when the canvas is created, instead of in frame 1 of pre draw. This is a better way and also enables p5play to be compatible with p5.SceneManager. 
+The default `camera` position (centered) is now set when the canvas is created, instead of in frame 1 of pre draw. This is a better way and also enables p5play to be compatible with p5.SceneManager.
 
 ### 3.10.6
 
@@ -857,11 +964,11 @@ Fixed bug (regression) that caused inter-group collisions/overlaps to trigger th
 
 ### 3.10.0
 
-I've made some important bug fixes in v3.9 so I thought it'd be good to do another minor version bump to v3.10. 🎆 
+I've made some important bug fixes in v3.9 so I thought it'd be good to do another minor version bump to v3.10. 🎆
 
 Also in this update, I took out a lot of deprecated functions I had added warnings to months ago. I removed the `Netcode` class as well, since it will only be useful for multiplayer games in the future and doesn't need to be part of the base p5play.js file. It will be included in p5play-pro.js as part of my upcoming release of p5play Pro features. p5play.min.js is now only 86kb.
 
-Additionally, I fixed a critical bug 🐛  that was found by discord user rajraizada ! Big thanks to him! 
+Additionally, I fixed a critical bug 🐛 that was found by discord user rajraizada ! Big thanks to him!
 
 If you always set a sprite's dimensions using the `Sprite` constructor or using group inheritance, you don't have to worry about the ramifications of this bug fix. This bug fix had no negative affects on any p5play.org examples.
 
@@ -873,7 +980,7 @@ In p5play v3 all `Sprite` constructor parameters are optional. This flexibility 
 
 However, Raj noticed that when setting a sprite's width and height after it was created without dimension parameters, the sprite's mass didn't change from the default 50x50 box collider sprite mass. That was not good, a big oversight!
 
-Yet, when a sprite's dimensions change after they've already been defined by the user, the mass of the sprite should not change. This is because p5play doesn't make the assumption that any additional matter is theoretically being added to the sprite as its dimension changes.  That's because in the real world, stretching or squishing an object doesn't change its mass.
+Yet, when a sprite's dimensions change after they've already been defined by the user, the mass of the sprite should not change. This is because p5play doesn't make the assumption that any additional matter is theoretically being added to the sprite as its dimension changes. That's because in the real world, stretching or squishing an object doesn't change its mass.
 
 ```js
 function setup() {
@@ -884,13 +991,13 @@ function setup() {
 	spriteA.w = 20;
 	spriteA.h = 100;
 	log(spriteA.mass); // mass changes when the sprite's size is initially defined
-	
+
 	spriteA.h = 200;
 	log(spriteA.mass); // mass doesn't change because the size of the sprite was already set
 
 	spriteB = new Sprite(100, 200, 20, 100);
 	log(spriteB.mass); // nearly the same as spriteA
-	
+
 	spriteB.h = 200;
 	log(spriteB.mass); // mass doesn't change because the size of the sprite was already set
 }
@@ -1033,9 +1140,9 @@ User's can now set the camera's position in the p5.js setup function.
 
 ### 3.7.8
 
-In previous versions there was no way to disable an overlap between sprites/groups, without changing the sprite's collider type. A student of @Bobby S. suggested that overlaps could be disabled by explicitly checking for a collision and vice versa. Now why hadn't I thought of that!? 🧠 🧐 
+In previous versions there was no way to disable an overlap between sprites/groups, without changing the sprite's collider type. A student of @Bobby S. suggested that overlaps could be disabled by explicitly checking for a collision and vice versa. Now why hadn't I thought of that!? 🧠 🧐
 
-Check out the new "ghost ability" example! 👻 
+Check out the new "ghost ability" example! 👻
 https://p5play.org/learn/sprite.html?page=6
 
 ### 3.7.7
@@ -1067,7 +1174,7 @@ Performance improvements!
 
 Collision and overlap handling in p5play (not talking about the physics solver here) is now faster. Behind the scenes of functions like `overlaps` I was using JS Map. Each sprite and group had a map, and these maps used, as keys, the sprites/groups that the sprite/group overlapped with. But, I found out that getting and setting object properties that use integers as keys is nearly twice as fast! So now each sprite and group have unique ids for use in these objects.
 
-Also now when a sprite gets removed that was previously colliding or overlapping with another sprite, it will still trigger  `collided` and `overlapped` callbacks if it has any.
+Also now when a sprite gets removed that was previously colliding or overlapping with another sprite, it will still trigger `collided` and `overlapped` callbacks if it has any.
 
 ### 3.6.9
 
@@ -1109,7 +1216,7 @@ new Canvas(256, 240, 'pixelated x2');
 Also entering keyboard input functions now autocorrect number keys inputted as JS Numbers by converting them to a string.
 
 ```js
-kb.pressing(5)
+kb.pressing(5);
 ```
 
 ### 3.6.1
@@ -1120,9 +1227,9 @@ Added the version number to the top of the file.
 
 @everyone v3.6 includes some critical bug fixes for p5play when used in p5.js instance mode, that were introduced in recent versions of v3.5. I also added beta support for q5.js, a small and fast alternative to p5.js. https://github.com/quinton-ashley/q5.js
 
-In addition, I've made some important changes, to features that were mostly undocumented, which give users a greater degree of control over the drawing, physics stepping, and updating of sprites. :arrows_clockwise: 
+In addition, I've made some important changes, to features that were mostly undocumented, which give users a greater degree of control over the drawing, physics stepping, and updating of sprites. :arrows_clockwise:
 
-Before, if any sprite was drawn manually in the p5.js draw loop with `sprite.draw()`, then every other sprite will not automatically be drawn and must also be drawn manually. That's probably not what most people would expect. Also there was no way to update animations without also progressing time in the physics world. :globe_with_meridians: 
+Before, if any sprite was drawn manually in the p5.js draw loop with `sprite.draw()`, then every other sprite will not automatically be drawn and must also be drawn manually. That's probably not what most people would expect. Also there was no way to update animations without also progressing time in the physics world. :globe_with_meridians:
 
 To see how I fixed these problems, check out this new page in the advanced topics section:
 https://p5play.org/learn/advanced.html?page=3
@@ -1132,12 +1239,12 @@ I also made some structural/naming improvements to help users known what functio
 `getSpriteAt` is now `world.getSpriteAt`
 `getSpritesAt` is now `world.getSpritesAt`
 `updateSprites` is now `world.step` and `allSprites.update`
-`p5play.autoDrawSprites` is now  a property of groups and sprites called `autoDraw`
-`p5play.autoUpdateSprites` is now  a property of groups and sprites called `autoUpdate`
+`p5play.autoDrawSprites` is now a property of groups and sprites called `autoDraw`
+`p5play.autoUpdateSprites` is now a property of groups and sprites called `autoUpdate`
 `world.autoResetAnimation` is now a property of groups and sprites called `resetAnimationsOnChange`
 `world.palettes` is now `p5play.palettes`
 
-### 3.5.26 
+### 3.5.26
 
 Fixed #237 and the Turtle class not being able to make a Sprite
 
@@ -1165,7 +1272,7 @@ Added an experimental function `sprite.addCollider` which adds a collider (fixtu
 
 It accepts parameters in a similar format to the Sprite constructor except the first two parameters are x and y offsets, the distance the new collider should be from the sprite's (x, y) position.
 
-One limitation of the current implementation is that the collider type can't be changed without losing every collider added to the sprite besides the first. This will be fixed in a future release. 
+One limitation of the current implementation is that the collider type can't be changed without losing every collider added to the sprite besides the first. This will be fixed in a future release.
 
 ### 3.5.11
 
@@ -1177,7 +1284,7 @@ Setting `sprite.img` or `sprite.image` still changes the image into a single fra
 
 ### 3.5.9
 
-I noticed some of my students changing the collider of sprites to static and then trying to assign the sprite a new position or size, which isn't how static colliders are intended to be used. 🙈  This caused really crazy errors when other physics bodies interact with a static collider that's had its size changed. But... instead of throwing an error if users try to do this, I just fixed the problem by forcing planck to update a static colliders size when it gets changed! So now the following code is totally fine. 😎 
+I noticed some of my students changing the collider of sprites to static and then trying to assign the sprite a new position or size, which isn't how static colliders are intended to be used. 🙈 This caused really crazy errors when other physics bodies interact with a static collider that's had its size changed. But... instead of throwing an error if users try to do this, I just fixed the problem by forcing planck to update a static colliders size when it gets changed! So now the following code is totally fine. 😎
 
 ```js
 sprite = new Sprite();
@@ -1221,7 +1328,7 @@ A sprite with no collider ("none") can now be set to have a "dynamic", "kinemati
 
 One of my students convinced me that it was a bad decision I made in v3.3.9 (8 days ago) to detach a sprite's scale from the scale of its animations (making it only scale the sprite's collider).
 
-The problem is that if a sprite has a lot of animations, then it's very tedious to go through and scale all of them individually. 😭  I think they're right. If you need to scale a sprite's animation individually you still can, but now it will have a multiplier effect on top of the sprite's scale. I think that makes a lot more sense intuitively. 🧠
+The problem is that if a sprite has a lot of animations, then it's very tedious to go through and scale all of them individually. 😭 I think they're right. If you need to scale a sprite's animation individually you still can, but now it will have a multiplier effect on top of the sprite's scale. I think that makes a lot more sense intuitively. 🧠
 
 Here is the finalized example of using sprite.scale: <https://editor.p5js.org/quinton-ashley/sketches/rQZNY7-n6>
 
@@ -1236,18 +1343,18 @@ Fixed origin calculation for non-convex polygon shaped chain colliders. Such as 
 
 ### 3.4.0
 
-I made this page to demonstrate movement sequencing via the power of async/await! 🐢 
+I made this page to demonstrate movement sequencing via the power of async/await! 🐢
 <https://p5play.org/learn/sprite.html?page=8>
 
 When working on that page, I noticed a problem with polygon/chain sprite rotations: their (x,y) position changed slightly while the sprite was being rotated! OOF.. 😟 TLDR: I fixed it. 🥳
 
-Turns out planck uses the triangle centroid (vertex averaging) method of determining the center of any polygon physics body, meanwhile I was just taking the total width and height and dividing it in half to get the center. So when rotated, a polygon physics body's center would no longer match up with its center in p5.play. Fast forward a whole day of coding later: problem solved! These changes have no effect on sprites with box, circle, and non-polygon shaped chain sprites. 
+Turns out planck uses the triangle centroid (vertex averaging) method of determining the center of any polygon physics body, meanwhile I was just taking the total width and height and dividing it in half to get the center. So when rotated, a polygon physics body's center would no longer match up with its center in p5.play. Fast forward a whole day of coding later: problem solved! These changes have no effect on sprites with box, circle, and non-polygon shaped chain sprites.
 
-### v3.3.10
+### 3.3.10
 
 image/ani related bug fixes
 
-### v3.3.8
+### 3.3.8
 
 Fixed `sprite.scale` which, if used more than once, used to not work how one might expect.
 
@@ -1258,7 +1365,7 @@ sprite.scale = 2; // expectation: should do nothing
 
 In previous versions, if `sprite.scale` was set to 2 more than once it would double the size of the sprite! This is inconsistent behavior, given how the p5.js `scale` function works and how `animation.scale` works. Sprite collider scale values are now always multiples of the original scale the sprite was at, not its current size.
 
-Also HAS SCIENCE GONE TOO FAR?! :man_scientist:  I made it so `sprite.scale` and `sprite.ani.scale` could be used as a number (the average of the x and y scale components) and also as an object with x and y parameters! :test_tube: 
+Also HAS SCIENCE GONE TOO FAR?! :man_scientist: I made it so `sprite.scale` and `sprite.ani.scale` could be used as a number (the average of the x and y scale components) and also as an object with x and y parameters! :test_tube:
 
 Check out this example: https://editor.p5js.org/quinton-ashley/sketches/rQZNY7-n6
 
@@ -1273,27 +1380,28 @@ let ball = new Sprite();
 ball.ani = ballAnimation;
 ```
 
-### v3.3.5
+### 3.3.5
 
-The v3.3.5 update introduces a preset option called "pixelated" 👾 for the createCanvas function and new Canvas constructor. 
+The v3.3.5 update introduces a preset option called "pixelated" 👾 for the createCanvas function and new Canvas constructor.
+
 ```js
 //       (width, height, preset)
-new Canvas(256, 240, 'pixelated')
+new Canvas(256, 240, 'pixelated');
 ```
 
-Making a retro 8-bit or 16-bit style game with p5.js used to be pretty difficult. That's because by default p5.js runs at high resolutions and low res sketches are displayed at a very small size on modern displays. But now, just by using the "pixelated" preset, p5.js will render chunky pixel goodness! 🕹️ 
+Making a retro 8-bit or 16-bit style game with p5.js used to be pretty difficult. That's because by default p5.js runs at high resolutions and low res sketches are displayed at a very small size on modern displays. But now, just by using the "pixelated" preset, p5.js will render chunky pixel goodness! 🕹️
 
 How does it work? It scales the canvas to fullscreen while maintaining the aspect ratio of the dimensions given to it. It sets the CSS canvas property "image-rendering" to "pixelated". It also sets the p5.js pixelDensity to 1 and enables noSmooth.
 
-This is the first preset I've made but in the future I will also make a "mobile" preset for mobile touch screen devices that will create on screen buttons that interface with the contro object in p5.play. 📲 
+This is the first preset I've made but in the future I will also make a "mobile" preset for mobile touch screen devices that will create on screen buttons that interface with the contro object in p5.play. 📲
 
 In other news, I've also reverted all the template code links from the jsDelivr CDN back to the p5play.org library location. Students using the CDN links reported problems with p5.play due to their cached library file being outdated. I found out using the CDN links can cache the file on a user's computer for up to seven days! 😲 I'd prefer for users to be able to use the latest features without delay.
 
-### v3.3.4
+### 3.3.4
 
 Fixed the `sprite.scale` setter, if used in p5.js draw and set to the same value it would constantly remove the sprite's collider and add it back at the same scale, now if set to the same scale amount it does nothing, as expected.
 
-### v3.3.3
+### 3.3.3
 
 - The p5.js `keyIsDown` function had already been deprecated in p5.play v3 for a long time. @Caleb Foss (they/them)#6472 pointed out that it's unexpected for p5.play to override this function with the non-equivalent kb.pressing function, which only accepts key names and not key codes. So as of this update any use of the p5.js `keyIsDown` function will result in this error:
 
@@ -1301,15 +1409,15 @@ Fixed the `sprite.scale` setter, if used in p5.js draw and set to the same value
 Error: The p5.js keyIsDown function is outdated and can't be used in p5.play. Trust me, you'll see that the p5.play kb.pressing function is much better. It uses key name strings that are easier to write and easier to read! https://p5play.org/learn/input_devices.html The p5.js keyIsDown function relies on key codes and custom constants for key codes, which are not only hard to remember but were also deprecated in the JavaScript language standards over six years ago and shouldn't be used in new projects. More info: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode
 ```
 
-### v3.3.2
+### 3.3.2
 
 - changing a sprite's collider property with a single letter now works properly in both the Sprite constructor and the collider setter
 
-### v3.3.1
+### 3.3.1
 
 - I fixed a bug caught by @axiom.split . Scaling a sprite's current animation can now be done by setting sprite.ani.scale.x and sprite.ani.scale.y. Each of a sprite's animations can now potentially have their own (x, y) scale.
 
-### v3.3.0
+### 3.3.0
 
 There is one breaking change in this release. The `sprite.move` function's parameter order is now (distance, direction, speed). I promise not to make any more breaking changes like this to existing functions!
 
@@ -1331,7 +1439,7 @@ Pretty nice huh? The `rotate` function works similarly.
 ```js
 // single param
 sprite.rotationSpeed = 2;
-sprite.rotate(90)
+sprite.rotate(90);
 
 // multi-param
 // (rotationAmount, speed)
@@ -1341,58 +1449,61 @@ sprite.rotate(90, 2);
 If no direction is given the sprite will move 'forward', in the direction of it's current angle of rotation, (like in Turtle programming :turtle: ).
 
 ```js
-turtle.rotate(90)
-turtle.move(50)
+turtle.rotate(90);
+turtle.move(50);
 ```
 
 The old `move` function parameter order (direction, speed) can still be used if the direction is a direction name (ex. "up"). The default distance is 1. This is nice for tile based games.
 
 ```js
-pawn.move('up')
+pawn.move('up');
 ```
 
 This update also improves the `rotate`, `rotateTo`, `rotateTowards` functions. :kirbyRotate: These functions required a lot of complicated math which makes them valuable additions to p5.play. Check out the new learn page: https://p5play.org/learn/sprite.html?page=7
 
-Thanks to @Gabriel Caldas#6327  suggestion, setting the `sprite.img` or `sprite.image` property to a p5.js Image can now add that image to the sprite.  `group.img` and `group.image` work for groups too.
+Thanks to @Gabriel Caldas#6327 suggestion, setting the `sprite.img` or `sprite.image` property to a p5.js Image can now add that image to the sprite. `group.img` and `group.image` work for groups too.
 
-### v3.2.21
+### 3.2.21
 
 - added a reference page for the sprite rotation methods `rotate`, `rotateTo`, `rotateTowards` https://p5play.org/learn/sprite.html?page=7
-- fixed the hourglass demo, now it doesn't lose a grain of sand! https://p5play.org/demos/?file=hourglass.js 
-- fixed #230 and #231 
+- fixed the hourglass demo, now it doesn't lose a grain of sand! https://p5play.org/demos/?file=hourglass.js
+- fixed #230 and #231
 - fixed bug in the previous version (v3.2.20) that caused new Sprite not working in the p5.js preload function. `textSize()` doesn't exist until the canvas is created, I didn't know that!
 
-### v3.2.12
+### 3.2.12
 
 Bug fixes!
 
-### v3.2.6
+### 3.2.6
 
 There are now three distinct movement functions: `move` (in a direction, at a fixed speed, across a distance), `moveTo` (to a position, at a fixed speed), and `moveTowards` (towards a position, at a percentage of the distance to that point). Check them out here: https://p5play.org/learn/sprite.html?page=2
 
-### v3.2.2
+### 3.2.2
 
 Any arrow function added to a group will be used as a property setter that will be evaluated when a new sprite from that group is created. https://p5play.org/learn/group.html?page=1 This will work for custom properties now, not just the p5.play sprite properties! To add a function to a Group use the `function` keyword.
 
 Also the `moveTowards` function can now accept any object with (x,y) properties.
+
 ```js
 enemies = new Group();
 enemies.health = () => random(50, 70);
 enemies.attack = function () {
-  enemies.moveTowards(player);
-}
+	enemies.moveTowards(player);
+};
 ```
 
-### v3.2.1
+### 3.2.1
 
 I added a new mode to the Sprite constructor for making regular polygons!
+
 ```js
 //        ( x,  y, sideLength, polygonName)
 new Sprite(250, 100, 80, 'pentagon');
 ```
+
 See the updated reference page for more info: <http://p5play.org/learn/sprite.html?page=8>
 
-### v3.2.0
+### 3.2.0
 
 p5.play is now available on Open Processing! Follow me (Quinton Ashley) if you'd like to see what I'll be making with p5.play and I'll follow you back. <https://openprocessing.org/user/350295?o=6&view=sketches>
 
@@ -1401,14 +1512,14 @@ I've updated how chain and polygon sprites can be created using the Sprite const
 I also added auto-correcting to user input functions so case insensitive input strings can be used. In previous versions the following boolean condition would always return false, regardless of if the Enter key or left mouse button was pressed. Now It just works!
 
 ```js
-(kb.presses('enter') || mouse.presses('LEFT'))
+kb.presses('enter') || mouse.presses('LEFT');
 ```
 
-### v3.1.5
+### 3.1.5
 
 Fixed a bug in the p5.play `loadImage` function that caused the p5.js internal `preloadCount` (the count of images, JSON, and other data being loaded in the preload function) to go down by two instead of one when using the `addAni` function, which would cause p5.js to run the setup function before other preload content had finished loading.
 
-### v3.1.4
+### 3.1.4
 
 - replaced the sprite and group property `shapeColor` (deprecated) with `color` because it's also used for chains colliders which have lines and not shapes
 - changed `colliding` and `overlapping` to return frame counts of how long the collision or overlap has occurred (which are truthy values in JS so they can still be treated like booleans in if statements)
@@ -1417,11 +1528,11 @@ Fixed a bug in the p5.play `loadImage` function that caused the p5.js internal `
 <https://p5play.org/learn/sprite.html?page=5>
 <https://p5play.org/learn/sprite.html?page=6>
 
-### v3.1.2
+### 3.1.2
 
 CRITICAL fixes for the `collided` and `overlapped` functions which were not working correctly. Also I fixed the input `held` function so that it only returns true if the user releases an input after it was held for 12 frames or longer.
 
-### v3.1.0
+### 3.1.0
 
 This update contains changes to the input system. I'm sorry to make these changes after p5.play v3's release but I think it's important p5.play uses the same verb conjugations for all timing related functions.
 
@@ -1432,49 +1543,51 @@ In technical terms, single frame initiative timing functions will use present si
 `presses` will return true on the first frame the user presses an input. `holds` will return true when the users holds an input for 12 frames (by default). The mouse functions for detecting hovering will be changed to `hovers`, `hovering`, and `hovered`.
 
 Here is an example of the new `collides` function in action. The "old way" will still work too.
+
 ```js
 // old way
 player.collide(block, () => {
-  block.remove();
+	block.remove();
 });
 
 // new way
 if (player.collides(block)) {
-  block.remove()
+	block.remove();
 }
 ```
+
 `collides` returns true on the first frame a sprite collides with a target sprite, `colliding` returns true while a sprite collides with a target, and `collided` returns true on the frame when contact between the sprite and target ends. `overlaps`, `overlapping`, and `overlapped` functions will be available too.
 
-### v2.3.0 📓
+### 2.3.0 📓
 
 - creating sprites with the Sprite constructor `new Sprite(x, y, w, h)` is equivalent to using `createSprite` so extending Sprite can work properly
 - revised the Asteroids example to include winning and losing mechanics
 - added a different version of the Asteroids game that [demonstrates how Sprite can be extended][]
 
-### v2.2.8 👾 🪄 💨
+### 2.2.8 👾 🪄 💨
 
-- added a new method [Group.cull][] 
-- the primary use case for Group.cull is the easy removal of offscreen sprites  
-- I also added an [culling example][] to the p5.play site 
+- added a new method [Group.cull][]
+- the primary use case for Group.cull is the easy removal of offscreen sprites
+- I also added an [culling example][] to the p5.play site
 
-### v2.2.6 🌴 
+### 2.2.6 🌴
 
 - Quadtree fix when removing sprites #124
 
-### v2.2.5 🚇 🤓 
+### 2.2.5 🚇 🤓
 
 - tunneling fix with dev logs for demo purposes #214
 
-### v2.2.4 🟢 🔵 🟠 🟡 🔴 ⚪ 
+### 2.2.4 🟢 🔵 🟠 🟡 🔴 ⚪
 
 - use createSprite(x, y, r) with three parameters to easily create a placeholder circle
 - new feature, you can add animations to groups, sprites can use the animations added to a group it belongs to
 
-### v2.2.3 🎥 
+### 2.2.3 🎥
 
-- cameraPop, cameraPush bug fix #218 
+- cameraPop, cameraPush bug fix #218
 
-### v2.2.2 😮 
+### 2.2.2 😮
 
 Big update to p5.play which now uses ES6 JavaScript classes!
 
