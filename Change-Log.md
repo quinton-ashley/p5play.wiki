@@ -5,7 +5,19 @@ https://p5play.org/v3/planck.min.js
 https://p5play.org/v3/p5play.js
 ```
 
-v3.23
+## Summarized Version History
+
+v3.33 Aug 3, 2025
+v3.32 Jul 22, 2025
+v3.31 Jul 8, 2025
+v3.30 May 13, 2025
+v3.29 May 13, 2025
+v3.28 Apr 27, 2025
+v3.27 Apr 13, 2025
+v3.26 Dec 19, 2024
+v3.25 Dec 9, 2024
+v3.24 Oct 25, 2024
+v3.23 Oct 15, 2024
 v3.22 May 9, 2024
 v3.21 Apr 6, 2024
 v3.20 Mar 13, 2024
@@ -25,14 +37,156 @@ v3.7 Mar 3, 2023
 v3.6 Feb 15, 2023
 v3.5 Jan 5, 2023 
 v3.4 Dec 18, 2022
-v3.3 Dec 7, 2022
-v3.2
-v3.1 Apr 18, 2022
+v3.3 Dec 8, 2022
+v3.2 Nov 1, 2022
+v3.1 Oct 15, 2022
+v3.0 May 29, 2022
+v2.3 May 7, 2022
 v2.2 May 4, 2022
 
+## Full Changelog
 
+### 3.33.2
 
+This is (probably) the last significant update to p5play. 🌜 
 
+[Version 4 (q5play)](https://q5js.substack.com/p/my-plans-for-q5play) is coming! 🌞
+
+Drawing sprites with animations is now faster. 🚀
+
+This is technically a breaking change, but this functionality was never used in the p5play Learn pages or examples. For 99% of existing projects this will just provide a nice speed boost since it eliminates the need for two `push`/`pop` matrix cycles for every sprite with animation.
+
+The `animation` function now accepts the same four first inputs as `image`: the x, y, width, and height to display the frame at. Previously this function accepted rotation and scaling. `ani.rotation` setting was also removed.
+
+Users should rotate animations with the q5.js/p5.js `rotate` function or by adding an animation to a sprite and setting `sprite.rotation`.
+
+### 3.32.0
+
+Fully implemented `group.splice` and all other group editing functions in a robust way.
+
+https://p5play.org/docs/Group.html#splice
+
+Renamed `sprite.remove()` to `sprite.delete()` to avoid confusion with `group.remove(sprite)` which removes sprites from the group but not the world (physics simulation). Also added `group.delete()` and `group.deleteAll()`.
+
+https://p5play.org/learn/group.html?page=5
+
+To retain backwards compatibility `group.removeAll()` is a deprecated alias for `group.deleteAll`. In q5play (v4), as a breaking change, `removeAll` will  provide a convenient way to remove all sprites from a group but not delete them from the world.
+
+### 3.31.2
+
+For quality control, p5play will now warn against using p5play with some versions of p5.js.
+
+Upgraded planck.js to v1.4.2
+
+### 3.30.2
+
+`p5.disableFriendlyErrors = true` not being respected by p5. I filed an issue report:
+
+https://github.com/processing/p5.js/issues/7819
+
+### 3.30.1
+
+Override incorrect _setupDone flag in p5.js v1.11.
+
+### 3.30.0
+
+p5play v3.30: Added support for p5.js v2 but using it with p5play is still not recommended.
+https://github.com/processing/p5.js-compatibility/issues/25
+
+"Red Remover" is now working again!
+https://game.thegamebox.ca/red_remover
+
+`sprite.collider` is now a deprecated alias for `sprite.physicsType`/`sprite.physics`. This is because it defines how the sprite's physics body behaves, including its sensors, not just its collider.
+https://p5play.org/learn/sprite.html?page=1
+
+### 3.28.4
+
+ New frame cycle functions `update` and `drawFrame` can now be used instead of `draw` when p5play is used with p5.js.
+
+### 3.28.3
+
+My attempt at a better workaround for the bug in p5 broke `draw` support when p5play was used with p5.
+
+### 3.28.2
+
+Added a workaround for a bug in p5.js that prevents sketches from using `update` and `drawFrame` instead of `draw`
+https://github.com/processing/p5.js/issues/7781
+
+### 3.27.2
+
+Added console error when p5play is used with p5.js v2, which doesn't support p5play (yet).
+
+### 3.28.0
+
+Updated p5play's licenses.
+
+https://q5js.substack.com/publish/posts/detail/162003781
+
+### 3.27.1
+
+`p5play.renderStats` now just shows sprite count and FPS stats.
+
+### 3.27.0
+
+Updated the bundled `planck.min.js` to planck v1.3.0
+
+### 3.26.3
+
+The `sprite.addImg` function has been deprecated so long, it didn't even have documentation to mark it as such. It was removed in this update. This is to avoid confusion with `sprite.image` because `sprite.addImg` actually added a single frame animation.
+
+Users need to explicitly add a single frame animation using `sprite.addAni` or set an image using `sprite.image`.
+
+### 3.26.1
+
+Revised p5play's frame cycle (aka "game loop"):
+
+https://github.com/quinton-ashley/p5play/wiki/Developer-Log#frame-cycle-revision--december-19-2024
+
+Also several deprecated properties and functions marked for removal were removed. This is to prepare for development on version 4.
+
+## 3.25.3
+
+Fix for https://github.com/quinton-ashley/p5play/issues/327
+
+## 3.24.13
+
+Added support for server side synchronous image loading. p5play can now run server side with `q5`, `skia-canvas`, and `jsdom` npm packages. Check out the demo:
+
+https://github.com/quinton-ashley/p5play-render-demo
+
+## 3.24.10
+
+Merged PRs from @codingMASTER398 and @Dukemz 🎉
+
+## 3.24.8
+
+Added support for sketches written for q5 WebGPU that fall back to the Canvas2D renderer if WebGPU is not available in the user's browser.
+
+## 3.24.6
+
+Fixed friendly angle rounding, angular slop was not properly calculated.
+
+## 3.24.5
+
+Fixed #337 
+
+## 3.24.3
+
+When `sprite.debug` is true sensors now display as bright yellow with 50% transparency, so that lime green colliders drawn directly under a sensor can still be seen.
+
+## 3.24.1
+
+Fixed a regression introduced in v3.22.13 that messed up animation scaling. I recommend that npm users upgrade to this version ASAP!
+
+When used with q5.js v2.9 and above, p5play will use q5's default image scale system. p5play will also use the image's `defaultWidth` and `defaultHeight` to determine the size of group sprites when a group has an image or animation but the user didn't specifying what width and height the sprites should be like in this example.
+https://p5play.org/learn/animation.html?page=3
+
+## 3.23.0
+
+Initial support for q5-webgpu!
+https://q5js.org
+
+Made a proper fix for `group.width` and `group.height` not being inherited by group animations if no other dimensions are specified.
 
 ## v3.22.17
 
