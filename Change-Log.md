@@ -1,6 +1,6 @@
 Read about the future of p5play in [the q5play announcement](https://q5js.substack.com/p/my-plans-for-q5play)! 🔮
 
-Over the past 3 years, p5play has undergone significant changes and improvements! 💫
+Over the past 3 years, I've worked hard on improving p5play! 💫
 
 Below is a summary of the version history, highlighting key updates and features introduced in each release. 📣
 
