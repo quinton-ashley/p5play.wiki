@@ -6,145 +6,221 @@ Below is a summary of the version history, highlighting key updates and features
 
 ## Summarized Version History
 
-### v3.33 Aug 3, 2025
+### v3.33 (Aug 3, 2025)
 
-Improved sprite animation rendering speed and changed animation function parameters for consistency with `image`. Deprecated `ani.rotation` setting.
+- Improved sprite animation rendering performance.
+- Changed `animation` function parameters for consistency with q5.js/p5.js `image`.
+- Deprecated `ani.rotation` setting.
 
-### v3.32 Jul 22, 2025
+### v3.32 (Jul 22, 2025)
 
-Robust group editing functions added, including [`group.splice`](https://p5play.org/docs/Group.html#splice). Renamed `sprite.remove()` to `sprite.delete()` for clarity. Introduced [`group.delete()` and `group.deleteAll()`](https://p5play.org/learn/group.html?page=5).
+- Added robust group editing functions, including [`group.splice`](https://p5play.org/docs/Group.html#splice).
+- Renamed `sprite.remove()` to `sprite.delete()` for clarity.
+- Introduced `group.delete()` and [`group.deleteAll()`](https://p5play.org/learn/group.html?page=5).
 
-### v3.31 Jul 8, 2025
+### v3.31 (Jul 8, 2025)
 
-Added warnings for incompatible p5.js versions and upgraded planck.js to v1.4.2.
+- Added warnings for incompatible p5.js versions.
+- Upgraded planck.js to v1.4.2.
 
-### v3.30 May 13, 2025
+### v3.30 (May 13, 2025)
 
-Added support for p5.js v2 (not recommended yet, see [compatibility notes](https://github.com/processing/p5.js-compatibility/issues/25)), fixed issues with `p5.disableFriendlyErrors`, and deprecated `sprite.collider` in favor of [`sprite.physicsType`](https://p5play.org/learn/sprite.html?page=1).
+- Added support for p5.js v2 (not recommended until [this issue](https://github.com/processing/p5.js-compatibility/issues/25) is resolved).
+- Fixed issues with `p5.disableFriendlyErrors`.
+- Deprecated `sprite.collider` in favor of [`sprite.physicsType`](https://p5play.org/learn/sprite.html?page=1).
 
-### v3.28 Apr 27, 2025
+### v3.28 (Apr 27, 2025)
 
-Introduced new frame cycle functions `update` and `drawFrame`; added workarounds for [p5.js bugs affecting draw support](https://github.com/processing/p5.js/issues/7781).
+- Added support for the new frame cycle functions `update` and `drawFrame` to p5.js.
+- Implemented workarounds for [p5.js draw support bugs](https://github.com/processing/p5.js/issues/7781).
 
-### v3.27 Apr 13, 2025
+### v3.27 (Apr 13, 2025)
 
-Updated bundled planck.js to v1.3.0 and improved error handling for unsupported p5.js v2 usage.
+- Updated bundled planck.js to v1.3.0.
+- Improved error handling for unsupported p5.js v2 usage.
 
-### v3.26 Dec 19, 2024
+### v3.26 (Dec 19, 2024)
 
-Revised frame cycle logic and removed deprecated properties/functions; removed undocumented `sprite.addImg`. Details in the [frame cycle revision log](https://github.com/quinton-ashley/p5play/wiki/Developer-Log#frame-cycle-revision--december-19-2024).
+- Revised frame cycle logic.
+- Removed deprecated properties/functions and undocumented `sprite.addImg`.
+- See [frame cycle revision log](https://github.com/quinton-ashley/p5play/wiki/Developer-Log#frame-cycle-revision--december-19-2024).
 
-### v3.25 Dec 9, 2024
+### v3.25 (Dec 9, 2024)
 
-Bug fixes for reported issues, including [issue #327](https://github.com/quinton-ashley/p5play/issues/327).
+- Bug fixes for reported issues, including [issue #327](https://github.com/quinton-ashley/p5play/issues/327).
 
-### v3.24 Oct 25, 2024
+### v3.24 (Oct 25, 2024)
 
-Added server-side image loading support and WebGPU fallback for sketches; merged community PRs and improved debug visuals. See the [server-side demo](https://github.com/quinton-ashley/p5play-render-demo).
+- Added server-side image loading support.
+- WebGPU fallback for sketches.
+- Merged community PRs and improved debug visuals.
+- See [server-side demo](https://github.com/quinton-ashley/p5play-render-demo).
 
-### v3.23 Oct 15, 2024
+### v3.23 (Oct 15, 2024)
 
-Initial support for [q5-webgpu](https://q5js.org) and improved group animation dimension inheritance.
+- Initial support for [q5-webgpu](https://q5js.org).
+- Improved group animation dimension inheritance.
 
-### v3.22 May 9, 2024
+### v3.22 (May 9, 2024)
 
-Major input and image handling improvements, including [emoji images for sprites](https://p5play.org/learn/sprite.html?page=2), optimized EmojiImage code, and bug fixes for p5.js compatibility. Animation scaling and image sizing are explained [here](https://p5play.org/learn/animation.html?page=3). For text rendering research, see [this developer log](https://github.com/q5js/q5.js/wiki/Developer-Log#research-on-realtime-text-rendering-in-webgpu--september-22-2024).
+- Use [emojis as images for sprites](https://p5play.org/learn/sprite.html?page=2).
+- More bug fixes for p5.js compatibility.
+- Improved animation scaling and image sizing ([details](https://p5play.org/learn/animation.html?page=3)).
 
-### v3.21 Apr 6, 2024
+### v3.21 (Apr 6, 2024)
 
-Fixed memory leak and revised sprite direction logic; added `sprite.gravityScale` and improved collider type transitions. Try the [collider editing demo](https://aijs.io/editor?user=quinton-ashley&project=colliderEditing_demo).
+- Fixed memory leak and revised sprite direction logic.
+- Added `sprite.gravityScale`.
+- Improved collider type transitions.
 
-### v3.20 Mar 13, 2024
+### v3.20 (Mar 13, 2024)
 
-Added p5 webgl mode support ([canvas example](https://p5play.org/learn/canvas.html?page=0)), new world functions like [`rayCast`](https://p5play.org/docs/World.html#rayCast) and [`distanceTo`](https://p5play.org/docs/Sprite.html#distanceTo), and improved controller input handling.
+- Added support for p5.js WebGL mode ([canvas example](https://p5play.org/learn/canvas.html?page=0)).
+- Added [`world.rayCast`](https://p5play.org/docs/World.html#rayCast) and [`sprite.distanceTo`](https://p5play.org/docs/Sprite.html#distanceTo).
+- Improved controller input handling.
 
-### v3.19 Jan 23, 2024
+### v3.19 (Jan 23, 2024)
 
-HDR color space support with q5.js, new `sprite.opacity` property, and finalized input/touch functions. Learn more in the [HDR Web Design Guide](https://quinton-ashley.github.io/hdr-web-design-guide/) and [input devices documentation](https://p5play.org/learn/input_devices.html?page=5).
+- HDR color space support with q5.js.
+- New `sprite.opacity` property.
+- Finalized input/touch functions.
+- See [HDR Web Design Guide](https://quinton-ashley.github.io/hdr-web-design-guide/) and [input devices documentation](https://p5play.org/learn/input_devices.html?page=5).
 
-### v3.18 Dec 7, 2023
+### v3.18 (Dec 7, 2023)
 
-Improved tile-based movement, and fixed text caching for latest p5.js versions. See [canvas fullscreen preset docs](https://p5play.org/learn/canvas.html?page=0).
+- Improved tile-based movement.
+- Fixed text caching for latest p5.js versions.
+- See [canvas fullscreen preset docs](https://p5play.org/learn/canvas.html?page=0).
 
-### v3.17 Nov 20, 2023
+### v3.17 (Nov 20, 2023)
 
-Refactored contact handling system for better performance and memory efficiency; improved compatibility with p5.js v1.8.0. See [tile movement example](https://p5play.org/learn/tiles.html?page=1).
+- Refactored contact handling system for better performance and memory efficiency.
+- Improved compatibility with p5.js v1.8.0.
 
-### v3.16 Nov 8, 2023
+### v3.16 (Nov 8, 2023)
 
-Major internal refactoring, improved Sprite constructor and collider/shape handling, and fixed group contact issues. Used in [Fruit 2048](https://arissazh.github.io/final-project/).
+- Major internal refactoring.
+- Improved Sprite constructor and collider/shape handling.
+- Fixed group contact issues.
 
-### v3.15 Oct 22, 2023
+### v3.15 (Oct 22, 2023)
 
-Re-implemented contact handling for better performance; fixed mobile touch and group removal behaviors.
+- Re-implemented contact handling for better performance.
+- Fixed mobile touch and group removal behaviors.
 
-### v3.14 Sep 20, 2023
+### v3.14 (Sep 20, 2023)
 
-Introduced fast rotated text rendering via caching, fixed text/image alignment, and improved input handling. See the [VSCode autocompletion FAQ](https://github.com/quinton-ashley/p5play/wiki/FAQ#why-does-vscode-auto-completion-only-work-inside-the-p5js-setup-function).
+- Introduced fast rotated text rendering via caching.
+- Fixed text/image alignment.
+- Improved input handling.
+- See [VSCode autocompletion FAQ](https://github.com/quinton-ashley/p5play/wiki/FAQ#why-does-vscode-auto-completion-only-work-inside-the-p5js-setup-function).
 
-### v3.13 Sep 11, 2023
+### v3.13 (Sep 11, 2023)
 
-Added VSCode auto-complete support, improved group and input device typings, and fixed animation inheritance. Try the [p5play-vscode extension](https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode).
+- Try the [p5play-vscode extension](https://marketplace.visualstudio.com/items?itemName=quinton-ashley.p5play-vscode)!
+- Added VSCode auto-complete support.
+- Improved group and input device typings.
+- Fixed animation inheritance.
 
-### v3.12 Sep 8, 2023
+### v3.12 (Sep 8, 2023)
 
-Bug fixes for planck.js compatibility and improved joint offset handling.
+- Bug fixes for planck.js compatibility.
+- Improved joint offset handling.
 
-### v3.11 Aug 20, 2023
+### v3.11 (Aug 20, 2023)
 
-Breaking change to `applyForce` function, added `bearing` property and `attractTo` function, and upgraded planck.js for performance. See [advanced movement docs](https://p5play.org/learn/sprite.html?page=15).
+- Breaking change to `applyForce` function.
+- Added `bearing` property and `attractTo` function.
+- Upgraded planck.js for performance.
+- See [advanced movement docs](https://p5play.org/learn/sprite.html?page=15).
 
-### v3.10 Jul 29, 2023
+### v3.10 (Jul 29, 2023)
 
-Removed deprecated functions, fixed critical mass calculation bug, and improved Netcode class for future multiplayer support. Details in the [Physical Attributes docs](https://p5play.org/learn/sprite.html?page=9).
+- Removed deprecated functions.
+- Fixed critical mass calculation bug.
+- Improved Netcode class for future multiplayer support.
+- Details in [Physical Attributes docs](https://p5play.org/learn/sprite.html?page=9).
 
-### v3.9 Jul 22, 2023
+### v3.9 (Jul 22, 2023)
 
-Finalized joint implementations, improved sensor drawing logic, and fixed collider/rotation issues. See the [joints learn page](https://p5play.org/learn/joints.html?page=0).
+- Finalized joint implementations.
+- Improved sensor drawing logic.
+- Fixed collider/rotation issues.
+- See [joints learn page](https://p5play.org/learn/joints.html?page=0).
 
-### v3.8 Apr 8, 2023
+### v3.8 (Apr 8, 2023)
 
-Performance improvements for collision/overlap handling, added "pixelated" canvas preset, and improved group animation inheritance. See the [SpriteArt color palette example](https://p5play.org/learn/sprite.html?page=3).
+- Performance improvements for collision/overlap handling.
+- Added "pixelated" canvas preset.
+- Improved group animation inheritance.
+- See [SpriteArt color palette example](https://p5play.org/learn/sprite.html?page=3).
 
-### v3.7 Mar 3, 2023
+### v3.7 (Mar 3, 2023)
 
-Added pixelPerfect sprite property, improved camera and group collision handling, and introduced loading screen. Try the [ghost ability example](https://p5play.org/learn/sprite.html?page=6) and see the [made with p5play image](https://p5play.org/v3/made_with_p5play.png).
+- Added `pixelPerfect` sprite property.
+- Improved camera and group collision handling.
+- Introduced loading screen.
+- Try the [ghost ability example](https://p5play.org/learn/sprite.html?page=6) and see the [made with p5play image](https://p5play.org/v3/made_with_p5play.png).
 
-### v3.6 Feb 15, 2023
+### v3.6 (Feb 15, 2023)
 
-Critical bug fixes for p5.js instance mode, added q5.js beta support, and improved sprite/group update/draw control. See [advanced topics on update/draw control](https://p5play.org/learn/advanced.html?page=3).
+- Critical bug fixes for p5.js instance mode.
+- Added q5.js beta support.
+- Improved sprite/group update/draw control.
+- See [advanced topics on update/draw control](https://p5play.org/learn/advanced.html?page=3).
 
-### v3.5 Jan 5, 2023
+### v3.5 (Jan 5, 2023)
 
-Improved documentation, input state handling, and collider/animation management. See [input devices docs](https://p5play.org/learn/input_devices.html).
+- Improved documentation.
+- Improved input state handling.
+- Improved collider/animation management.
+- See [input devices docs](https://p5play.org/learn/input_devices.html).
 
-### v3.4 Dec 18, 2022
+### v3.4 (Dec 18, 2022)
 
-Fixed polygon/chain rotation origin, improved sprite scale logic, and added movement sequencing examples. Try the [hourglass demo](https://p5play.org/demos/?file=hourglass.js) and [movement sequencing example](https://p5play.org/learn/sprite.html?page=8).
+- Fixed polygon/chain rotation origin.
+- Improved sprite scale logic.
+- Added movement sequencing examples.
+- Try the [hourglass demo](https://p5play.org/demos/?file=hourglass.js) and [movement sequencing example](https://p5play.org/learn/sprite.html?page=8).
 
-### v3.3 Dec 8, 2022
+### v3.3 (Dec 8, 2022)
 
-Changed `move` function parameter order, improved rotate functions, and fixed animation/image handling. See the [sprite scale example](https://editor.p5js.org/quinton-ashley/sketches/rQZNY7-n6) and [sprite rotate/animation docs](https://p5play.org/learn/sprite.html?page=7).
+- Changed `move` function parameter order.
+- Improved rotate functions.
+- Fixed animation/image handling.
+- See [sprite scale example](https://editor.p5js.org/quinton-ashley/sketches/rQZNY7-n6) and [sprite rotate/animation docs](https://p5play.org/learn/sprite.html?page=7).
 
-### v3.2 Nov 1, 2022
+### v3.2 (Nov 1, 2022)
 
-Added new movement functions, improved group property setters, and enhanced polygon/chain sprite creation. See [group property setters docs](https://p5play.org/learn/group.html?page=1), [sprite movement docs](https://p5play.org/learn/sprite.html?page=2), and [polygon sprite example](http://p5play.org/learn/sprite.html?page=8).
+- Added new movement functions.
+- Improved group property setters.
+- Enhanced polygon/chain sprite creation.
+- See [group property setters docs](https://p5play.org/learn/group.html?page=1), [sprite movement docs](https://p5play.org/learn/sprite.html?page=2), and [polygon sprite example](http://p5play.org/learn/sprite.html?page=8).
 
-### v3.1 Oct 15, 2022
+### v3.1 (Oct 15, 2022)
 
-Updated input system naming conventions, improved collision/overlap event handling, and fixed critical bugs. See [collision docs](https://p5play.org/learn/sprite.html?page=5) and [overlap docs](https://p5play.org/learn/sprite.html?page=6).
+- Updated input system naming conventions.
+- Improved collision/overlap event handling.
+- Fixed critical bugs.
+- See [collision docs](https://p5play.org/learn/sprite.html?page=5) and [overlap docs](https://p5play.org/learn/sprite.html?page=6).
 
-### v3.0 May 29, 2022
+### v3.0 (May 29, 2022)
 
-Major release with ES6 class support, improved sprite/group creation, and enhanced compatibility.
+- Major release with ES6 class support.
+- Improved sprite/group creation.
+- Enhanced compatibility.
 
-### v2.3 May 7, 2022
+### v2.3 (May 7, 2022)
 
-Improved Sprite constructor, revised Asteroids example, and demonstrated Sprite extension.
+- Improved Sprite constructor.
+- Revised Asteroids example.
+- Demonstrated Sprite extension.
 
-### v2.2 May 4, 2022
+### v2.2 (May 4, 2022)
 
-Added Group.cull method, improved quadtree and tunneling fixes, and introduced ES6 class structure
+- Added `Group.cull` method.
+- Improved quadtree and tunneling fixes.
+- Introduced ES6 class structure.
 
 ## Full Changelog
 
