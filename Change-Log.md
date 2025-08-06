@@ -224,6 +224,10 @@ Below is a summary of the version history, highlighting key updates and features
 
 ## Full Changelog
 
+### 3.33.3
+
+Fixed bug with `ani.cutFrames`.
+
 ### 3.33.2
 
 This is (probably) the last significant update to p5play. 🌜
