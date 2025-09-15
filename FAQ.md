@@ -9,11 +9,11 @@ If the p5play library can't be loaded, it may be because your school firewall is
 
 ## How do I remove the "made with p5play" intro loading screen?
 
-Similar to Unity, with the free version of p5play there is no way to replace or remove the "made with p5play" intro loading screen. I think that's a fair deal, since you get to use the software for free. If people like your game they can look up p5play and learn how to make their own games!
+Similar to Unity, under p5play's free use tier [license](https://github.com/quinton-ashley/p5play/blob/main/LICENSE.md), attribution is required. You can't replace or remove the "made with p5play" intro loading screen. I think that's a fair deal, since you get to use the software for free. If people like your game they can look up p5play and learn how to make their own games!
 
-Only [q5play Patreon](https://www.patreon.com/cw/q5play) supporters have the option to remove/replace the intro loading screen.
+Only [q5play Patreon](https://www.patreon.com/cw/q5play) supporters or p5play Educational Licensees can remove the intro loading screen. DM me for info on how to do this.
 
-Note that even when given the option to remove the "made with Unity", "made with Godot", and similar intros, many professional game developers choose to keep it in their game as a way of crediting the game engine developers.
+Note that even when given the option to remove the "made with Unity", "made with Godot", and similar intros, many professional game developers choose to keep it in their game to credit the game engine developers.
 
 ## Is p5play's `kb` input system compatible with non-QWERTY keyboards?
 
@@ -26,15 +26,13 @@ That means in p5play the special `up`, `down`, `left`, `right` properties of `kb
 In your project folder use npm or bun to install `@types/p5` and `p5play`, then add this "jsconfig.json" file:
 
 ```js
- {
+{
   "compilerOptions": {
     "target": "ESNext"
   },
-  "include": [
-    "*.js", "**/*.js",
-    "node_modules/@types/p5/global.d.ts",
-    "node_modules/p5play/p5play.d.ts"
-  ]
+  "typeAcquisition": {
+    "include": ["node_modules/q5", "node_modules/p5play"]
+  }
 }
 ```
 
@@ -73,14 +71,14 @@ Now you can enjoy VSCode auto-completion in any function, since the `mySprite` v
 
 Unfortunately, some Third Party manufacturers fail to use HTML5 Gamepad API standard mappings.
 
-p5play supports non-standard mappings, but you'll have to remap the controller yourself. Here's the standard mapping for reference:
+Here's the standard mapping for reference:
 
-<https://github.com/quinton-ashley/p5play/blob/3.18.9/p5play.js#L9391>
+<https://github.com/quinton-ashley/p5play/blob/f6cf6f160a5f2111e63574e5844c20bf051749be/p5play.js#L10501>
 
-Here's a simple example of how you could do a remapping:
+And here's how you could do a remapping:
 
 ```js
-if (contro.id.includes('GuliKit')) {
+if (contro.id.includes('XYZ')) {
 	contro._btns.a = 1;
 	contro._btns.b = 0;
 	contro._btns.x = 3;
