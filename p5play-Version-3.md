@@ -1,6 +1,20 @@
-p5play takes full advantage of new JavaScript features added during the 7 years since p5.play v1 was created. v3 also uses a JavaScript port of Box2D called [planck.js](https://piqnt.com/planck.js/) to simulate physics, allowing for ~3x the amount of sprites on screen compared to previous versions!
+## History of p5play
 
-p5play is the successor to p5.play (v1), which was created by Paolo Pedercini and other collaborators including Brad Buchanan, Atul Varma, and Jared Sprague. p5play (v3) uses portions of the original APIs but the underlying code was completely rewritten.
+p5.play version 1, initially released in 2015, was created by Paolo Pedercini and other collaborators including Brad Buchanan, Atul Varma, and Jared Sprague.
+
+The code.org fork of p5.play was created by Bradley Buchanan.
+
+Quinton Ashley began to work on v3 in 2022.
+
+Paolo Pedercini transferred the p5.play repository to Quinton Ashley on February 3rd, 2023.
+
+## Benefits of Updating
+
+p5play v3 takes full advantage of new JavaScript features added during the 7 years since p5.play (version 1) was created.
+
+Most importantly, p5play uses a JavaScript port of Box2D called [planck.js](https://piqnt.com/planck.js/) to simulate physics, allowing for ~3x the amount of sprites on screen compared to previous versions! 
+
+p5play is the successor to p5.play (v1),p5play (v3) uses portions of the original APIs but the underlying code was completely rewritten.
 
 A ton of new features have been added so users could develop more interesting and complex games. Yet, it's just as easy, or in some cases even easier, to use p5play to make simple projects.
 
