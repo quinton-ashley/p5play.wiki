@@ -82,7 +82,7 @@ The Sprite constructor `new Sprite()` will auto-assign the shape of the collider
 
 For ease of use, some properties of the Sprite's physics body are accessible via getters and setters of the Sprite class. The following properties were renamed to be more beginner/kid friendly.
 
-`restitution`, a scale from 0 to 1, is lawyer/physics professor speak for `bounciness`
+`restitution`, a scale from 0 to 1, is physics professor speak for `bounciness`
 
 `bullet`, a boolean value which ensures very fast objects do not tunnel, became `isSuperFast`
 
