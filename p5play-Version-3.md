@@ -1,20 +1,10 @@
-## History of p5play
-
-p5.play version 1, initially released in 2015, was created by Paolo Pedercini and other collaborators including Brad Buchanan, Atul Varma, and Jared Sprague.
-
-The code.org fork of p5.play was created by Bradley Buchanan.
-
-Quinton Ashley began to work on v3 in 2022.
-
-Paolo Pedercini transferred the p5.play repository to Quinton Ashley on February 3rd, 2023.
-
 ## Benefits of Updating
 
-p5play v3 takes full advantage of new JavaScript features added during the 7 years since p5.play (version 1) was created.
+p5play (version 3) is a completely new library that retains, in spirit and in the API, some aspects of the original p5.play (version 1).
 
-Most importantly, p5play uses a JavaScript port of Box2D called [planck.js](https://piqnt.com/planck.js/) to simulate physics, allowing for ~3x the amount of sprites on screen compared to previous versions! 
+p5play takes advantage of new JavaScript features and ecosystem developments in the 7 years since p5.play v1 was released.
 
-p5play is the successor to p5.play (v1),p5play (v3) uses portions of the original APIs but the underlying code was completely rewritten.
+Most importantly, p5play uses a JavaScript port of Box2D called [planck.js](https://piqnt.com/planck.js/) to simulate physics, allowing for ~3x the amount of sprites on screen! Sprites can also have multiple colliders, sensors, and joints!
 
 A ton of new features have been added so users could develop more interesting and complex games. Yet, it's just as easy, or in some cases even easier, to use p5play to make simple projects.
 
@@ -22,13 +12,19 @@ A ton of new features have been added so users could develop more interesting an
 
 When I (@quinton-ashley) became the new p5play project lead in May 2022, there hadn't been a major update in seven years!
 
-CODE.org's fork contains many nice improvements, most notably the addition of rotatable rigid physics bodies. It's been used by millions of students all over the world! But despite being a great education platform, p5.play v1 was a bit disappointing for students (and educators) that wanted to make more complex games. Part of the problem was its inefficient and very limited physics simulation.
+p5.play (version 1), initially released in 2015, was created by Paolo Pedercini and other collaborators including Brad Buchanan, Atul Varma, and Jared Sprague.
 
-Back in 2015, GPU rendering was the bottleneck for web based gaming, so the developers of p5.play v1 prioritized making a great education platform and didn't care so much about accurate physic simulation, since most hardware couldn't have handled the extra load anyway. Yet, on modern computers and mobile devices, 2D canvas rendering is decently fast!
+CODE.org's fork by Brad Buchanan had many nice improvements, most notably the addition of rotatable rigid physics bodies. It's been used by millions of students all over the world! But despite being a great education platform, p5.play v1 was a bit disappointing for students (and educators) that wanted to make more complex games. Part of the problem was its inefficient and very limited physics simulation.
+
+Back in 2015, GPU rendering was the bottleneck for web based gaming, so the developers of p5.play v1 prioritized making a great education platform and didn't care so much about accurate physic simulation, since most hardware couldn't have handled the extra load anyway. Yet, on modern computers and mobile devices, modern JS engines and 2D canvas rendering is decently fast!
+
+I thought that using Box2D physics simulation in the browser had become feasible. My goal was to make p5play a better bridge between Scratch and Unity.
+
+Paolo Pedercini liked my work on p5play version 3 and transferred the repository to me (@quinton-ashley) on February 3rd, 2023.
 
 ## Backwards Compatibility?
 
-Because p5play is first and foremost an educational platform, it needs to be able to teach students how to use the current version of JavaScript, not what JS programming used to be like. I want p5play to be a useful and relevant tool for students and educators for many years to come. In order to achieve these goals, v3 couldn't retain backwards compatibility with older versions
+Because p5play is first and foremost an educational platform, it needs to be able to teach students how to use the current version of JavaScript, not what JS programming used to be like. I want p5play to be a useful and relevant tool for students and educators for many years to come. In order to achieve these goals, v3 couldn't retain backwards compatibility with older versions.
 
 ## Important Changes
 
@@ -54,13 +50,9 @@ All properties with (x, y) components use the dot syntax `prop.x` and `prop.y` f
 
 - Polygon physics body colliders can be created by using a list of vertexes or line lengths and angles. ([hexagon example](https://p5play.org/demos/?file=hexagon.js) + [polygons example](https://p5play.org/demos/?file=polygons.js))
 
-## Roadmap / Planning / To Do List
+## More Differences
 
-<https://github.com/quinton-ashley/p5play/projects/1>
-
-## More Changes from v2
-
-The default angle mode is now `DEGREES`. Changing it to `RADIANS` is also fully supported.
+The default angle mode is now `DEGREES`. Changing it to `RADIANS` is also supported.
 
 The Sprite/Group functions `bounce` and `displace` are deprecated. `collide` (`collides`, `colliding`, `collided`) will be used for all physics collision callbacks, `overlap` (`overlaps`, `overlapping`, `overlapped`) are used for non-colliding sprites.
 
